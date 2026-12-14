@@ -14,10 +14,10 @@ git -C "$REPO" reset -q --hard origin/azmain
 
 # Backend code
 rsync -a --delete --exclude media/ --exclude staticfiles/ "$REPO/Wordly_Backend/" "$ROOT/backend/"
-rsync -a "$REPO/Wordly_Backend/staticfiles/" "$ROOT/backend/staticfiles/"
-mkdir -p "$ROOT/backend/media"
+mkdir -p "$ROOT/backend/media" && chown -R www-data:www-data "$ROOT/backend/media"
 
-run() { docker run --rm --network $NET --env-file $DATA/backend.env -v $ROOT/backend:/app -v $DATA/keys:$DATA/keys -w /app $IMAGE "$@"; }
+# root, so collectstatic can write; the running containers use www-data
+run() { docker run --rm --user root --network $NET --env-file $DATA/backend.env -v $ROOT/backend:/app -v $DATA/keys:$DATA/keys -w /app $IMAGE "$@"; }
 run python manage.py migrate --noinput
 run python manage.py collectstatic --noinput -v 0
 
