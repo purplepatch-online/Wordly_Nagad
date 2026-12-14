@@ -1,0 +1,28 @@
+<div class="card-body">
+    {{ form.errors }}
+    <form  action ="{% url 'adnetwork_update' adnetwork.id %}"  id="adnetwork_form" method="PUT">
+        {% csrf_token %}
+
+        <input type="hidden" value="{{ object.pk }}" name="pk">
+
+        <div class="mb-3">
+            <label for="name" class="form-label fs-14 text-dark">Name: </label>
+            <input type="text" class="form-control" id="name" name="name" value="{{ object.name }}">
+        </div>
+        <div class="mb-3">
+            <label for="description" class="form-label fs-14 text-dark">Service: </label>
+            <input type="text" class="form-control" id="description" name="description" value="{{ object.description }}">
+        </div>
+
+       <div class="d-flex justify-content-between">
+            <button class="btn btn-primary" id="form_submit" type="submit" value="Submit">Submit</button>
+        </div>
+    </form>
+</div>
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-warning" role="alert">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}

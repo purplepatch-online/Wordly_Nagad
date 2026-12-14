@@ -1,0 +1,109 @@
+.homePageBody {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: 100%;
+  width: 100%;
+  font-family: var(--font-bengali);
+  position: relative;
+}
+
+/* Skip navigation link — hidden until it receives keyboard focus */
+.skipLink {
+  position: absolute;
+  left: 8px;
+  top: -60px;
+  z-index: 10000;
+  padding: 10px 16px;
+  background: var(--color-primary);
+  color: var(--text-on-dark);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  text-decoration: none;
+  transition: top 0.15s ease-in;
+}
+
+.skipLink:focus {
+  top: 8px;
+}
+
+.scrollableContent {
+  flex: 1;
+  overflow-y: auto;
+  padding-top: 54px;
+  padding-bottom: 78px;
+}
+
+/* Programmatic focus target for the skip link — not an interactive control */
+.scrollableContent:focus {
+  outline: none;
+}
+
+.fixedNavbar {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  z-index: 10;
+}
+
+.fixedBottombar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  z-index: 10;
+}
+
+@media only screen and (min-width: 470px) {
+  .fixedNavbar {
+    aspect-ratio: 350 / 50;
+  }
+  .fixedBottombar {
+    aspect-ratio: 350 / 66;
+  }
+}
+
+.initialBanner {
+  position: absolute;
+  width: 65%;
+  aspect-ratio: 500 / 600;
+  z-index: 9999;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  filter: drop-shadow(-5px 10px 10px #0009);
+}
+
+.openingBannerImg {
+  width: 100%;
+}
+
+.closeBtn {
+  font-size: 14px;
+  font-weight: 900;
+  color: #291464;
+  position: absolute;
+  right: 1%;
+  top: 1%;
+  border: 2px solid #ccca;
+  background-color: #fffd;
+  border-radius: 50%;
+  padding: 0px 5px;
+  cursor: pointer;
+  font-family: inherit;
+  line-height: 1.4;
+}
+
+.extraHiddenFile {
+  position: absolute;
+  z-index: -9999999;
+}

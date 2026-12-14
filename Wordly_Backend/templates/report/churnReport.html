@@ -1,0 +1,548 @@
+{% extends 'Layout_main.html' %}
+
+{% block css %}
+{% endblock css %}
+
+{% block content %}
+    <!-- Page Header -->
+    <div class="d-md-flex d-block align-items-center justify-content-between my-4 page-header-breadcrumb">
+        <h1 class="page-title fw-semibold fs-18 mb-0">Churn Report</h1>
+    </div>
+    <!-- Page Header Close -->
+
+    <!-- Start:: row-2 -->
+    <div class="row">
+        <div class="col-xl-12">
+            <!-- Filters -->
+            <form action="" method="get" class="row g-3 align-items-center">
+                <div class="col-auto">
+                    <label for="sDate" class="form-label">From Date:</label>
+                    <input type="date" id="sDate" name="sDate" class="form-control" value="{% now "Y-m-d" %}">
+                </div>
+                <div class="col-auto">
+                    <label for="eDate" class="form-label">To Date:</label>
+                    <input type="date" id="eDate" name="eDate" class="form-control" value="{% now "Y-m-d" %}">
+                </div>
+                <div class="col-auto">
+                    <label for="portal" class="form-label">Portal:</label>
+                    <select id="portal" name="portal" class="form-select">
+                        <option value="0" {% if selected_portal == 'all' %}selected{% endif %}>All Portals</option>
+                        {% for portal in portals %}
+                            <option value="{{ portal.0 }}" {% if portal.0 == selected_portal %}selected{% endif %}>
+                                {{ portal.1 }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-auto">
+                    <label for="vendor_id" class="form-label">Vendor:</label>
+                    <select id="vendor_id" name="vendor_id" class="form-select">
+                        <option value="0" {% if selected_vendor == 0 %}selected{% endif %}>All Vendors</option>
+                        {% for vendor in vendors %}
+                            <option value="{{ vendor.id }}" {% if vendor.id == selected_vendor %}selected{% endif %}>
+                                {{ vendor.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-auto d-flex ms-auto">
+                    <button aria-label="anchor"
+                            data-url="{% url 'newChurnGraph' %}"
+                            class="btn btn-primary me-2 viewModal">View Chart
+                    </button>
+                    <button type="button" onclick="filter()" class="btn btn-primary">Apply Filters</button>
+                </div>
+            </form>
+
+            <br>
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="card custom-card">
+                        <div class="card-header">
+                            <div class="card-title">Churn Summary</div>
+                        </div>
+                        <div class="card-body table-responsive">
+                            <table id="ChurnSummaryTable" class="table table-bordered text-wrap" style="width:100%">
+                                <div id="loader" style="display: none;">Loading...</div>
+                                <thead class="table-primary mb-0 text-center">
+                                <tr>
+                                    <th>Portal</th>
+                                    <th>Total Churn Count</th>
+                                    <th>Paid Churn Count</th>
+                                    <th>Unpaid Churn Count</th>
+                                    <th>Avg Life Span</th>
+                                    <th>Avg Earning From Churned Users</th>
+                                    <th>Avg Payment Count</th>
+                                    <th>Avg Payment Success</th>
+                                    <th>Total Activity Time</th>
+                                    <th>Arpu</th>
+                                </tr>
+                                </thead>
+                                <tbody class="table-primary fs-6 mb-0 text-center fw-semibold">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="card custom-card">
+                        <div class="card-header">
+                            <div class="card-title">Churn Report</div>
+                        </div>
+                        <div class="card-body table-responsive">
+                            <table id="ChurnReportTable" class="table table-bordered text-nowrap" style="width:100%">
+                                <div id="loader" style="display: none;">Loading...</div>
+                                <thead class="table-primary mb-0 text-center">
+                                <tr>
+                                    <th>MSISDN</th>
+                                    <th>Payment Status</th>
+                                    <th>Campaign Name</th>
+                                    <th>Total Charged Amount</th>
+                                    <th>Joining Date</th>
+                                    <th>Churn Date</th>
+                                    <th>Total Life Span</th>
+                                    <th>Total Activity Time</th>
+                                    <th>Total Win Amount</th>
+                                </tr>
+                                </thead>
+                                <tbody class="table-primary fs-6 mb-0 text-center fw-semibold">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <div class="modal fade" id="exampleModalFullscreen" tabindex="-1"
+         aria-labelledby="exampleModalFullscreenLabel" aria-hidden="true"
+         style="display: none;">
+        <div class="modal-dialog modal-fullscreen">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title" id="exampleModalFullscreenLabel">View Churn Graphs</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary"
+                            data-bs-dismiss="modal">Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {#    <div id="donut-pattern"></div>#}
+
+
+{% endblock %}
+
+{% block js %}
+    <script>
+        // Set default date values
+        $('#sDate').val(new Date().toISOString().slice(0, 10));
+        $('#eDate').val(new Date().toISOString().slice(0, 10));
+        var churnSummaryTable = null;
+        var churnReportTable = null;
+        var chart;
+        const apiUrlSummary = "/api/v1/churnSummary";
+        const apiUrlReport = "/api/v1/churnReportNew";
+
+        churnSummaryTable = $('#ChurnSummaryTable').DataTable({
+            order: [[0, 'asc']],
+            dom: 'Bfrtip',
+            buttons: ['excel'],
+            scrollX: true,
+            ajax: {
+                url: "/api/v1/churnSummary",
+                type: 'GET',
+                dataSrc: "",
+            },
+            columns: [
+                {data: "portal", title: "Portal"},
+                {data: "totalChurnCount", title: "Total Churn Count"},
+                {data: "paidChurnCount", title: "Paid Churn Count"},
+                {data: "unpaidChurnCount", title: "Unpaid Churn Count"},
+                {data: "avgLifeSpan", title: "Avg Life Span"},
+                {data: "avgEarningFromChurnedUsers", title: "Avg Earning From Churned Users"},
+                {data: "AvgPaymentCount", title: "Avg Payment Count"},
+                {data: "AvgPaymentSuccess", title: "Avg Payment Success"},
+                {data: "totalActivityTime", title: "Total Activity Time"},
+                {data: "Arpu", title: "Arpu"},
+            ],
+        });
+
+        churnReportTable = $('#ChurnReportTable').DataTable({
+            order: [[0, 'asc']],
+            dom: 'Bfrtip',
+            buttons: ['excel'],
+            scrollX: true,
+            ajax: {
+                url: "/api/v1/churnReportNew",
+                type: 'GET',
+                dataSrc: "",
+            },
+            columns: [
+                {data: "msisdn", title: "MSISDN"},
+                {data: "paymentStatus", title: "Payment Status"},
+                {data: "campaignName", title: "Campaign Name"},
+                {data: "totalChargedAmount", title: "Charged Amount"},
+                {data: "joiningDate", title: "Joining Date"},
+                {data: "churnDate", title: "Churn Date"},
+                {data: "totallifespan", title: "Life Span"},
+                {data: "totalActivityTime", title: "Total Activity Time"},
+                {data: "totalWinAmount", title: "Total Win Amount"},
+            ],
+        });
+
+        function filter() {
+            console.log("i am filter")
+             const sDate = $('#sDate').val();
+            const eDate = $('#eDate').val();
+            const portal = $('#portal').val();
+            const vendor_id = $('#vendor_id').val();
+
+            let filterUrlSummary = `${apiUrlSummary}?sDate=${sDate}&eDate=${eDate}&portal=${portal}&vendor_id=${vendor_id}`;
+            let filterUrlReport = `${apiUrlReport}?sDate=${sDate}&eDate=${eDate}&portal=${portal}&vendor_id=${vendor_id}`;
+
+
+
+            churnSummaryTable.ajax.url(filterUrlSummary)
+            churnSummaryTable.load()
+
+            churnReportTable.ajax.url(filterUrlReport)
+            churnReportTable.load()
+        }
+
+        filter();
+
+
+        // Modal and Chart Logic
+        $('.viewModal').on('click', function (e) {
+            e.preventDefault();
+            $('#exampleModalFullscreen').modal('show');
+            const url = $(this).attr('data-url');
+            $('#exampleModalFullscreen').find('.modal-body').load(url, function () {
+                churnChart();
+                churnChart2();
+                churnChart3();
+            });
+        });
+
+        function churnChart() {
+            if (chart) {
+                chart.destroy(); // Clean up old chart instance
+            }
+
+            const options = {
+                chart: {
+                    height: 250,
+                    type: 'donut',
+                    dropShadow: {
+                        enabled: true,
+                        color: '#111',
+                        top: -1,
+                        left: 3,
+                        blur: 3,
+                        opacity: 0.2
+                    }
+                },
+                labels: [],
+                series: [],
+                colors: ["#845adf", "#23b7e5", "#f5b849", "#49b6f5", "#e6533c"],
+                responsive: [{
+                    breakpoint: 480,
+                    options: {
+                        chart: {width: 200},
+                        legend: {position: 'bottom'},
+                    }
+                }]
+            };
+
+            chart = new ApexCharts(document.querySelector("#donut-pattern"), options);
+            chart.render();
+
+            applyFilter1();
+        }
+
+        function churnChart2() {
+            if (chart2) {
+                chart2.destroy(); // Clean up old chart instance
+            }
+
+            var options2 = {
+                series: [44, 55, 41, 17, 15],
+                chart: {
+                    height: 300,
+                    type: 'donut',
+                },
+                plotOptions: {
+                    pie: {
+                        startAngle: -90,
+                        endAngle: 270
+                    }
+                },
+                dataLabels: {
+                    enabled: false
+                },
+                fill: {
+                    type: 'gradient',
+                },
+                legend: {
+                    formatter: function (val, opts) {
+                        return val + " - " + opts.w.globals.series[opts.seriesIndex]
+                    }
+                },
+                colors: ["#845adf", "#23b7e5", "#f5b849", "#49b6f5", "#e6533c"],
+                title: {
+                    {#text: 'Gradient Donut with custom Start-angle',#}
+                    align: 'left',
+                    style: {
+                        fontSize: '13px',
+                        fontWeight: 'bold',
+                        color: '#8c9097'
+                    },
+                },
+                legend: {
+                    position: 'bottom'
+                },
+            };
+
+            chart2 = new ApexCharts(document.querySelector("#uac-pattern"), options2);
+            chart2.render();
+
+            applyFilter2();
+        }
+
+        function churnChart3() {
+            if (chart3) {
+                chart3.destroy(); // Clean up old chart instance
+            }
+
+            var options3 = {
+                series: [44, 55, 13, 43, 22],
+                chart: {
+                    height: 300,
+                    type: 'pie',
+                },
+                colors: ["#845adf", "#23b7e5", "#f5b849", "#49b6f5", "#e6533c"],
+                labels: ['Team A', 'Team B', 'Team C', 'Team D', 'Team E'],
+                legend: {
+                    position: "bottom"
+                },
+                dataLabels: {
+                    dropShadow: {
+                        enabled: false
+                    }
+                },
+            };
+
+            chart3 = new ApexCharts(document.querySelector("#ps-pattern"), options3);
+            chart3.render();
+
+            applyFilter3();
+        }
+
+
+        // Update chart with new data
+        function updateChartData(chart, newData) {
+            console.log("New Data:", newData);  // Check the data
+
+            const newLabels = newData.map(item => item.vendorName);
+            const newSeries = newData.map(item => item.earningOnLifespan);
+
+            console.log("New Labels:", newLabels);
+            console.log("New Series:", newSeries);
+
+            chart.updateSeries(newSeries);  // Update series
+            chart.updateOptions({
+                labels: newLabels  // Update labels
+            });
+        }
+
+
+        function applyFilter1() {
+            const sDate = $('#exampleModalFullscreen #sDate').val();
+            const eDate = $('#exampleModalFullscreen #eDate').val();
+            const portal = $('#exampleModalFullscreen #portal').val();
+
+
+            // Log the values to check if they are being retrieved correctly
+            console.log("Start Date:", sDate);
+            console.log("End Date:", eDate);
+            console.log("Portal:", portal);
+
+            // Validate date range
+            if (new Date(sDate) > new Date(eDate)) {
+                alert('Start Date cannot be later than End Date');
+                return;
+            }
+
+            // Construct the URL
+            const url = `/api/v1/earningFromChurn/?sDate=${sDate}&eDate=${eDate}&portal=${portal}`;
+            console.log("Fetching data from URL:", url); // Log the URL
+
+            // Fetch the data based on the selected filters
+            fetch(url)
+                .then(response => {
+                    {#console.log("Response Status:", response.status); // Log the response status#}
+                    {#if (!response.ok) {#}
+                    {#    throw new Error('Network response was not ok');#}
+                    // }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.length === 0) {
+                        alert("No data available within the provided date range.");
+                        return;
+                    }
+
+                    // Update chart data after receiving the response
+                    updateChartData(chart, data);
+                })
+                .catch(error => {
+                    console.error('Error fetching data:', error);
+                    alert('An error occurred while fetching the data.');
+                });
+        }
+
+
+        // Update chart with new data
+        function updateChartData2(chart2, newData) {
+            console.log("New Data:", newData);  // Check the data
+
+            const newLabels = newData.map(item => item.page_name);
+            const newSeries = newData.map(item => item.page_visit_count);
+
+            console.log("New Labels:", newLabels);
+            console.log("New Series:", newSeries);
+
+            chart2.updateSeries(newSeries);  // Update series
+            chart2.updateOptions({
+                labels: newLabels  // Update labels
+            });
+        }
+
+        function applyFilter2() {
+            const sDate2 = $('#exampleModalFullscreen #sDate2').val();
+            const eDate2 = $('#exampleModalFullscreen #eDate2').val();
+            const portal2 = $('#exampleModalFullscreen #portal2').val();
+
+
+            // Log the values to check if they are being retrieved correctly
+            console.log("Start Date:", sDate2);
+            console.log("End Date:", eDate2);
+            console.log("Portal:", portal2);
+
+            // Validate date range
+            if (new Date(sDate2) > new Date(eDate2)) {
+                alert('Start Date cannot be later than End Date');
+                return;
+            }
+
+            // Construct the URL
+            const urlTwo = `/api/v1/userActivityChurn/?sDate=${sDate2}&eDate=${eDate2}&portal=${portal2}`;
+            console.log("Fetching data from URL:", urlTwo); // Log the URL
+
+            // Fetch the data based on the selected filters
+            fetch(urlTwo)
+                .then(response => {
+                    {#console.log("Response Status:", response.status); // Log the response status#}
+                    {#if (!response.ok) {#}
+                    {#    throw new Error('Network response was not ok');#}
+                    // }
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.length === 0) {
+                        alert("No data available within the provided date range.");
+                        return;
+                    }
+
+                    // Update chart data after receiving the response
+                    updateChartData2(chart2, data);
+                })
+                .catch(error => {
+                    console.error('Error fetching data:', error);
+                    alert('An error occurred while fetching the data.');
+                });
+        }
+
+
+        // Update chart with new data
+        function updateChartData3(chart3, newData) {
+            console.log("New Data:", newData);  // Check the data
+
+            const newLabels = newData.map(item => item.activePlayers);
+            const newSeries = newData.map(item => item.inactivePlayers);
+
+            console.log("New Labels:", newLabels);
+            console.log("New Series:", newSeries);
+
+            chart3.updateSeries(newSeries);  // Update series
+            chart3.updateOptions({
+                labels: newLabels  // Update labels
+            });
+        }
+
+        function applyFilter3() {
+            const sDate3 = $('#exampleModalFullscreen #sDate3').val();
+            const eDate3 = $('#exampleModalFullscreen #eDate3').val();
+            const portal3 = $('#exampleModalFullscreen #portal3').val();
+
+
+            // Log the values to check if they are being retrieved correctly
+            console.log("Start Date:", sDate3);
+            console.log("End Date:", eDate3);
+            console.log("Portal:", portal3);
+
+            // Validate date range
+            if (new Date(sDate3) > new Date(eDate3)) {
+                alert('Start Date cannot be later than End Date');
+                return;
+            }
+
+            // Construct the URL
+            const urlThree = `/api/v1/playerSurveyOnChurn/?sDate=${sDate3}&eDate=${eDate3}&portal=${portal3}`;
+            console.log("Fetching data from URL:", urlThree); // Log the URL
+
+            // Fetch the data based on the selected filters
+            fetch(urlThree)
+                .then(response => {
+                    return response.json();
+                })
+                .then(data => {
+                    if (data.length === 0) {
+                        alert("No data available within the provided date range.");
+                        return;
+                    }
+
+                    // Update chart data after receiving the response
+                    updateChartData3(chart3, data);
+                })
+                .catch(error => {
+                    console.error('Error fetching data:', error);
+                    alert('An error occurred while fetching the data.');
+                });
+        }
+
+
+    </script>
+{% endblock %}
+
+
+

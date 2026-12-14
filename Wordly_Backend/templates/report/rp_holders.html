@@ -1,0 +1,134 @@
+{% extends 'Layout_main.html' %}
+{% block content %}
+    <!-- Page Header -->
+    <div class="d-md-flex d-block align-items-center justify-content-between my-4 page-header-breadcrumb">
+        <h1 class="page-title fw-semibold fs-18 mb-0">Point Holders Data</h1>
+    </div>
+    <!-- Page Header Close -->
+    <!-- Start:: row-2 -->
+    <div class="row">
+        <div class="col-xl-12">
+            <!-- Filters -->
+            <form action="" method="get" class="row g-3 align-items-center">
+                <div class="col-auto">
+                    <label for="start_date" class="form-label">From Date:</label>
+                    <input type="date" id="start_date" name="start_date" class="form-control">
+                </div>
+                <div class="col-auto">
+                    <label for="end_date" class="form-label">To Date:</label>
+                    <input type="date" id="end_date" name="end_date" class="form-control">
+                </div>
+
+                <div class="col-auto d-flex ms-auto">
+                    <button type="button" onclick="filter()" class="btn btn-primary">Apply Filters</button>
+                </div>
+            </form>
+            <br>
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="card custom-card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                Details
+                            </div>
+                        </div>
+                        <div class="card-body table-responsive overflow-scroll horizontal-scroll-wrapper overflow-auto" id="scroll-vertical_wrapper">
+                            <table id="revenue" class="table table-bordered text-nowrap"
+                                   style="width:100%">
+                                <thead class="table-primary mb-0 text-center  ">
+                                <tr>
+                                    <th>Referee</th>
+                                    <th>Referal User</th>
+                                    <th>Point</th>
+                                </tr>
+                                </thead>
+                                <tbody class="table-primary mb-0 text-center ">
+
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="edit_modal" tabindex="-1"
+         aria-labelledby="edit_modal" data-bs-keyboard="false"
+         aria-hidden="true">
+        <!-- Scrollable modal -->
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title" id="staticBackdropLabel3">Edit Question
+                    </h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+
+
+{% block js %}
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+        $('#start_date').val(new Date().toISOString().slice(0, 10))
+        $('#end_date').val(new Date().toISOString().slice(0, 10))
+
+        let ajax_url = "{% url 'redeemed_point_holders' %}";
+        let table = $('#revenue').DataTable({
+            order: [[0, 'desc']],
+            dom: 'Bfrtip',
+            buttons: [
+                'excel'
+            ],
+            scrollX: true,
+            ajax: {
+                url: ajax_url,
+                type: 'GET',
+                dataSrc: "",
+            },
+            columns: [
+                {data: "referee_username"},
+                {data: "referral_username"},
+                {data: "point"},
+            ],
+        });
+
+
+            $('#session-users').closest('.col-xl-12').hide();
+
+            function filter() {
+                let start_date = $('#start_date').val();
+                let end_date = $('#end_date').val();
+
+
+                if (start_date && end_date) {
+                    let url = ajax_url + `?start_date=${start_date}&end_date=${end_date}`;
+
+                    table.ajax.url(url).load();
+
+                    axios.get(url)
+                        .then(function (response) {
+                            let data = response.data;
+                            graph_api(data);
+                            $('#session-users').closest('.col-xl-12').show();
+                        })
+                        .catch(function (error) {
+                            console.error('Error fetching API data:', error);
+                        });
+                } else {
+                    $('#session-users').closest('.col-xl-12').hide();
+                }
+            }
+    </script>
+{% endblock %}
+

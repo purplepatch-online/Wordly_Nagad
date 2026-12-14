@@ -1,0 +1,67 @@
+<div class="row">
+    <div class="col-xl-12">
+        <!-- Filters -->
+        <form action="" id="dailySum" method="get" class="row g-3 align-items-center">
+            <div class="col-auto">
+                <label for="from_date" class="form-label">From Date:</label>
+                <input type="date" id="from_date" name="from_date" class="form-control" value="{% now "Y-m-d" %}">
+            </div>
+            <div class="col-auto">
+                <label for="to_date" class="form-label">To Date:</label>
+                <input type="date" id="to_date" name="to_date" class="form-control" value="{% now "Y-m-d" %}">
+            </div>
+            <div class="col-auto">
+                <label for="typeSub" class="form-label">Sub Type:</label>
+                <select id="typeSub" name="typeSub" class="form-control">
+                    {#                    <option value="">All</option>#}
+                        <option value="Daily">Quiz protidin</option>
+                        <option value="Sports">Sports Quiz</option>
+                        <option value="BCS">BCS প্রস্তুতি</option>
+                        <option value="Tournament">Tournament</option>
+                        <option value="Wordly">Wordly</option>
+                </select>
+            </div>
+            <div class="col-auto">
+                <label for="maxWins" class="form-label">Max Wins:</label>
+                <input type="number" id="maxWins" name="maxWins" class="form-control" min="3" value="3">
+            </div>
+
+            <div class="col-auto d-flex ms-auto">
+                <button type="button" onclick="allDailyWinnerSum()" class="btn btn-primary">Apply Filters</button>
+            </div>
+        </form>
+
+        <br>
+
+        <div class="row">
+            <div class="col-xl-12">
+                <div class="card custom-card">
+                    <div class="card-header">
+                        <div class="card-title">Summary</div>
+                    </div>
+                    <div class="card-body table-responsive">
+                        <table id="DailyWinnerTableSum" class="table table-bordered text-wrap" style="width:100%">
+                            <thead class="table-primary mb-0 text-center">
+                            <tr>
+                                <th>Service</th>
+                                <th>MSISDN</th>
+                                <th>Win Count</th>
+                                <th>Win Amount</th>
+                                <th>Payer</th>
+                                <th>Total Score</th>
+                                <th>Total Time</th>
+                            </tr>
+                            </thead>
+                            <tbody class="table-primary fs-6 mb-0 text-center fw-semibold">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+

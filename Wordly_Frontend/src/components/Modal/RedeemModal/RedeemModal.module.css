@@ -1,0 +1,23 @@
+.redeemButton{
+  width: 30%;
+  border-radius: var(--radius-pill);
+  background: var(--mainAccentColor);
+  color: var(--text-on-dark);
+  margin: 0 auto;
+}
+
+.inputBox{
+  width: 100%;
+  border-radius: var(--radius-sm);
+  border: none;
+  text-align: center;
+  
+}
+
+.inputBox:focus{
+  outline: none;
+}
+
+.inputBox{
+  -webkit-user-select: text;
+}

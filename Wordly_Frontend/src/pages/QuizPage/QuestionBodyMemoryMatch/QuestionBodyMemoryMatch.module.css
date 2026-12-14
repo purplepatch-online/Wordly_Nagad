@@ -1,0 +1,593 @@
+@import url("https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&display=swap");
+
+:root {
+  --primary: #9e4be3;
+  --primary-light: #f0e7ff;
+  --secondary: #4a90e2;
+  --success: #1bff79;
+  --warning: #ffd700;
+  --danger: #fa6868;
+  --light: #f9f9f9;
+  --dark: #333;
+  --gray: #6c757d;
+  --border: #ddd;
+  --timer-yellow: #f7da21;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.gameContainer {
+  /* Removes the ~300ms double-tap-zoom delay during rapid card flipping */
+  touch-action: manipulation;
+  width: 100%;
+  margin: 0 auto;
+  padding: 16px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background-color: #00578000;
+  font-family: "Hind Siliguri", sans-serif;
+  overflow-y: auto;
+  height: auto;
+}
+
+.logoContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 0px 0px;
+  flex-direction: column;
+}
+
+.logo {
+  font-size: 28px;
+  width: 120px;
+  font-weight: bold;
+  color: #fff;
+  text-align: center;
+  letter-spacing: 2px;
+}
+
+.topInfoContainer {
+  width: 100%;
+  padding: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+.timerContainer {
+  width: 80%;
+  height: 5px;
+  background: #ccc;
+  border-radius: 30px;
+  overflow: hidden;
+}
+
+.timerBar {
+  height: 100%;
+  background: var(--success);
+  border-radius: 30px;
+  transition: width 1s linear;
+}
+
+.statsContainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 16px;
+  border: 2px solid #fff;
+  border-radius: 6px;
+  padding: 12px 16px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+}
+
+.statItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #fff;
+  font-weight: 600;
+}
+
+.statLabel {
+  font-size: 16px;
+}
+
+.statValue {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.difficultyContainer {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin: 16px 0;
+  flex-wrap: wrap;
+}
+
+.difficultyBtn {
+  padding: 8px 16px;
+  border: 2px solid #fff;
+  border-radius: 15px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  backdrop-filter: blur(10px);
+  min-width: 80px;
+  text-align: center;
+}
+
+.difficultyBtn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.difficultyBtn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+.gameBoard {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 20px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  margin: 0 auto;
+  width: 100%;
+  max-width: 500px;
+}
+
+.cardsGrid {
+  display: grid;
+  gap: 8px;
+  justify-content: center;
+  justify-items: center;
+}
+
+.cardsGrid.beginner {
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+.cardsGrid.intermediate {
+  grid-template-columns: repeat(6, 1fr);
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.cardsGrid.advanced {
+  grid-template-columns: repeat(8, 1fr);
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.card {
+  aspect-ratio: 1;
+  width: 100%;
+  max-width: 70px;
+  background: linear-gradient(135deg, var(--primary) 0%, #7a3cb5 100%);
+  border-radius: 8px;
+  cursor: pointer;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.6s;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.card.flipped {
+  transform: rotateY(180deg);
+}
+
+.card.matched {
+  animation: matchPulse 0.5s ease;
+  pointer-events: none;
+}
+
+@keyframes matchPulse {
+  0% {
+    transform: scale(1) rotateY(180deg);
+  }
+  50% {
+    transform: scale(1.1) rotateY(180deg);
+  }
+  100% {
+    transform: scale(1) rotateY(180deg);
+  }
+}
+
+.cardFace {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+}
+
+.cardFront {
+  background: white;
+  color: black;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.cardBack {
+  background: white;
+  transform: rotateY(180deg);
+  border: 2px solid var(--primary-light);
+  font-size: 24px;
+}
+
+.controlsContainer {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin: 20px 0px 6px;
+  flex-wrap: wrap;
+}
+
+.gameBtn {
+  padding: 12px 24px;
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(158, 75, 227, 0.3);
+  min-width: 120px;
+}
+
+.gameBtn:hover {
+  background: #8a3fd1;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(158, 75, 227, 0.4);
+}
+
+.secondaryBtn {
+  background: rgba(255, 255, 255);
+  color: #000000;
+  border: 2px solid #fff;
+  backdrop-filter: blur(10px);
+}
+
+.secondaryBtn:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.modalContent {
+  background: white;
+  border-radius: 20px;
+  padding: 30px;
+  max-width: 400px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  animation: modalSlideIn 0.3s ease;
+}
+
+@keyframes modalSlideIn {
+  from {
+    transform: translateY(-50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.modalTitle {
+  color: var(--primary);
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.modalText {
+  font-size: 16px;
+  color: var(--dark);
+  margin-bottom: 20px;
+  line-height: 1.5;
+}
+
+.modalControls {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+/* Next level progress section */
+.nextLevelSection {
+  background: #f5f0ff;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.nlLevelRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.nlCurrentLevel {
+  font-size: 13px;
+  font-weight: 600;
+  color: #9e4be3;
+  background: #ede7f6;
+  padding: 2px 10px;
+  border-radius: 20px;
+}
+
+.nlArrow {
+  font-size: 14px;
+  color: #aaa;
+}
+
+.nlNextLevel {
+  font-size: 13px;
+  font-weight: 600;
+  color: #555;
+  background: #f0f0f0;
+  padding: 2px 10px;
+  border-radius: 20px;
+}
+
+.nlLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: #666;
+  margin-bottom: 8px;
+}
+
+.nlBarRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.nlProgressBar {
+  flex: 1;
+  height: 8px;
+  background: #ddd;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.nlProgressFill {
+  height: 100%;
+  background: linear-gradient(90deg, #9e4be3, #764ba2);
+  border-radius: 4px;
+  transition: width 0.4s ease;
+}
+
+.nlProgressText {
+  font-size: 13px;
+  font-weight: 700;
+  color: #555;
+  min-width: 28px;
+  text-align: right;
+}
+
+.nlUnlocked {
+  font-size: 13px;
+  font-weight: 600;
+  color: #2e7d32;
+}
+
+.nlHint {
+  font-size: 12px;
+  color: #888;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+
+
+  .logo {
+    font-size: 28px;
+  }
+
+  .cardsGrid.beginner {
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 280px;
+    gap: 6px;
+  }
+
+  .cardsGrid.intermediate {
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 280px;
+    gap: 6px;
+  }
+
+  .cardsGrid.advanced {
+    grid-template-columns: repeat(4, 1fr);
+    max-width: 280px;
+    gap: 6px;
+  }
+
+  .card {
+    max-width: 60px;
+  }
+
+  .cardFace {
+    font-size: 18px;
+  }
+
+  .cardFront {
+    font-size: 16px;
+  }
+
+  .cardBack {
+    font-size: 20px;
+  }
+
+  .statsContainer {
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 12px;
+    padding: 8px 12px;
+  }
+
+  .statItem {
+    /* min-width: 80px; */
+    font-size: 14px;
+  }
+
+  .difficultyContainer {
+    gap: 6px;
+    margin: 12px 0;
+  }
+
+  .difficultyBtn {
+    padding: 6px 12px;
+    font-size: 12px;
+    min-width: 70px;
+  }
+
+  .gameBtn {
+    padding: 10px 20px;
+    font-size: 14px;
+    min-width: 100px;
+  }
+
+  .modalContent {
+    padding: 20px;
+    margin: 10px;
+  }
+
+  .modalTitle {
+    font-size: 20px;
+  }
+
+  .modalText {
+    font-size: 14px;
+  }
+}
+
+/* Badge earned modal */
+.badgeModalImg {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  margin-bottom: 8px;
+}
+
+.badgeModalSkip {
+  margin-top: 12px;
+  background: none;
+  border: none;
+  color: #474747;
+  font-size: 16px;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.shareIconsRow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+.shareIcon {
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  display: block;
+}
+
+.iconWhatsapp { color: #25D366; }
+.iconFacebook { color: #1877F2; }
+.iconTelegram { color: #0088cc; }
+
+@media (max-width: 480px) {
+  .cardsGrid.beginner,
+  .cardsGrid.intermediate,
+  .cardsGrid.advanced {
+    max-width: 240px;
+    gap: 4px;
+  }
+
+  .card {
+    max-width: 50px;
+  }
+
+  .cardFace {
+    font-size: 16px;
+  }
+
+  .cardFront {
+    font-size: 14px;
+  }
+
+  .cardBack {
+    font-size: 18px;
+  }
+
+  .statsContainer {
+    /* flex-direction: column; */
+    gap: 8px;
+    align-items: stretch;
+  }
+
+  .statItem {
+    justify-content: space-between;
+    /* width: 100%; */
+  }
+
+  .controlsContainer {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .gameBtn {
+    width: 100%;
+    max-width: 200px;
+  }
+}

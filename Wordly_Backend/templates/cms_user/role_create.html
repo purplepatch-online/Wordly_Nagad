@@ -1,0 +1,91 @@
+{% extends 'Layout_main.html' %}
+{% block content %}
+     <!-- Page Header -->
+    <div class="d-md-flex d-block align-items-center justify-content-between my-4 page-header-breadcrumb">
+        <h1 class="page-title fw-semibold fs-18 mb-0">Create New User</h1>
+    </div>
+    <!-- Page Header Close -->
+<form action="{% url 'role_create' %}" method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <input type="submit" value="Submit">
+</form>
+{% endblock %}
+{% block js %}
+    <script>
+        $(document).ready(function () {
+
+            $(".related-widget-wrapper:has(table)").addClass('related-widget-wrapper-user-permissions');
+            $('#perm_view_select_all').on('change', function () {
+                var state = $(this).prop('checked');
+                $('#tabular_permissions').find('tr td.view').find('input').each(function (i, e) {
+                    $(e).prop('checked', state)
+                })
+            });
+            $('#perm_add_select_all').on('change', function () {
+                var state = $(this).prop('checked');
+                $('#tabular_permissions').find('tr td.add').find('input').each(function (i, e) {
+                    $(e).prop('checked', state)
+                })
+            });
+            $('#perm_change_select_all').on('change', function () {
+                var state = $(this).prop('checked');
+                $('#tabular_permissions').find('tr td.change').find('input').each(function (i, e) {
+                    $(e).prop('checked', state)
+                })
+            });
+            $('#perm_delete_select_all').on('change', function () {
+                var state = $(this).prop('checked');
+                $('#tabular_permissions').find('tr td.delete').find('input').each(function (i, e) {
+                    $(e).prop('checked', state)
+                })
+            });
+            $('.select-all.select-row').on('change', function () {
+                var $this = $(this);
+                $this.parents('tr').find('.checkbox').not('.select-all').each(function (i, elem) {
+                    $(elem).prop('checked', $this.prop('checked'));
+                })
+            });
+
+            $('tbody tr').find('.view').closest('tr').each(function () {
+                let checked_input = $(this).find('.view,.change,.delete,.add').find('input:checked').length
+                let all_input = $(this).find('.view,.change,.delete,.add').find('input').length
+
+                if (checked_input == all_input) {
+                    $(this).find('.select-all').prop('checked', true)
+                }
+
+            })
+
+            $('.view,.delete,.add,.change').on('change', function () {
+                let checked_input = $(this).closest('tr').find('.view,.change,.delete,.add').find('input:checked').length
+                let all_input = $(this).closest('tr').find('.view,.change,.delete,.add').find('input').length
+                $(this).closest('tr').find('.select-all').prop('checked', false)
+                if (checked_input == all_input) {
+                    $(this).closest('tr').find('.select-all').prop('checked', true)
+                }
+            })
+
+
+            $('[type="checkbox"]').on('change', function () {
+                set_permissions()
+            });
+            set_permissions();
+        });
+        let set_permissions = function () {
+            console.log('checked')
+            $('[name="permissions"]').html('');
+            $('tbody .select-all').each(function () {
+                let model_name = $(this).attr('data-model-name')
+                if (model_name) {
+                    $(this).closest('tr').find('input.view,input.add,input.change,input.delete').each(function () {
+                        if ($(this).is(':checked')) {
+                            let value = $(this).attr('data-perm-id')
+                            $('[name="permissions"]').append($("<option></option>").val(value).prop('selected', true))
+                        }
+                    });
+                }
+            });
+        }
+    </script>
+{% endblock %}

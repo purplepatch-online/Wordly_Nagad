@@ -1,0 +1,93 @@
+.container {
+  border-radius: var(--radius-md);
+  padding: 24px 16px 32px 16px;
+  text-align: center;
+}
+
+.header {
+  color: var(--text-on-dark);
+  padding: 30px;
+  border-radius: var(--radius-md);
+  position: relative;
+  display: flex;
+  gap: 10px;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-md);
+
+}
+.trophy {
+  width: 60px;
+  aspect-ratio: 1/1;
+}
+.score {
+  font-size: 16px;
+  padding: 8px;
+  border-radius: var(--radius-sm);
+  background: #ffffff1a;
+  width: 100%;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px 0;
+  background-color: var(--surface-card);
+  padding: 15px;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+}
+
+.stats div {
+  text-align: center;
+  flex: 1;
+}
+
+.stats div:not(:last-child) {
+  border-right: 1px solid #ddd;
+}
+
+.button {
+  background-color: var(--color-purple);
+  color: var(--text-on-dark);
+  padding: 7px 10px;
+  border: none;
+  border-radius: var(--radius-pill);
+  margin: 10px 0;
+  cursor: pointer;
+  width: 100%;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.buttonOutline {
+  background-color: transparent;
+  color: var(--color-purple);
+  padding: 7px 10px;
+  border: 2px solid var(--color-purple);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  width: 100%;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.congratsTitle {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.congratsText {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.fireworks{
+  position: absolute;
+  width: 100%;
+  bottom: 0px;
+  scale: 0.6;
+  display: none;
+}

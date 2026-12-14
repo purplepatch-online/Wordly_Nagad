@@ -1,0 +1,75 @@
+<div class="card-body">
+    {{ form.errors }}
+    <form action ="{% url 'question_update' questions.id %}"  id="question_form" method="PUT">
+        {% csrf_token %}
+
+        <input type="hidden" value="{{ object.pk }}" name="pk">
+
+        <div class="mb-3">
+            <label for="question" class="form-label fs-14 text-dark">Question: </label>
+            <input type="text" class="form-control" id="question" name="question" value="{{ object.question }}">
+        </div>
+
+        <div class="mb-3">
+            <label for="category" class="form-label fs-14 text-dark">Category: </label>
+            <select class="form-select" id="category" name="category" value="{{ object.category }}">
+                {% for category in categories %}
+                    <option value="{{ category.id }}">{{ category.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="options_nub" class="form-label fs-14 text-dark">Options: </label>
+            <input type="text" class="form-control" id="options_nub" name="options_nub" value="{{ object.options_nub }}">
+        </div>
+        <div class="mb-3">
+            <label for="option1" class="form-label fs-14 text-dark">Option 1: </label>
+            <input type="text" class="form-control" id="option1" name="option1" value="{{ object.option1 }}">
+        </div>
+        <div class="mb-3">
+            <label for="option2" class="form-label fs-14 text-dark">Option 2: </label>
+            <input type="text" class="form-control" id="option2" name="option2" value="{{ object.option2 }}">
+        </div>
+        <div class="mb-3">
+            <label for="option3" class="form-label fs-14 text-dark">Option 3: </label>
+            <input type="text" class="form-control" id="option3" name="option3" value="{{ object.option3 }}">
+        </div>
+        <div class="mb-3">
+            <label for="option3" class="form-label fs-14 text-dark">Option 4: </label>
+            <input type="text" class="form-control" id="option3" name="option4" value="{{ object.option4 }}">
+        </div>
+        <div class="mb-3">
+            <label for="ans" class="form-label fs-14 text-dark">Answer: </label>
+{#            <input type="text" class="form-control" id="ans" name="ans" value="{{ object.ans }}">#}
+            <select class="form-select" id="ans" name="ans" value="{{ object.ans }}">
+                <option value="option1">Option 1</option>
+                <option value="option2">Option 2</option>
+                <option value="option3">Option 3</option>
+                <option value="option3">Option 4</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="weightage" class="form-label fs-14 text-dark">Complexity Level: </label>
+{#            <input type="text" class="form-control" id="weightage" name="weightage" value="{{ object.weightage }}">#}
+            <select class="form-select" id="weightage" name="weightage" value="{{ object.weightage }}">
+                {% for weightage in weightages %}
+                    <option value="{{ weightage.id }}">{{ weightage.complexity_level }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+
+        <div class="d-flex justify-content-between">
+            <button class="btn btn-primary" type="submit" value="Submit">Submit</button>
+        </div>
+    </form>
+</div>
+
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-warning" role="alert">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}

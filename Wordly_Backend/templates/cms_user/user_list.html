@@ -1,0 +1,203 @@
+{% extends 'Layout_main.html' %}
+{% block content %}
+{% load static %}
+ <!-- Start:: row-1 -->
+    <div class="row">
+        <div class="col-xl-12">
+            <!-- Filters -->
+            <br>
+            <form action="" method="get" class="row g-3 align-items-center">
+                <div class="col-auto d-flex ms-auto">
+                    <a class="btn btn-primary me-2" id="user_form" href="{% url 'user_create' %}">Add New User <i class="bi bi-plus-lg ms-2"></i></a>
+                </div>
+            </form>
+            <br>
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="card custom-card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                User List
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div class="table-responsive">
+                            <table id="file-export" class="table text-nowrap table-bordered" style="width:100%">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Username</th>
+
+                                    <th scope="col">Email</th>
+                                    <th scope="col">MSISDN</th>
+                                    <th scope="col">Designation</th>
+                                    <th scope="col">Role</th>
+                                    <th scope="col">Company</th>
+                                     <th scope="col">Created at</th>
+                                      <th scope="col">Updated at</th>
+                                    <th scope="col">Action</th>
+                                </tr>
+
+                                <tbody>
+                                    {% for user in object_list %}
+                                        <tr>
+                                            <td><span class="badge bg-success-transparent">Active</span></td>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    {{ user.username }}
+                                                </div>
+                                            </td>
+
+                                            <td>{{ user.email }}</td>
+                                             <td>{{ user.profile.msisdn }}</td>
+                                             <td>{{ user.profile.designation }}</td>
+                                            <td>{{ user.groups.first.name }}</td>
+                                             <td>{{ user.profile.company.name }}</td>
+                                              <td>{{ user.profile.created_at }}</td>
+                                               <td>{{ user.profile.updated_at }}</td>
+                                            <td>
+                                                <div class="hstack gap-2 flex-wrap">
+                                                    <button href="" id="user_form" data-url="{% url 'user_update' user.id %}"
+                                                       class="text-info fs-14 lh-1 openModalBtn">
+                                                        <i class="ri-edit-line"></i></button>
+                                                    <button href="" data-url="{% url 'user_delete' user.id %}" class="text-danger fs-14 lh-1 delete-record"><i
+                                                            class="ri-delete-bin-5-line"
+                                                            data-url="{% url 'user_delete' user.id %}"></i>
+                                                            </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End:: row-1 -->
+    <div class="modal fade" id="edit_modal" tabindex="-1"
+         aria-labelledby="edit_modal" data-bs-keyboard="false"
+         aria-hidden="true">
+        <!-- Scrollable modal -->
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title" id="staticBackdropLabel3">Edit User
+                    </h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+{% block js %}
+   <!-- JavaScript to handle the click event and open the modal -->
+       <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.6.2/axios.min.js" integrity="sha512-b94Z6431JyXY14iSXwgzeZurHHRNkLt9d6bAHt7BZT38eqV+GyngIi/tVye4jBKPYQ2lBdRs0glww4fmpuLRwA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.11.2/jquery-ui.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.6.2/axios.min.js" integrity="sha512-b94Z6431JyXY14iSXwgzeZurHHRNkLt9d6bAHt7BZT38eqV+GyngIi/tVye4jBKPYQ2lBdRs0glww4fmpuLRwA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script>
+
+    $(document).ready(function () {
+        $('html').on('submit', '#user_form', function (e) {
+                e.preventDefault();
+                axios.defaults.xsrfHeaderName = "X-CSRFTOKEN";
+                axios.defaults.xsrfCookieName = "csrftoken";
+                const config = {
+                    headers: {
+                        'content-type': 'multipart/form-data'
+                    }
+                }
+                $('html').find('.user-form-error').remove()
+                let form_data = objectifyForm($(this).serializeArray());
+                console.log(form_data);
+                let id = $(this).attr('data-id');
+                if (id) {
+                      axios.put(`/api/v1/users/${id}/`, form_data)
+                        .then(function (response) {
+                            console.log(response);
+                            {#table.ajax.reload();#}
+                          window.location.reload();
+
+                            $('#edit_modal').find('[aria-label="Close"]').click()
+                        })
+                        .catch(function (error) {
+                            console.log(error);
+                            let errors = error.response.data;
+                            Object.entries(errors).forEach(function (item){
+                                $(`[name="${item[0]}"]`).closest('.mb-3').append(`<span class="question-form-error text-bg-danger">${item[1]}</span>`)
+                            })
+                        });
+
+                } else {
+                    axios.post('/api/v1/users/', form_data)
+                        .then(function (response) {
+                            console.log(response);
+                            {#table.ajax.reload();#}
+                            $('#edit_modal').find('[aria-label="Close"]').click()
+                        })
+                        .catch(function (error) {
+                            console.log(error.response.data);
+                            let errors = error.response.data;
+                            Object.entries(errors).forEach(function (item){
+                                $(`[name="${item[0]}"]`).closest('.mb-3').append(`<span class="question-form-error text-bg-danger">${item[1]}</span>`)
+                            })
+
+                        });
+
+                }
+
+            });
+       $('.openModalBtn').on('click', function () {
+                $('#edit_modal').modal('show');
+                let url = $(this).attr('data-url')
+                $('#edit_modal').find('.modal-body').load(url);
+        });
+
+        $('html').on('click', '.ri-delete-bin-5-line', function (e) {
+                e.preventDefault()
+                console.log('click')
+                delete_records($(this))
+            })
+            function delete_records(button) {
+                const url = button.attr('data-url');
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "You won't be able to revert this!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes, delete it!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            type: 'POST',
+                            url: url,
+                            data: {
+                                csrfmiddlewaretoken: '{{ csrf_token }}',
+                            },
+                            success: function (response) {
+                                // Handle the success response here
+                                location.reload();
+                            },
+                            error: function (error) {
+                                // Handle the error response here
+                                console.error('Error:', error);
+                                Swal.fire('Error!', 'An error occurred while deleting the question.', 'error');
+                            }
+                        });
+                    }
+                });
+            }
+    });
+
+    </script>
+{% endblock %}

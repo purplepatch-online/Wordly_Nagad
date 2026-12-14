@@ -1,0 +1,46 @@
+.ppm_navbar {
+  height: 54px;
+  width: 100%;
+  padding: 16px 16px 16px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  z-index: 9;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 20px;
+  background: var(--surface-card);
+}
+/* Padding + equal negative margin grows the tap target to 44x44
+   without shifting the icon or the fixed 54px navbar height. */
+.toggleBtnWrap {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  margin: -8px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.toggleBtn{
+  cursor: pointer;
+  height: 28px;
+  display: block;
+}
+
+.ppm_logo{
+  height: 32px;
+}
+
+/* The bell is a hidden placeholder today (opacity:0, no handler, aria-hidden).
+   Sized to a 44px box now so it is already compliant when it is switched on.
+   When it becomes interactive, wrap it in a <button> using .toggleBtnWrap. */
+.bell {
+  height: 28px;
+  box-sizing: content-box;
+  padding: 8px;
+  margin: -8px;
+}

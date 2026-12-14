@@ -1,0 +1,50 @@
+.refundBtn{
+  color: #1600ac;
+  border: 1px solid #1600ac;
+  border-radius: var(--radius-sm);
+}
+
+.modalContentTcModalTournament{
+  border-radius: var(--radius-lg);
+  width: 94%;
+  margin: 0 auto;
+  background: var(--surface-card);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.tableContainer {
+  overflow-x: auto;
+}
+.rewardsTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+
+.rewardsTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+}
+
+.rewardsTable th,
+.rewardsTable td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
+}
+
+.rewardsTable th {
+  background-color: #f2f2f2;
+  font-weight: bold;
+}
+
+.rewardsTable tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.rewardsTable tr:hover {
+  background-color: #f1f1f1;
+}

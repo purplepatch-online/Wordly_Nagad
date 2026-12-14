@@ -1,0 +1,60 @@
+
+<div class="card-body">
+    <form action ="{% url 'rule_create' %}" id="rule_form" method="POST">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="event_type" class="form-label fs-14 text-dark">Event Type: </label>
+            <input type="text" class="form-control" id="event_type" name="event_type" value="">
+        </div>
+        <div class="mb-3">
+            <label for="events" class="form-label fs-14 text-dark">Events: </label>
+            <input type="text" class="form-control" id="events" name="events" value="">
+        </div>
+        <div class="mb-3">
+            <label for="category" class="form-label fs-14 text-dark">Category: </label>
+                 {{ form.category }}
+        </div>
+        <div class="mb-3">
+            <label for="weightage" class="form-label fs-14 text-dark">Weightage: </label>
+            {{ form.weightage }}
+        </div>
+        <div class="mb-3">
+            <label for="round" class="form-label fs-14 text-dark">Round: </label>
+            <input type="text" class="form-control" id="round" name="round" value="">
+        </div>
+        <div class="mb-3">
+            <label for="question_set" class="form-label fs-14 text-dark">Question Set: </label>
+            <input type="text" class="form-control" id="question_set" name="question_set" value="">
+        </div>
+        <div class="mb-3">
+            <label for="passing_score" class="form-label fs-14 text-dark">Passing Score: </label>
+            <input type="text" class="form-control" id="passing_score" name="passing_score" value="">
+        </div>
+        <div class="mb-3">
+            <label for="allocated_time" class="form-label fs-14 text-dark">Allocated Time: </label>
+            <input type="text" class="form-control" id="allocated_time" name="allocated_time" value="">
+        </div>
+        <div class="mb-3">
+            <label for="banner_url" class="form-label fs-14 text-dark">Banner Url: </label>
+            <input type="text" class="form-control" id="banner_url" name="banner_url" value="">
+        </div>
+        <div class="mb-3">
+            <label for="status" class="form-label fs-14 text-dark">Status: </label>
+            <select class="form-select" id="status" name="status">
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+            </select>
+        </div>
+        <div class="d-flex justify-content-between">
+            <button class="btn btn-primary" type="submit" value="Submit">Submit</button>
+        </div>
+    </form>
+</div>
+<!-- Inside your question_create.html template -->
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-warning" role="alert">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}

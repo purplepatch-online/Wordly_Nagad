@@ -1,0 +1,52 @@
+<div class="card-body">
+    {{ form.errors }}
+    <form action ="{% url 'user_update' user.id %}" id="user_form" method="POST" data-id="{{ object.pk }}">
+        {% csrf_token %}
+
+        <input type="hidden" value="{{ object.pk }}" name="pk">
+
+        <div class="mb-3">
+            <label for="username" class="form-label fs-14 text-dark">Username: </label>
+            <input type="text" class="form-control" id="username" name="username" value="{{ object.username }}">
+        </div>
+        <div class="mb-3">
+            <label for="email" class="form-label fs-14 text-dark">Email: </label>
+            <input type="text" class="form-control" id="email" name="email" value="{{ object.email }}">
+        </div>
+        <div class="mb-3">
+            <label for="msisdn" class="form-label fs-14 text-dark">MSISDN: </label>
+            <input type="text" class="form-control" id="msisdn" name="msisdn" value="{{ object.profile.msisdn }}">
+        </div>
+         <div class="mb-3">
+            <label for="designation" class="form-label fs-14 text-dark">Designation: </label>
+            <input type="text" class="form-control" id="designation" name="designation" value="{{ object.profile.designation }}">
+        </div>
+
+        <div class="mb-3">
+            <label for="role" class="form-label fs-14 text-dark">Role: </label>
+            <select class="form-select" id="role" name="role">
+                {% for group in groups %}
+                    <option value="{{ group.id}}" {% if group.name == object.groups.first.name %}selected{% endif %}>
+                        {{ group.name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+         <div class="mb-3">
+             <label for="company" class="form-label fs-14 text-dark">Company: </label>
+                <select class="form-select" id="company" name="company">
+                    {% for company in companies %}
+                        <option value="{{ company.id}}" {% if company.name == object.companies.first.name %}selected{% endif %}>
+                            {{ company.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+         </div>
+
+
+        <div class="d-flex justify-content-between">
+            <button class="btn btn-primary" type="submit" value="Submit">Submit</button>
+        </div>
+    </form>
+</div>

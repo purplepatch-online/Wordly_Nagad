@@ -1,0 +1,75 @@
+.container {
+  padding: 24px 16px;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+  font-family: var(--font-display);
+}
+
+.badgeItem {
+  display: flex;
+  align-items: center;
+  background-color: var(--surface-card);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  margin-bottom: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.badgeImage {
+  width: 60px;
+  height: 60px;
+  margin-right: 12px;
+}
+
+.badgeInfo {
+  flex-grow: 1;
+}
+
+.badgeName {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.quizName {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.shareButton {
+  background-color: #007bff;
+  color: var(--text-on-dark);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 8px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.shareButton:hover {
+  background-color: #0056b3;
+}
+
+.shareIcons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.shareIcon {
+  width: 30px;
+  height: 30px;
+  cursor: pointer;
+  display: block;
+}
+
+.iconWhatsapp { color: #25D366; }
+.iconFacebook { color: #1877F2; }
+.iconTelegram { color: #0088cc; }

@@ -1,0 +1,42 @@
+.contactVis {
+  width: 35%;
+}
+.socialIconBox {
+  font-size: xx-large;
+}
+.modalSubsCustom{
+  font-size: 18px;
+  text-align: center;
+  font-weight: 600;
+}
+.khelunBtn{
+  width: 180px;
+  padding: 3px 10px;
+  margin: 16px auto 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: #FF0066;
+  color: var(--text-on-dark);
+  border: none;
+  border-radius: var(--radius-pill);
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Secondary action — deliberately quiet so it does not compete with খেলুন */
+.manageSubsBtn{
+  display: block;
+  margin: 12px auto 0;
+  padding: 8px 12px;
+  background: none;
+  border: none;
+  color: var(--color-purple);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}

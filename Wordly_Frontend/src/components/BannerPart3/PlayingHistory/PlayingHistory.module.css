@@ -1,0 +1,105 @@
+.playingHistoryContainer {
+  padding: 0px 16px;
+}
+
+.historyTitle {
+  font-size: 18px;
+  /* Pinned because this element moved h3 -> h2 and the two tags have different
+     user-agent top margins (1em vs 0.83em). 1em is what the h3 rendered with. */
+  margin-top: 1em;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.historyList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.historyItemContainer {
+  background: var(--surface-card);
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-md);
+}
+
+.historyItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+}
+
+.leftSection {
+  flex: 1;
+  margin-right: 16px;
+}
+
+.quizInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+
+/* h4 -> h3: the section title above is now an h2, so these move up a level
+   with it. font-size/weight are set explicitly here, so nothing shifts. */
+.quizInfo h3 {
+  margin: 0;
+  font-size: 16px;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.quizInfo p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--text-secondary);
+  font-weight: 400;
+}
+.scoreText{
+  font-weight: 600;
+}
+.progressSection {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.progressBar {
+  flex: 1;
+  height: 6px;
+  background: var(--surface-card);
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  background: #361B83;
+  border-radius: var(--radius-xs);
+}
+
+.percentageText {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+.playAgainBtn {
+  background: var(--color-purple);
+  color: var(--text-on-dark);
+  border: none;
+  padding: 6px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.playAgainBtn:hover {
+  background: var(--color-purple);
+}

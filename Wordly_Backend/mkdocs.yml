@@ -1,0 +1,9 @@
+site_name: QuizMaster Documentation
+nav:
+  - পরিচিতি: docs/index.md
+  - সেটআপ: docs/setup.md
+  - স্থাপত্য: docs/architecture.md
+  - API রেফারেন্স: docs/api_reference.md
+  - কন্ট্রিবিউশন: docs/contributing.md
+theme:
+  name: material

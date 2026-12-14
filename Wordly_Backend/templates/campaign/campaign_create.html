@@ -1,0 +1,66 @@
+<div class="card-body">
+    <form action="{% url 'campaign_create' %}" id="campaign_form" method="POST">
+        {% csrf_token %}
+        <div class="mb-3">
+            <label for="name" class="form-label fs-14 text-dark">Name: </label>
+            <input type="text" class="form-control" id="name" name="name" value="">
+        </div>
+        {#        <div class="mb-3">#}
+        {#            <label for="service" class="form-label fs-14 text-dark">Service: </label>#}
+        {#            <input type="text" class="form-control" id="service" name="service" value="">#}
+        {#        </div>#}
+        <div class="mb-3">
+            <label for="service" class="form-label fs-14 text-dark">Service: </label>
+            <select class="form-select" id="service" name="service">
+                <option value="">Select service</option>
+                {% for portal in portals %}
+                    <option value="{{ portal.id }}">{{ portal.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label for="vendor" class="form-label fs-14 text-dark">Vendor: </label>
+            <select class="form-select" id="vendor" name="vendor">
+                <option value="">Select Vendor</option>
+                {% for adnetwork in adnetworks %}
+                    <option value="{{ adnetwork.id }}">{{ adnetwork.name }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="campaign_type" class="form-label fs-14 text-dark">Campaign Type: </label>
+            <select class="form-control" id="campaign_type" name="campaign_type">
+                <option value="cpc">cpc</option>
+                <option value="cpa">cpa</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="status" class="form-label fs-14 text-dark">Status: </label>
+            <select class="form-control dropdown" id="status" name="status">
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="payout" class="form-label fs-14 text-dark">Payout: </label>
+            <input type="number" class="form-control" id="payout" name="payout" value="" step="any">
+        </div>
+        <div class="mb-3">
+            <label for="url" class="form-label fs-14 text-dark">Url: </label>
+            <input type="text" class="form-control" id="url" name="url" value="">
+        </div>
+        <div class="d-flex justify-content-between">
+            <button class="btn btn-primary" id="form_submit" type="submit" value="Submit">Submit</button>
+        </div>
+    </form>
+</div>
+
+<!-- Inside your question_create.html template -->
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-warning" role="alert">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}

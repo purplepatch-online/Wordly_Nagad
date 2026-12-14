@@ -1,0 +1,50 @@
+{% extends 'Layout_main.html' %}
+{% block content %}
+{% load static %}
+    <!-- Page Header -->
+    <div class="d-md-flex d-block align-items-center justify-content-between my-4 page-header-breadcrumb">
+        <h1 class="page-title fw-semibold fs-18 mb-0"></h1>
+        <!-- Your button to add a new role -->
+        <a type="button" class="btn btn-primary" href="{% url 'role_create' %}">
+            Add New Role<i class="bi bi-plus-lg ms-2"></i>
+        </a>
+    </div>
+    <!-- Page Header Close -->
+
+<div class="py-5 px-3 bg-light">
+    <div class="row justify-content-center">
+        <div class="col-xxl-8 col-xl-10">
+            <div class="text-dark fs-26 fw-semibold mb-4">
+                <span class="about-heading">Roles</span>
+            </div>
+            <div class="row">
+                {% for role in roles %}
+                    <div class="col-xxl-3 col-xl-3 col-lg-6 col-md-6 col-sm-12">
+                        <div class="card custom-card text-center">
+                            <div class="card-body">
+                                <span class="avatar avatar-xl avatar-rounded mb-3">
+                                    <img src="{% static 'assets/images/faces/4.jpg' %}" alt="">
+                                </span>
+                                <p class="fw-semibold fs-15 mb-0 text-uppercase">{{ role.name }}</p>
+                                <span class="text-muted fs-12">{{ role.created_at }}</span>
+                            </div>
+                            <div class="card-footer">
+                                <div class="btn-list">
+                                   <a class="btn btn-primary-light m-1 contact-hover-btn" href="{% url 'role_update' role.id %}"><i class="ri-edit-line"></i>Edit Role</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+{% block js %}
+
+{% endblock %}
+
+
+

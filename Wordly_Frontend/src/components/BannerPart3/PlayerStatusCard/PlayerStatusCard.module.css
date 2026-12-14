@@ -1,0 +1,110 @@
+.playerStatusCardContainer {
+  width: 100%;
+  z-index: 2;
+  padding: 16px 16px 0px;
+}
+
+.playerStatusCard {
+  background: var(--surface-card);
+  border-radius: var(--radius-lg);
+  color: #2E2E2E;
+  width: 100%;
+  box-shadow: var(--shadow-sm);
+  box-shadow: var(--shadow-md);
+  padding: 16px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* margin-bottom: 20px; */
+}
+
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid white
+}
+
+/* Was `.nameContainer h3`. The element is now a <p> so it stays out of the
+   document outline; these two declarations restore what the <h3> got from the
+   user-agent stylesheet, and the extra specificity keeps the generic
+   `.nameContainer p` rule below from claiming it. */
+.nameContainer .playerName {
+  font-size: 18px;
+  margin: 0;
+  font-weight: 700;
+  font-family: inherit;
+}
+
+.nameContainer p {
+  font-size: 10px;
+  margin: 4px 0 0 0;
+  opacity: 1;
+  font-family: var(--font-bengali);
+  font-weight: 400;
+
+}
+
+.subscriptionBadge {
+  /* background: rgba(255, 255, 255, 0.2); */
+  background: #1AA36D;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  color: var(--text-on-dark);
+}
+
+.statsContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #0000001A;
+  /* background: linear-gradient(to right, #4a1e9e, #7d42f5); */
+  padding: 15px 5px;
+  border-radius: var(--radius-sm);
+  margin-top: 20px;
+  width: 100%;
+  box-shadow: var(--shadow-md);
+}
+
+.statItem {
+  text-align: center;
+  flex: 1;
+}
+
+.statItem h4 {
+  color: #2E2E2E;
+  font-size: 12px;
+  font-weight: 400;
+  margin-bottom: 8px;
+}
+
+.statValue {
+  color: #2E2E2E;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 0;
+}
+
+.divider {
+  width: 1px;
+  height: 40px;
+  background-color: #2E2E2E;
+  margin: 0 15px;
+  opacity: .2;
+}
+
+.unsubscribed {
+  background-color: #dc3545 !important;
+  /* or any other red color of your choice */
+}

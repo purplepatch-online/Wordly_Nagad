@@ -1,0 +1,81 @@
+/* Component-scoped layout values only. This :root previously also declared
+   --primary-color, --text-color, --font-size-small and --font-family: app-wide
+   names owned by one lazy-ish component chunk, which is exactly the problem
+   D-002 describes. The colour/type ones now live in assets/css/tokens.css;
+   --primary-color was dead (declared, never referenced) and is gone.
+   The three below are genuinely Bottombar-only, so they keep a --bb- prefix. */
+:root {
+  --bb-height: 78px;
+  /* 58px x 5 = 290px — still fits the 320px viewport */
+  --bb-nav-item-width: 58px;
+  --bb-icon-size: 36px;
+}
+
+.ppm_bottom_bar {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: var(--surface-card);
+  box-shadow: var(--shadow-nav);
+  height: var(--bb-height);
+}
+
+.bottom_nav {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 8px 0;
+}
+
+.nav_item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  width: var(--bb-nav-item-width);
+  padding: 4px;
+  border-radius: 12%;
+  /* reset <button> user-agent chrome */
+  background: none;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav_item img {
+  width: var(--bb-icon-size);
+  height: var(--bb-icon-size);
+  /* margin-top: 4px; */
+}
+
+.nav_item span {
+  font-family: var(--font-bengali);
+  font-size: var(--font-size-sm);
+  font-weight: 400;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--text-muted);
+  /* Overflow rather than wrap — a second line would break the fixed bar height */
+  white-space: nowrap;
+}
+
+.nav_item.active,
+.nav_item.active span {
+  background: linear-gradient(45deg, #7332B9, #924edb);
+  /* #fff, not whitesmoke: whitesmoke is 4.44:1 on the light end of this
+     gradient and fails WCAG AA; #fff is 4.84:1 and passes. */
+  color: var(--text-on-dark);
+}
+
+.khelunImg {
+  position: relative;
+  bottom: 55px;
+  width: 10px;
+}
+
+.khelunImg img {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}

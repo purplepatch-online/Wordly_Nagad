@@ -1,0 +1,12 @@
+.contactVis {
+  width: 35%;
+}
+.socialIconBox {
+  font-size: xx-large;
+}
+.loadingSpinner{
+  /* height: ; */
+  color: var(--mainAccentColor);
+  width: 2.5em;
+  height: 2.5em;
+}

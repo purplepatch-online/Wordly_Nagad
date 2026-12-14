@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Upload Avatar</title>
+</head>
+<body>
+    <h1>Upload Avatar</h1>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" name="avatar" accept="image/*">Upload</button>
+    </form>
+</body>
+</html>

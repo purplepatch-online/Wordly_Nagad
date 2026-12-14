@@ -1,0 +1,577 @@
+{% extends 'Layout_main.html' %}
+{% block content %}
+    <!-- Page Header -->
+    <div class="d-md-flex d-block align-items-center justify-content-between my-4 page-header-breadcrumb">
+        <h1 class="page-title fw-semibold fs-18 mb-0">PostBack Report</h1>
+    </div>
+    <!-- Page Header Close -->
+
+
+    <!-- Start:: row-2 -->
+    <div class="row">
+        <div class="col-xl-12">
+            <!-- Filters -->
+            <form action="" method="get" class="row g-3 align-items-center">
+                <div class="col-auto">
+                    <label for="sDate" class="form-label">From Date:</label>
+                    <input type="date" id="sDate" name="sDate" class="form-control">
+                </div>
+                <div class="col-auto">
+                    <label for="eDate" class="form-label">To Date:</label>
+                    <input type="date" id="eDate" name="eDate" class="form-control">
+                </div>
+
+
+                <div class="col-auto">
+                    <label for="vendorId" class="form-label">Vendor:</label>
+                    <select id="vendorId" name="vendorId" class="form-select">
+                        <option value="0">All Vendor</option>
+                        {% for vendor in vendors %}
+                            <option value="{{ vendor.id }}">{{ vendor.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-auto">
+                    <label for="portalId" class="form-label">Portal:</label>
+                    <select id="portalId" name="portalId" class="form-select">
+                        <option value="0">All Portals</option>
+                        {% for portal in portals %}
+                            <option value="{{ portal.0 }}">{{ portal.1 }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-auto d-flex ms-auto">
+                    <button aria-label="anchor"
+                            data-url="{% url 'postbackGraph' %}"
+                            class="btn btn-primary me-2 viewModal">View Chart
+                    </button>
+
+                    <button type="button" onclick="filter()" class="btn btn-primary">Apply Filters</button>
+                </div>
+            </form>
+            <br>
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="card custom-card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                Postback Data
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <table id="reportTable" class="table table-bordered text-nowrap"
+                                   style="width:100%">
+                                <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Vendor Name</th>
+                                    <th>Campaign Name</th>
+                                    <th>Portal</th>
+                                    <th>Impression</th>
+                                    <th>Click</th>
+                                    <th>CTR</th>
+                                    <th>Base</th>
+                                    <th>Churn</th>
+                                    <th>Success</th>
+                                    <th>Paid Success</th>
+                                    <th>Success Rate</th>
+                                    <th>Revenue</th>
+                                    <th>Postback</th>
+                                    <th>Payout</th>
+                                    <th>PayoutBDT</th>
+                                    <th>Spent</th>
+                                    <th>Net Revenue</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            {#            <div class="col-xl-12">#}
+            {#                <div class="card custom-card">#}
+            {#                    <div class="card-header justify-content-between">#}
+            {#                        <div class="card-title">Postback Trend Graph</div>#}
+            {#                        <div class="dropdown">#}
+            {#                            <a href="javascript:void(0);" class="p-2 fs-12 text-muted" data-bs-toggle="dropdown">#}
+            {#                                View All<i class="ri-arrow-down-s-line align-middle ms-1 d-inline-block"></i>#}
+            {#                            </a>#}
+            {#                            <ul class="dropdown-menu" role="menu">#}
+            {#                                <li><a class="dropdown-item" href="javascript:void(0);">Download</a></li>#}
+            {#                                <li><a class="dropdown-item" href="javascript:void(0);">Import</a></li>#}
+            {#                                <li><a class="dropdown-item" href="javascript:void(0);">Export</a></li>#}
+            {#                            </ul>#}
+            {#                        </div>#}
+            {#                    </div>#}
+            {#                    <div class="card-body">#}
+            {#                        <div id="session-users"></div>#}
+            {#                    </div>#}
+            {#                </div>#}
+            {#            </div>#}
+        </div>
+    </div>
+
+    <div class="modal fade" id="operation_modalxL" tabindex="-1"
+         aria-labelledby="operation_modalxL" data-bs-keyboard="false"
+         aria-hidden="true">
+        <!-- Scrollable modal -->
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-xl">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title" id="exampleModalXlLabel">PostBack Graph
+                    </h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="create_modal" tabindex="-1"
+         aria-labelledby="create_modal" data-bs-keyboard="false"
+         aria-hidden="true">
+        <!-- Scrollable modal -->
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title">Create Question
+                    </h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="exampleModalFullscreen" tabindex="-1"
+         aria-labelledby="exampleModalFullscreenLabel" aria-hidden="true"
+         style="display: none;">
+        <div class="modal-dialog modal-fullscreen">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title" id="exampleModalFullscreenLabel">View Postback Graph</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary"
+                            data-bs-dismiss="modal">Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+
+
+
+{% block js %}
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script>
+
+        $('.openModalBtnCreate').on('click', function (e) {
+            e.preventDefault()
+            console.log('hhh')
+            $('#create_modal').modal('show');
+            let url = $(this).attr('data-url')
+            $('#create_modal').find('.modal-body').load(url);
+        });
+
+        $('.viewModal').on('click', function (e) {
+            e.preventDefault()
+            console.log('hhh')
+            $('#exampleModalFullscreen').modal('show');
+            let url = $(this).attr('data-url')
+            $('#exampleModalFullscreen').find('.modal-body').load(url);
+        });
+
+        let ajax_url = "{% url 'postback_api' %}";
+        console.log(ajax_url)
+        let table = $('#reportTable').DataTable({
+
+            dom: 'Bfrtip',
+            buttons: [
+                'excel'
+            ],
+            scrollX: true,
+            ajax: {
+                url: ajax_url,
+                type: 'GET',
+                dataSrc: "",
+            },
+            columns: [
+                {data: "tarikh"},
+                {data: "vendorName"},
+                {data: "campaignName"},
+                {data: "portal"},
+                {data: "impression"},
+                {data: "click"},
+                {data: "CTR"},
+                {data: "base"},
+                {data: "churn"},
+                {data: "success"},
+                {data: "PaidSuccess"},
+                {data: "successRate"},
+                {data: "totalRevenue"},
+                {data: "postback"},
+                {data: "payout"},
+                {data: "PayoutBDT"},
+                {data: "spentBDT"},
+                {data: "netRevenue"},
+            ],
+        });
+
+
+        $('#session-users').closest('.col-xl-12').hide();
+
+        function filter() {
+            let sDate = $('#sDate').val();
+            let eDate = $('#eDate').val();
+            let vendorId = $('#vendorId').val();
+            let portalId = $('#portalId').val();
+
+            if (sDate && eDate) {
+                let url = ajax_url + `?sDate=${sDate}&eDate=${eDate}&vendorId=${vendorId}&portalId=${portalId}`;
+                table.ajax.url(url).load();
+
+                axios.get(url)
+                    .then(function (response) {
+                        let data = response.data;
+                        graph_api(data);
+                        $('#session-users').closest('.col-xl-12').show();
+                    })
+                    .catch(function (error) {
+                        console.error('Error fetching API data:', error);
+                    });
+            } else {
+                $('#session-users').closest('.col-xl-12').hide();
+            }
+        }
+
+        filter()
+
+        var options2 = {
+            series: [{
+                name: 'Adnetwork',
+                data: [32, 15, 63, 51, 36, 62, 99, 42, 78, 76, 32, 120],
+            }, {
+                name: 'Impression',
+                data: [56, 58, 38, 50, 64, 45, 55, 32, 15, 63, 51, 136]
+            }
+            ],
+            chart: {
+                height: 385,
+                type: 'line',
+                toolbar: {
+                    show: false,
+                },
+                background: 'none',
+                fill: "#fff",
+            },
+            grid: {
+                borderColor: '#f2f6f7',
+            },
+            colors: ["rgb(132, 90, 223)", "#23b7e5", "#f5b849", "green", "olive", "red"],
+            background: 'transparent',
+            dataLabels: {
+                enabled: false
+            },
+            stroke: {
+                curve: 'straight',
+                width: 3
+            },
+            dataLabels: {
+                enabled: false,
+            },
+            legend: {
+                show: true,
+                position: 'top',
+            },
+            xaxis: {
+                categories: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+                show: false,
+                axisBorder: {
+                    show: false,
+                    color: 'rgba(119, 119, 142, 0.05)',
+                    offsetX: 0,
+                    offsetY: 0,
+                },
+                axisTicks: {
+                    show: false,
+                    borderType: 'solid',
+                    color: 'rgba(119, 119, 142, 0.05)',
+                    width: 6,
+                    offsetX: 0,
+                    offsetY: 0
+                },
+                labels: {
+                    rotate: -90,
+                }
+            },
+            yaxis: {
+                show: false,
+                axisBorder: {
+                    show: false,
+                },
+                axisTicks: {
+                    show: false,
+                }
+            },
+            tooltip: {
+                x: {
+                    format: 'dd/MM/yy HH:mm'
+                },
+            },
+        };
+
+        document.getElementById('session-users').innerHTML = ''
+        var chart4 = new ApexCharts(document.querySelector("#session-users"), options2);
+        chart4.render();
+
+        function userSession() {
+            chart4.updateOptions({
+                colors: ["rgb(" + myVarVal + ")", "#23b7e5", "#f5b849", "green", "olive", "red"],
+            })
+        }
+
+        function graph_api(data) {
+            let dates = data.map(item => item.idate);
+            let adnet_name = data.map(item => item.Vendor_name);
+            let impressions = data.map(item => item.Impression);
+
+            let graph_data = graph_data_serialize(data)
+
+
+            console.log(dates, adnet_name, impressions)
+
+
+            chart4.updateOptions({
+                series: graph_data,
+                xaxis: {
+                    categories: dates,
+                },
+            });
+        }
+
+        function graph_data_serialize(data) {
+
+            let keys = [o => o.Campaign_name]
+            let result = data.reduce((r, o) => {
+                keys.reduce(
+                    (q, fn, i, {length}) => q[fn(o)] ??= i + 1 === length ? o : {},
+                    r
+                );
+                return r;
+            }, {});
+
+            delete result.null;
+
+
+            let dates = [...new Set(data.map(item => item.idate))]
+
+            let graph_series = []
+            {#{name: 'Adnet Name', data: adnet_name}#}
+
+            Object.entries(result).forEach(function (item) {
+                let item_data = data.filter(o => o.Campaign_name == item[0])
+                let item_dataset = []
+                dates.forEach(function (ditem) {
+                    sitem = item_data.find(o => o.idate == ditem)
+                    imp = 0
+                    if (sitem) {
+                        imp = sitem.Impression
+                    }
+                    item_dataset.push(imp)
+
+                })
+                result[item[0]] = item_dataset
+                graph_series.push({name: item[0], data: item_dataset})
+            })
+
+            console.log(result)
+
+
+            return graph_series
+
+
+        }
+
+
+        $('html').on('click', '.openOperationModalBtnxL', function () {
+            console.log('TestXL Modal')
+            $('#operation_modalxL').modal('show');
+            let url = $(this).attr('data-url')
+            $('#operation_modalxL').find('.modal-body').load(url, function () {
+                flatpickr(".dateinput", {});
+            });
+        });
+    </script>
+    <script>
+
+    </script>
+
+    <script>
+    var options = {
+        series: [44, 55, 41, 17, 15],
+        chart: {
+            height: 250,
+            type: 'donut',
+            dropShadow: {
+                enabled: true,
+                color: '#111',
+                top: -1,
+                left: 3,
+                blur: 3,
+                opacity: 0.2
+            }
+        },
+        stroke: {
+            width: 0,
+        },
+        plotOptions: {
+            pie: {
+                donut: {
+                    labels: {
+                        show: true,
+                        total: {
+                            showAlways: true,
+                            show: true
+                        }
+                    }
+                }
+            }
+        },
+        colors: ["#845adf", "#23b7e5", "#f5b849", "#49b6f5", "#e6533c"],
+        labels: ["Comedy", "Action", "SciFi", "Drama", "Horror"],
+        dataLabels: {
+            enabled: true,
+            style: {
+                colors: ['#111']
+            },
+            background: {
+                enabled: true,
+                foreColor: '#fff',
+                borderWidth: 0
+            }
+        },
+        fill: {
+            type: 'pattern',
+            opacity: 1,
+            pattern: {
+                enabled: true,
+                style: ['verticalLines', 'squares', 'horizontalLines', 'circles', 'slantedLines'],
+            },
+        },
+        states: {
+            hover: {
+                filter: 'none'
+            }
+        },
+        theme: {
+            palette: 'palette2'
+        },
+        title: {
+            align: 'left',
+            style: {
+                fontSize: '13px',
+                fontWeight: 'bold',
+                color: '#8c9097'
+            },
+        },
+        responsive: [{
+            breakpoint: 480,
+            options: {
+                chart: {
+                    width: 200
+                },
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }]
+    };
+
+    var chart = new ApexCharts(document.querySelector("#donut-pattern"), options);
+    chart.render();
+
+    function updateChartData(newData) {
+        console.log(newData);
+        const newLabels = newData.map(item => item.vendorName);
+        console.log(newLabels);
+
+        const newSeries = newData.map(item => item.impression);
+        console.log(newSeries);
+
+        // Update the series and labels dynamically
+        chart.updateSeries(newSeries);
+        chart.updateOptions({
+            labels: newLabels
+        });
+    }
+    $('html').on('click','#applyFilter1', function () {
+        console.log("What's Up");
+        // Get the start and end date from the input fields
+
+        const sDate = $('#exampleModalFullscreen #sDate').val();
+        const eDate = $('#exampleModalFullscreen #eDate').val();
+
+
+        // Now construct the URL only if dates are valid
+        const fetchUrl = `{% url 'postback_api' %}?sDate=${sDate}&eDate=${eDate}`;
+        console.log(fetchUrl);
+
+
+        // Check if both dates are provided
+        if (!sDate || !eDate) {
+            alert('Please select both start and end date.');
+            return;
+        }
+
+        // Send the GET request to the API with the selected date range
+        fetch(fetchUrl)
+            .then(response => response.json())
+            .then(data => {
+                // Check if there's any data returned
+                if (data.length === 0) {
+                    alert("No data available within the provided date range.");
+                    return;
+                }
+
+                // Update the chart with the new data
+                updateChartData(data);
+            })
+            .catch(error => {
+                console.error('Error fetching data:', error);
+                alert('An error occurred while fetching the data.');
+            });
+    });
+
+    flatpickr("#daterange", {
+        mode: "range",
+        dateFormat: "Y-m-d",
+    });
+
+</script>
+
+{% endblock %}

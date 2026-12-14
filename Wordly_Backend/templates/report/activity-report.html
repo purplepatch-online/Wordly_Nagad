@@ -1,0 +1,243 @@
+{% extends 'Layout_main.html' %}
+{% block content %}
+    <!-- Page Header -->
+    <div class="d-md-flex d-block align-items-center justify-content-between my-4 page-header-breadcrumb">
+        <h1 class="page-title fw-semibold fs-18 mb-0">Activity Log</h1>
+    </div>
+    <!-- Page Header Close -->
+
+
+    <!-- Start:: row-2 -->
+    <div class="row">
+        <div class="col-xl-12">
+            <!-- Filters -->
+            <form action="" method="get" class="row g-3 align-items-center">
+                <div class="col-auto">
+                    <label for="start_date" class="form-label">From Date:</label>
+                    <input type="date" id="start_date" name="start_date" class="form-control">
+                </div>
+                <div class="col-auto">
+                    <label for="end_date" class="form-label">To Date:</label>
+                    <input type="date" id="end_date" name="end_date" class="form-control">
+                </div>
+                <div class="col-auto">
+                    <label for="event_id" class="form-label">Campaign:</label>
+                    <select id="event_id" name="event_id" class="form-select">
+                        <option value="0">All Campaign</option>
+                        {% for campaign in campaigns %}
+                            <option value="{{ campaign.id }}">{{ campaign.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-auto">
+                    <label for="vendor_id" class="form-label">Vendor:</label>
+                    <select id="vendor_id" name="vendor_id" class="form-select">
+                        <option value="0">All Vendor</option>
+                        {% for vendor in vendors %}
+                            <option value="{{ vendor.id }}">{{ vendor.name }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-auto">
+                 <label for="service_id" class="form-label">Portal:</label>
+                    <select id="service_id" name="service_id" class="form-select">
+                        <option value="0">All Portals</option>
+                        {% for portal in portals %}
+                            <option value="{{ portal.0 }}">{{ portal.1 }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+
+                <div class="col-auto d-flex ms-auto">
+                    <button type="button" onclick="filter()" class="btn btn-primary">Apply Filters</button>
+                </div>
+            </form>
+            <br>
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="card custom-card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                Acitivity Data
+                            </div>
+                        </div>
+                        <div class="card-body table-responsive">
+                            <table id="reportTable" class="table table-bordered text-nowrap"
+                                   style="width:100%">
+                                <thead class="table-primary  mb-0 text-center">
+                                <tr>
+                                    <!--                                    Date, MSISDN, Round, Second, Score, winner count, Quiz segment-->
+                                    <th>Date</th>
+                                    <th>Campaign</th>
+                                    <th>Vendor</th>
+                                    <th>Landing</th>
+                                    <th>Home</th>
+                                    <th>Leaderboard</th>
+                                    <th>Profile Setup</th>
+                                    <th>Profile</th>
+                                    <th>MSISDN Submit</th>
+                                    <th>Help</th>
+                                    <th>Refer</th>
+                                    <th>Rewards Page</th>
+                                    <th>Terms & Condition</th>
+                                    <th>Subscription Button Click</th>
+                                    <th>Free Trial Button Click</th>
+                                    <th>Free Trial Round Play</th>
+                                    <th>Extra Round Banner Click </th>
+                                    <th>Payment History</th>
+                                    <th>Navbar Winner List</th>
+                                    <th>Unsubscription Button Click</th>
+                                    <th>DailyQuizBannerClick</th>
+                                    <th>SportsQuizBannerClick</th>
+
+                                    <th>Tournament Quiz Banner Click</th>
+                                    <th>BCS প্রস্তুতি banner click</th>
+                                    <th>WinterQuizBannerClick</th>
+                                    <th>WordlyQuizBannerClick</th>
+                                    <th>TentkCashBackBannerClick</th>
+                                    <th>TentkCashInBannerClick</th>
+
+                                    <th>Quizard icon click</th>
+
+                                    <th>Quizard Banner click</th>
+                                    <th>Wordly card click</th>
+                                    <th>Spelling bee card click</th>
+                                    <th>Memory match card click</th>
+
+                                    <th>Average Session Time</th>
+                                    <th>Round Played</th>
+                                    
+                                </tr>
+                                </thead>
+                                <tbody class="table-primary fs-6 mb-0 text-center fw-semibold">
+
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="edit_modal" tabindex="-1"
+         aria-labelledby="edit_modal" data-bs-keyboard="false"
+         aria-hidden="true">
+        <!-- Scrollable modal -->
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title" id="staticBackdropLabel3">Edit Question
+                    </h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal fade" id="create_modal" tabindex="-1"
+         aria-labelledby="create_modal" data-bs-keyboard="false"
+         aria-hidden="true">
+        <!-- Scrollable modal -->
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title" id="staticBackdropLabel3">Create Question
+                    </h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+
+
+{% block js %}
+    <!-- JavaScript to handle the click event and open the modal -->
+
+    <script>
+        $('#start_date').val(new Date().toISOString().slice(0, 10))
+        $('#end_date').val(new Date().toISOString().slice(0, 10))
+        let ajax_url = "{% url 'acitivity-campaign-api' %}";
+        let table = $('#reportTable').DataTable({
+            dom: 'Bfrtip',
+            buttons: [
+                'excel'
+            ],
+            scrollX: true,
+            ajax: {
+                url: ajax_url,
+                type: 'GET',
+                dataSrc: "",
+            },
+            columns: [
+                {data: "DATE"},
+                {data: "campaign_name"},
+                {data: "vendor_name"},
+                {data: "landing"},
+                {data: "home"},
+                {data: "leaderboard"},
+                {data: "profile_setup"},
+                {data: "profile"},
+                {data: "login_submit"},
+                {data: "contacts"},
+                {data: "refer"},
+                {data: "rewards"},
+                {data: "termsConditions"},
+                {data: "subscription"},
+                {data: "free_trial_button_click"},
+
+                {data: "events-145"},
+                {data: "NotAdded"},
+                {data: "payment_history"},
+                {data: "winnerList"},
+                {data: "refund"},
+                {data: "events-34"},
+                {data: "events-75"},
+
+                {data: "events-150"},
+                {data: "events-149"},
+                {data: "events-77"},
+                {data: "promotionalBannerClicked"},
+                {data: "10tk_cash_back"},
+                {data: "wordly_banner_1"},
+                {data: "quizard_from_wordly_navbar"},
+
+                {data: "quizard_from_wordly_banner"},
+                {data: "wordly_banner_clicked"},
+                {data: "spellingBee_banner_clicked"},
+                {data: "memoryMatch_banner_clicked"},
+                {data: "NotAdded"},
+                {data: "NotAdded"},
+            ],
+        });
+
+
+        function filter() {
+            let start_date = $('#start_date').val()
+            let end_date = $('#end_date').val()
+            let cid = $('#event_id').val()
+            let vid = $('#vendor_id').val()
+            let service_id = $('#service_id').val()
+            let url = ajax_url + `?start_date=${start_date}&end_date=${end_date}&cid=${cid}&vid=${vid}&service_id=${service_id}`
+            table.ajax.url(url).load()
+        }
+
+        filter()
+    </script>
+{% endblock %}

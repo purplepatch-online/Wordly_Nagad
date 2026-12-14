@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<!-- lang="bn": App.js sets this via Helmet, but only once React has booted.
+     Declaring it here means the first paint and non-JS crawlers see it too. -->
+<html lang="bn">
+
+<head>
+  <meta charset="utf-8" />
+
+  <!-- LCP preload: tells browser to fetch the first carousel banner image immediately from HTML, before JS runs -->
+  <link rel="preload" as="image" href="/cards/background.webp" fetchpriority="high" />
+
+  <!-- Critical Font Preloads removed to prevent blocking LCP image bandwidth -->
+
+  <style>
+    @font-face {
+      font-family: "anekBangla";
+      src: url('%PUBLIC_URL%/fonts/AnekBangla-VariableFont_wdth,wght.ttf') format('truetype');
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'Noto Sans Bengali';
+      src: url('%PUBLIC_URL%/fonts/NotoSansBengali-VariableFont_wdth,wght.ttf') format('truetype');
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: 'LiAdorNoirrit';
+      src: url('%PUBLIC_URL%/fonts/LiAdorNoirritVR-VF.ttf') format('truetype');
+      font-display: swap;
+    }
+  </style>
+
+  <link rel="icon" href="%PUBLIC_URL%/favicon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#000000" />
+  <link rel="dns-prefetch" href="//wordly.quizard.live">
+  <meta name="description" content="Wordly: A Word Puzzle Game" />
+  <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+  <!--
+      manifest.json provides metadata used when your web app is installed on a
+      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
+    -->
+  <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="googlebot" content="index,follow,max-image-preview:large" />
+  <meta name="google-site-verification" content="r7kQsl5dr8PNY6UbdadQ4N5EyIKoq7zJsxwWqkFj5OY" />
+  <!--
+      Notice the use of %PUBLIC_URL% in the tags above.
+      It will be replaced with the URL of the `public` folder during the build.
+      Only files inside the `public` folder can be referenced from the HTML.
+
+      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
+      work correctly both with client-side routing and a non-root public URL.
+      Learn how to configure a non-root public URL by running `npm run build`.
+    -->
+  <title>Wordly</title>
+  <!-- Meta Pixel Code -->
+  <script>
+    !function (f, b, e, v, n, t, s) {
+      if (f.fbq) return; n = f.fbq = function () {
+        n.callMethod ?
+        n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+      };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
+      n.queue = []; t = b.createElement(e); t.async = !0;
+      t.src = v; s = b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t, s)
+    }(window, document, 'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1359118082803513');
+    fbq('init', '2576915096111944');
+    fbq('init', '996661406327181');
+    fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=1359118082803513&ev=PageView&noscript=1" />
+    <img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=2576915096111944&ev=PageView&noscript=1" />
+    <img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=996661406327181&ev=PageView&noscript=1" /></noscript>
+  <!-- End Meta Pixel Code -->
+  <!-- TikTok Pixel Code Start -->
+  <script>
+    !function (w, d, t) {
+      w.TiktokAnalyticsObject = t;
+      var ttq = w[t] = w[t] || [];
+      ttq.methods = ["page", "track", "identify", "instances", "debug", "on", "off", "once", "ready", "alias", "group", "enableCookie", "disableCookie", "holdConsent", "revokeConsent", "grantConsent"];
+      ttq.setAndDefer = function (object, method) {
+        object[method] = function () { object.push([method].concat(Array.prototype.slice.call(arguments, 0))); };
+      };
+      for (var i = 0; i < ttq.methods.length; i++) ttq.setAndDefer(ttq, ttq.methods[i]);
+      ttq.instance = function (id) {
+        var instance = ttq._i[id] || [];
+        for (var j = 0; j < ttq.methods.length; j++) ttq.setAndDefer(instance, ttq.methods[j]);
+        return instance;
+      };
+      ttq.load = function (id, options) {
+        var source = "https://analytics.tiktok.com/i18n/pixel/events.js";
+        ttq._i = ttq._i || {};
+        ttq._i[id] = [];
+        ttq._i[id]._u = source;
+        ttq._t = ttq._t || {};
+        ttq._t[id] = +new Date();
+        ttq._o = ttq._o || {};
+        ttq._o[id] = options || {};
+        var script = d.createElement("script");
+        script.type = "text/javascript";
+        script.async = true;
+        script.src = source + "?sdkid=" + id + "&lib=" + t;
+        var first = d.getElementsByTagName("script")[0];
+        first.parentNode.insertBefore(script, first);
+      };
+      ttq.load("DAOGVNBC77UCMIGVP4Q0");
+      ttq.page();
+    }(window, document, "ttq");
+  </script>
+  <!-- TikTok Pixel Code End -->
+</head>
+
+<body>
+  <noscript>You need to enable JavaScript to run this app.</noscript>
+  <div id="root">
+    <!-- Static Shell for instant LCP -->
+    <div
+      style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; background-color: #f5f5f5;">
+      <img src="/cards/background.webp" alt=""
+        style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;" />
+    </div>
+  </div>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", async () => {
+        try {
+          const reg = await navigator.serviceWorker.register("/sw.js");
+
+          console.log("SW registered:", reg.scope);
+
+          // Detect updates
+          reg.onupdatefound = () => {
+            const worker = reg.installing;
+            if (!worker) return;
+
+            worker.onstatechange = () => {
+              if (
+                worker.state === "installed" &&
+                navigator.serviceWorker.controller
+              ) {
+                console.log("New version detected. Reloading...");
+                window.location.reload();
+              }
+            };
+          };
+
+          // Re-check update when tab becomes visible
+          document.addEventListener("visibilitychange", () => {
+            if (document.visibilityState === "visible") {
+              reg.update();
+            }
+          });
+
+          // Periodic update check (every 30 min)
+          setInterval(() => {
+            reg.update();
+          }, 30 * 60 * 1000);
+
+        } catch (err) {
+          console.error("SW registration failed:", err);
+        }
+      });
+    }
+  </script>
+  <!--
+      This HTML file is a template.
+      If you open it directly in the browser, you will see an empty page.
+
+      You can add webfonts, meta tags, or analytics to this file.
+      The build step will place the bundled scripts into the <body> tag.
+
+      To begin the development, run `npm start` or `yarn start`.
+      To create a production bundle, use `npm run build` or `yarn build`.
+    -->
+  <!-- Google tag (gtag.js) -->
+  <!-- <script async src="https://www.googletagmanager.com/gtag/js?id=G-CRSTC3TC4D"></script> -->
+  <!-- <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-CRSTC3TC4D');
+  </script> -->
+
+</body>
+
+</html>

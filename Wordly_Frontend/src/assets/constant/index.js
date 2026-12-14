@@ -1,0 +1,1 @@
+export { EVENT_ID } from './eventId';

@@ -1,0 +1,152 @@
+{% extends 'Layout_main.html' %}
+{% block content %}
+    <!-- Page Header -->
+    <div class="d-md-flex d-block align-items-center justify-content-between my-4 page-header-breadcrumb">
+        <h1 class="page-title fw-semibold fs-18 mb-0">Tournament Winner Data</h1>
+    </div>
+    <!-- Page Header Close -->
+
+
+    <!-- Start:: row-2 -->
+    <div class="row">
+        <div class="col-xl-12">
+            <!-- Filters -->
+            <form action="" method="get" class="row g-3 align-items-center">
+                <div class="col-auto">
+                    <label for="s_date" class="form-label">From Date:</label>
+                    <input type="date" id="s_date" name="s_date" class="form-control">
+                </div>
+                <div class="col-auto">
+                    <label for="e_date" class="form-label">To Date:</label>
+                    <input type="date" id="e_date" name="e_date" class="form-control">
+                </div>
+                <div class="col-auto">
+                    <label for="event_id" class="form-label">Event:</label>
+                    <select id="event_id" name="event_id" class="form-select">
+                        <option value="0">All Event</option>
+                        {% for event in events %}
+                            <option value="{{ event.id }}">{{ event.events }}
+                            </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+
+                <div class="col-auto d-flex ms-auto">
+                    <button type="button" onclick="filter()" class="btn btn-primary">Apply Filters</button>
+                </div>
+            </form>
+            <br>
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="card custom-card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                Tournament Winner
+                            </div>
+                        </div>
+                        <div class="card-body table-responsive">
+                            <table id="tournament_winner" class="table table-bordered text-nowrap"
+                                   style="width:100%">
+                                <thead class="table-primary  mb-0 text-center ">
+                                <tr>
+                                    <th>MSISDN</th>
+                                    <th>Time</th>
+                                    <th>Score</th>
+                                </tr>
+                                </thead>
+                                <tbody class="table-primary  mb-0 text-center ">
+
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="edit_modal" tabindex="-1"
+         aria-labelledby="edit_modal" data-bs-keyboard="false"
+         aria-hidden="true">
+        <!-- Scrollable modal -->
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title" id="staticBackdropLabel3">Edit Question
+                    </h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal fade" id="create_modal" tabindex="-1"
+         aria-labelledby="create_modal" data-bs-keyboard="false"
+         aria-hidden="true">
+        <!-- Scrollable modal -->
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title" id="staticBackdropLabel3">Create Question
+                    </h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+
+
+{% block js %}
+    <!-- JavaScript to handle the click event and open the modal -->
+
+    <script>
+        $('#s_date').val(new Date().toISOString().slice(0, 10))
+        $('#e_date').val(new Date().toISOString().slice(0, 10))
+
+        let ajax_url = "{% url 'tournament_winner_api' %}";
+        let table = $('#tournament_winner').DataTable({
+            order: [[2, 'desc']],
+            dom: 'Bfrtip',
+            buttons: [
+                'excel'
+            ],
+            scrollX: true,
+            ajax: {
+                url: ajax_url,
+                type: 'GET',
+                dataSrc: "",
+            },
+            columns: [
+                {data: "msisdn"},
+                {data: "time_spend"},
+                {data: "total_score"},
+            ],
+        });
+
+
+        function filter() {
+            let s_date = $('#s_date').val()
+            let e_date = $('#e_date').val()
+            let event_id = $('#event_id').val()
+            let url = ajax_url + `?s_date=${s_date}&e_date=${e_date}&event_id=${event_id}`
+            table.ajax.url(url).load()
+            // table.load()
+        }
+
+        filter()
+    </script>
+{% endblock %}

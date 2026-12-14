@@ -1,0 +1,7 @@
+.modalContentNewLeaderboardModal{
+  border-radius: 16px;
+  width: calc(100% - 32px);
+  margin: 0 auto;
+  background: #fff;
+  overflow: hidden;
+}

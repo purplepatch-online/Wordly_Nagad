@@ -1,0 +1,158 @@
+.ppm_side_bar {
+  /* Initial state before framer-motion takes over — keeps the closed
+     drawer out of the tab order instead of merely transparent. */
+  visibility: hidden;
+  position: absolute;
+  width: 70%;
+  height: 100dvh;
+  background: var(--surface-card);
+  z-index: 99;
+  top: 0;
+  left: -70%;
+  flex-direction: column;
+  border-top-right-radius: 20px;
+  border-bottom-right-radius: 20px;
+  overflow: hidden;
+  border: 1px solid var(--border-input);
+}
+
+.sideBarShow {
+  animation: showSideBar .3s linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes showSideBar {
+100%{
+    /* transform: rotate(360deg); */
+    left: 0%;
+    display: block !important;
+  }
+}
+
+.sideBarHide {
+  animation: hideSideBar .3s linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes hideSideBar {
+  100% {
+    /* transform: rotate(360deg); */
+    left: -70%;
+    /* display: none !important; */
+  }
+}
+
+.ppm_close_bar {
+  position: absolute;
+  width: 30%;
+  height: 100dvh;
+  background: #6c4e9d00;
+  z-index: 99;
+  top: 0;
+  right: 0;
+  display: block;
+}
+
+.sidebarCloseBtn {
+  position: absolute;
+  right: 6%;
+  top: 14px;
+  background: none;
+  border: 0;
+  padding: 8px;
+  cursor: pointer;
+  line-height: 0;
+  color: #626161;
+  z-index: 1;
+}
+
+.sidebarClose {
+  width: 16px;
+  display: block;
+}
+
+.headerPart {
+  width: 100%;
+  height: 20dvh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  padding-left: 26px;
+}
+
+.sidebarAvatar {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  /* filter: drop-shadow(-1px 3px 6px #000000bb); */
+}
+
+.detailBox {
+  font-size: 14px;
+  color: #342061;
+  font-weight: bolder;
+}
+.menuPart {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  color: var(--text-primary);
+  gap: 1dvh;
+  /* padding-left: 5%; */
+}
+
+.singleMenu {
+  font-size: 14px;
+  font-weight: 500;
+  padding: 15px;
+  border-top: 1px solid var(--border-subtle);
+  padding-left: 22px;
+  /* reset <button> user-agent chrome, keep the row look */
+  background: none;
+  border-left: 0;
+  border-right: 0;
+  border-bottom: 0;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.sideBarLogout {
+  position: absolute;
+  bottom: 3dvh;
+  width: 100%;
+  display: flex;
+  justify-content: flex-start;
+  padding-left: 10%;
+}
+
+.loginBtn {
+  background: var(--color-purple);
+  color: var(--text-on-dark);
+  padding: 4px 16px;
+  border-radius: var(--radius-pill);
+  margin-top: 10px;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.logoutBtn {
+  background: #757575;
+  color: var(--text-on-dark);
+  padding: 4px 16px;
+  border-radius: var(--radius-pill);
+  margin-top: 10px;
+  border: none;
+  font: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+}

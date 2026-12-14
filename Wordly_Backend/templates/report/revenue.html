@@ -1,0 +1,857 @@
+{% extends 'Layout_main.html' %}
+{% block content %}
+    {% load static %}
+    <!-- Page Header -->
+    <div class="d-md-flex d-block align-items-center justify-content-between my-4 page-header-breadcrumb">
+        <h1 class="page-title fw-semibold fs-18 mb-0">Revenue Data</h1>
+    </div>
+    <!-- Page Header Close -->
+    <!-- Start:: row-2 -->
+    <div class="row">
+        <div class="col-xl-12">
+            <!-- Filters -->
+            <form action="" method="get" class="row g-3 align-items-center">
+                <div class="col-auto">
+                    <label for="s_date" class="form-label">From Date:</label>
+                    <input type="date" id="s_date" name="s_date" class="form-control">
+                </div>
+                <div class="col-auto">
+                    <label for="e_date" class="form-label">To Date:</label>
+                    <input type="date" id="e_date" name="e_date" class="form-control">
+                </div>
+                <div class="col-auto">
+                    <label for="sub_type" class="form-label">Sub Type:</label>
+                    <select id="sub_type" name="sub_type" class="form-control">
+                        <option value="">All</option>
+                        <option value="Daily">Quiz protidin</option>
+                        <option value="Sports">Sports Quiz</option>
+                        <option value="BCS">BCS প্রস্তুতি</option>
+                        <option value="Tournament">Tournament Quiz</option>
+                        <option value="Wordly">Wordly</option>
+                    </select>
+                </div>
+                <div class="col-auto">
+                    <label for="portal" class="form-label">Portal:</label>
+                    <select id="portal" name="portal" class="form-select">
+                        <!-- Option to select all portals -->
+                        <option value="all" {% if selected_portal == 'all' %}selected{% endif %}>All Portals</option>
+
+                        <!-- Dynamically populate other portal options -->
+                        {% for portal in portals %}
+                            <option value="{{ portal.0 }}" {% if portal.0 == selected_portal %}selected{% endif %}>
+                                {{ portal.1 }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+
+                <div class="col-auto d-flex ms-auto">
+                    <button
+                            aria-label="anchor"
+                            class="btn btn-primary me-2 viewRevenueModal"
+                            data-url="{% url 'revenueGraph' %}">
+                        View Chart
+                    </button>
+
+                    <button type="button" onclick="filter()" class="btn btn-primary">Apply Filters</button>
+                </div>
+            </form>
+            <br>
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="card custom-card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                Revenue
+                            </div>
+                        </div>
+                        <div class="card-body table-responsive overflow-scroll horizontal-scroll-wrapper overflow-auto"
+                             id="scroll-vertical_wrapper">
+                            <table id="revenue" class="table table-bordered text-nowrap"
+                                   style="width:100%">
+                                <thead class="table-primary mb-0 text-center  ">
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Sub Type</th>
+                                    <th>Total Succeed Payment</th>
+                                    <th>Succeed Payment 30</th>
+                                    <th>Succeed Payment 20</th>
+                                    <th>Paid Subscription</th>
+                                    <th>Renew Payment</th>
+                                    <th>Org. Success Payment</th>
+                                    <th>Organic Renew Payment</th>
+                                    <th>Organic New paid</th>
+                                    <th>Total Subscription</th>
+                                    <th>Unpaid Subscription</th>
+                                    <th>Failed Payment</th>
+                                    <th>Subscription Failed Payment</th>
+                                    <th>Renew Failed Payment</th>
+                                    <th>Payment Refund</th>
+                                    <th>Opening Base</th>
+                                    <th>Closing Base</th>
+                                    <th>Organic Base</th>
+                                    <th>Paid Base</th>
+                                    <th>Churn</th>
+                                    <th>Organic Churn</th>
+                                    <th>Paid Churn</th>
+                                    <th>Unpaid Churn</th>
+                                </tr>
+                                </thead>
+                                <tbody class="table-primary mb-0 text-center ">
+
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="edit_modal" tabindex="-1"
+         aria-labelledby="edit_modal" data-bs-keyboard="false"
+         aria-hidden="true">
+        <!-- Scrollable modal -->
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title" id="staticBackdropLabel3">Edit Question
+                    </h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal fade" id="create_modal" tabindex="-1"
+         aria-labelledby="create_modal" data-bs-keyboard="false"
+         aria-hidden="true">
+        <!-- Scrollable modal -->
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title" id="staticBackdropLabel3">Create Question
+                    </h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal fade" id="revenueModal" tabindex="-1"
+         aria-labelledby="revenueModalLabel" aria-hidden="true"
+         style="display: none;">
+        <div class="modal-dialog modal-fullscreen">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title" id="revenueModalLabel">View Revenue Graphs</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary"
+                            data-bs-dismiss="modal">Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+
+{% block js %}
+    <!-- Internal Apex Mixed Charts JS -->
+    <script src="{% static 'assets/js/apexcharts-mixed.js' %}"></script>
+    <script>
+
+
+        // Set default dates for the input fields
+        $('#s_date').val(new Date().toISOString().slice(0, 10));
+        $('#e_date').val(new Date().toISOString().slice(0, 10));
+
+        $('#sDate').val(new Date().toISOString().slice(0, 10));
+        $('#eDate').val(new Date().toISOString().slice(0, 10));
+
+        let chartRevenue, chartRevenue2, chartRevenue3, chartRevenue4, chartRevenue5, chartRevenue6;
+        let ajax_url = "{% url 'revenue_api' %}";
+        let ajax_url2 = "{% url 'revenue_api' %}";
+        let ajax_url3 = "{% url 'revenueGraphAPI' %}";
+
+
+        let table = $('#revenue').DataTable({
+            scrollX: true,
+            order: [[0, 'desc']],
+            dom: 'Bfrtip',
+            buttons: ['excel'],
+            scrollX: true,
+            ajax: {
+                url: ajax_url,
+                type: 'GET',
+                dataSrc: function (json) {
+                    console.log("API Response:", json);
+                    return json;
+                },
+            },
+            columns: [
+                {data: "date"},
+                {data: "ServiceType"},
+                {data: "SuccessPayment"},
+                {data: "SuccessPayment30"},
+                {data: "SuccessPayment20"},
+                {data: "PaidSubscription"},
+                {data: "RenewPayment"},
+                {data: "OrganicSuccessPayment"},
+                {data: "OrganicRenewPayment"},
+                {data: "OrganicPaidSubscription"},
+                {data: "Subscription"},
+                {data: "UnpaidSubscription"},
+                {data: "FailedPayment"},
+                {data: "SubscriptionFailedPayment"},
+                {data: "RenewFailedPayment"},
+                {data: "PaymentRefund"},
+                {data: "OpeningBase"},
+                {data: "ClosingBase"},
+                {data: "OrganicBase"},
+                {data: "PaidBase"},
+                {data: "Churn"},
+                {data: "OrganicChurn"},
+                {data: "PaidChurn"},
+                {data: "UnpaidChurn"},
+            ],
+        });
+
+        // Initially hide the chart container
+        $('#session-users').closest('.col-xl-12').hide();
+
+        // Filter function to update table and chart
+        function filter() {
+            let s_date = $('#s_date').val();
+            let e_date = $('#e_date').val();
+            let sub_type = $('#sub_type').val();
+            let portal = $('#portal').val();
+
+            if (s_date && e_date) {
+                let url = `${ajax_url}?s_date=${s_date}&e_date=${e_date}&sub_type=${sub_type}&portal=${portal}`;
+
+                // Update table data
+                table.ajax.url(url).load();
+
+                // Fetch data for the graph
+                axios.get(url)
+                    .then(function (response) {
+                        let data = response.data;
+                        graph_api(data);
+                        $('#session-users').closest('.col-xl-12').show();
+                    })
+                    .catch(function (error) {
+                        console.error('Error fetching API data:', error);
+                    });
+            } else {
+                $('#session-users').closest('.col-xl-12').hide();
+            }
+        }
+
+        // Event listener for viewing the modal
+        $('.viewRevenueModal').on('click', function (e) {
+            e.preventDefault();
+            $('#revenueModal').modal('show');
+            const url = $(this).attr('data-url');
+
+            $('#revenueModal').find('.modal-body').load(url, function () {
+                console.log("Content loaded successfully");
+                revChart3();
+                revChart4();
+                revChart5();
+                revChart6();
+            });
+        });
+
+
+        //chart 3
+
+        function revChart3() {
+            if (chartRevenue3) {
+                chartRevenue3.destroy(); // Clean up old chart instance if it exists
+            }
+
+            var options3 = {
+                series: [{
+                    name: 'Revenue',
+                    data: [] // Initially empty, will be filled later
+                }],
+                chart: {
+                    type: 'area',
+                    stacked: false,
+                    height: 320,
+                    zoom: {
+                        type: 'x',
+                        enabled: true,
+                        autoScaleYaxis: true
+                    },
+                    toolbar: {
+                        autoSelected: 'zoom'
+                    }
+                },
+                dataLabels: {
+                    enabled: false
+                },
+                markers: {
+                    size: 0,
+                },
+                title: {
+                    text: '',
+                    align: 'left',
+                    style: {
+                        fontSize: '13px',
+                        fontWeight: 'bold',
+                        color: '#8c9097'
+                    },
+                },
+                fill: {
+                    type: 'gradient',
+                    gradient: {
+                        shadeIntensity: 1,
+                        inverseColors: false,
+                        opacityFrom: 0.5,
+                        opacityTo: 0,
+                        stops: [0, 90, 100]
+                    },
+                },
+                grid: {
+                    borderColor: '#f2f5f7',
+                },
+                colors: ["#845adf"],
+                yaxis: {
+                    labels: {
+                        formatter: function (val) {
+                            return val.toLocaleString(); // Display raw revenue, formatted
+                        },
+                        show: true,
+                        style: {
+                            colors: "#8c9097",
+                            fontSize: '11px',
+                            fontWeight: 600,
+                            cssClass: 'apexcharts-yaxis-label',
+                        },
+                    },
+                    title: {
+                        text: 'Revenue',
+                        fontSize: '13px',
+                        fontWeight: 'bold',
+                        style: {
+                            color: "#8c9097"
+                        }
+                    },
+                },
+                xaxis: {
+                    type: 'category', // Use category instead of datetime
+                    labels: {
+                        show: true,
+                        style: {
+                            colors: "#8c9097",
+                            fontSize: '11px',
+                            fontWeight: 600,
+                            cssClass: 'apexcharts-xaxis-label',
+                        },
+                    },
+                    title: {
+                        text: 'Week',
+                        style: {
+                            fontSize: '13px',
+                            fontWeight: 'bold',
+                            color: '#8c9097'
+                        }
+                    }
+                },
+                tooltip: {
+                    shared: false,
+                    y: {
+                        formatter: function (val) {
+                            return val.toLocaleString();
+                        }
+                    }
+                }
+            };
+
+            chartRevenue3 = new ApexCharts(document.querySelector("#zoom-chart"), options3);
+            chartRevenue3.render();
+
+            revTrendFilter(); // Fetch & update data after chart creation
+        }
+
+        function updateTrendData(apiData) {
+            if (!chartRevenue3) {
+                console.error("Chart instance not found.");
+                return;
+            }
+
+            // Transform data into ApexCharts format
+            var chartData = apiData.map(item => ({x: item.title, y: item.revenue}));
+
+            // Update series data
+            chartRevenue3.updateSeries([{
+                name: 'Revenue',
+                data: chartData
+            }]);
+        }
+
+        function revTrendFilter() {
+            const portal = $('#revenueModal #portal').val();
+            console.log("Portal:", portal);
+
+            const url3 = `${ajax_url3}?portal=${portal}`;
+            console.log("Fetching data from URL:", url3);
+
+            fetch(url3)
+                .then(response => response.json())
+                .then(data => {
+                    updateTrendData(data);
+                })
+                .catch(error => {
+                    console.error('Error fetching data:', error);
+                    alert('An error occurred while fetching the data.');
+                });
+        }
+
+
+        function revChart4() {
+            if (chartRevenue4) {
+                chartRevenue4.destroy(); // Clean up old chart instance if it exists
+            }
+
+            var options4 = {
+                series: [{
+                    name: 'Revenue Growth',
+                    data: [] // Empty initially, will be updated later
+                }, {
+                    name: 'User Growth',
+                    data: [] // Empty initially, will be updated later
+                }],
+                chart: {
+                    height: 320,
+                    type: 'area'
+                },
+                colors: ["#845adf", "#23b7e5"],
+                dataLabels: {
+                    enabled: false
+                },
+                stroke: {
+                    curve: 'smooth'
+                },
+                grid: {
+                    borderColor: '#f2f5f7',
+                },
+                xaxis: {
+                    type: 'category', // Use category type to allow text (week names)
+                    categories: [], // To be populated with weeks
+                    labels: {
+                        show: true,
+                        style: {
+                            colors: "#8c9097",
+                            fontSize: '11px',
+                            fontWeight: 600,
+                            cssClass: 'apexcharts-xaxis-label',
+                        },
+                    }
+                },
+                yaxis: {
+                    labels: {
+                        show: true,
+                        style: {
+                            colors: "#8c9097",
+                            fontSize: '11px',
+                            fontWeight: 600,
+                            cssClass: 'apexcharts-yaxis-label',
+                        },
+                    }
+                },
+                tooltip: {
+                    x: {
+                        format: 'dd/MM/yy'
+                    },
+                },
+            };
+
+            chartRevenue4 = new ApexCharts(document.querySelector("#area-spline"), options4);
+            chartRevenue4.render();
+
+            revTrendFilter2(); // Fetch & update data after chart creation
+        }
+
+        function updateTrendData2(apiData) {
+            if (!chartRevenue4) {
+                console.error("Chart instance not found.");
+                return;
+            }
+
+            // Transform data into ApexCharts format
+            const weeks = apiData.map(item => item.title); // Extracting weeks
+            const revenueGrowthData = apiData.map(item => parseFloat(item.revenueGrowth)); // Extracting revenueGrowth
+            const userGrowthData = apiData.map(item => item.userGrowth); // Extracting userGrowth
+
+            // Update chart with new data
+            chartRevenue4.updateOptions({
+                xaxis: {
+                    categories: weeks // Set week names as x-axis labels
+                }
+            });
+
+            // Update series data with transformed data
+            chartRevenue4.updateSeries([{
+                name: 'Revenue Growth',
+                data: revenueGrowthData // Update Revenue Growth series
+            }, {
+                name: 'User Growth',
+                data: userGrowthData // Update User Growth series
+            }]);
+        }
+
+        function revTrendFilter2() {
+            const portal = $('#revenueModal #portal').val();
+            console.log("Portal:", portal);
+
+            const url4 = `${ajax_url3}?portal=${portal}`;
+            console.log("Fetching data from URL:", url4);
+
+            fetch(url4)
+                .then(response => response.json())
+                .then(data => {
+                    updateTrendData2(data);
+                })
+                .catch(error => {
+                    console.error('Error fetching data:', error);
+                    alert('An error occurred while fetching the data.');
+                });
+        }
+
+
+        function revChart5() {
+            if (chartRevenue5) {
+                chartRevenue5.destroy(); // Clean up old chart instance if it exists
+            }
+
+            var options5 = {
+                series: [{
+                    name: 'TEAM A',
+                    type: 'area',
+                    data: [44, 55, 31, 47, 31, 43, 26, 41, 31, 47, 33]
+                }, {
+                    name: 'TEAM B',
+                    type: 'line',
+                    data: [55, 69, 45, 61, 43, 54, 37, 52, 44, 61, 43]
+                }],
+                chart: {
+                    height: 320,
+                    type: 'line',
+                },
+                stroke: {
+                    curve: 'smooth'
+                },
+                colors: ["#845adf", "#23b7e5"],
+                grid: {
+                    borderColor: '#f2f5f7',
+                },
+                fill: {
+                    type: 'solid',
+                    opacity: [0.35, 1],
+                },
+                labels: ['Dec 01', 'Dec 02', 'Dec 03', 'Dec 04', 'Dec 05', 'Dec 06', 'Dec 07', 'Dec 08', 'Dec 09 ', 'Dec 10', 'Dec 11'],
+                markers: {
+                    size: 0
+                },
+                xaxis: {
+                    labels: {
+                        show: true,
+                        style: {
+                            colors: "#8c9097",
+                            fontSize: '11px',
+                            fontWeight: 600,
+                            cssClass: 'apexcharts-xaxis-label',
+                        },
+                    }
+                },
+                yaxis: [
+                    {
+                        title: {
+                            text: 'Arpu On Closingbase',
+                            style: {
+                                color: "#8c9097",
+                            }
+                        },
+                        labels: {
+                            show: true,
+                            style: {
+                                colors: "#8c9097",
+                                fontSize: '11px',
+                                fontWeight: 600,
+                                cssClass: 'apexcharts-yaxis-label',
+                            },
+                        }
+                    },
+                    {
+                        opposite: true,
+                        title: {
+                            text: 'Closing On Paidbase',
+                            style: {
+                                color: "#8c9097",
+                            }
+                        },
+                        labels: {
+                            show: true,
+                            style: {
+                                colors: "#8c9097",
+                                fontSize: '11px',
+                                fontWeight: 600,
+                                cssClass: 'apexcharts-yaxis-label',
+                            },
+                        }
+                    },
+                ],
+                tooltip: {
+                    shared: true,
+                    intersect: false,
+                    y: {
+                        formatter: function (y) {
+                            if (typeof y !== "undefined") {
+                                return y.toFixed(0) + " ";
+                            }
+                            return y;
+                        }
+                    }
+                }
+            };
+
+            chartRevenue5 = new ApexCharts(document.querySelector("#mixed-linearea"), options5);
+            chartRevenue5.render();
+
+            revTrendFilter3();
+        }
+
+        function updateTrendData3(apiData) {
+            if (!chartRevenue5) {
+                console.error("Chart instance not found.");
+                return;
+            }
+
+            // Transform data into ApexCharts format
+            const weeks = apiData.map(item => item.title); // Extracting weeks
+            const arpuOnClosingbase = apiData.map(item => parseFloat(item.arpuOnClosingbase)); // Extracting revenueGrowth
+            const arpuOnPaidbase = apiData.map(item => item.arpuOnPaidbase); // Extracting userGrowth
+
+            // Update chart with new data
+            chartRevenue5.updateOptions({
+                xaxis: {
+                    categories: weeks // Set week names as x-axis labels
+                }
+            });
+
+            // Update series data with transformed data
+            chartRevenue5.updateSeries([{
+                name: 'arpuOnClosingbase',
+                data: arpuOnClosingbase // Update Revenue Growth series
+            }, {
+                name: 'arpuOnPaidbase',
+                data: arpuOnPaidbase // Update User Growth series
+            }]);
+        }
+
+        function revTrendFilter3() {
+            const portal = $('#revenueModal #portal').val();
+            console.log("Portal:", portal);
+
+            const url5 = `${ajax_url3}?portal=${portal}`;
+            console.log("Fetching data from URL:", url5);
+
+            fetch(url5)
+                .then(response => response.json())
+                .then(data => {
+                    updateTrendData3(data);
+                })
+                .catch(error => {
+                    console.error('Error fetching data:', error);
+                    alert('An error occurred while fetching the data.');
+                });
+        }
+
+
+
+        function revChart6() {
+            if (chartRevenue6) {
+                chartRevenue6.destroy(); // Clean up old chart instance if it exists
+            }
+
+            var options6 = {
+                series: [{
+                    name: 'TEAM A',
+                    type: 'area',
+                    data: [44, 55, 31, 47, 31, 43, 26, 41, 31, 47, 33]
+                }, {
+                    name: 'TEAM B',
+                    type: 'line',
+                    data: [55, 69, 45, 61, 43, 54, 37, 52, 44, 61, 43]
+                }],
+                chart: {
+                    height: 320,
+                    type: 'line',
+                },
+                stroke: {
+                    curve: 'smooth'
+                },
+                colors: ["#845adf", "#23b7e5"],
+                grid: {
+                    borderColor: '#f2f5f7',
+                },
+                fill: {
+                    type: 'solid',
+                    opacity: [0.35, 1],
+                },
+                labels: ['Dec 01', 'Dec 02', 'Dec 03', 'Dec 04', 'Dec 05', 'Dec 06', 'Dec 07', 'Dec 08', 'Dec 09 ', 'Dec 10', 'Dec 11'],
+                markers: {
+                    size: 0
+                },
+                xaxis: {
+                    labels: {
+                        show: true,
+                        style: {
+                            colors: "#8c9097",
+                            fontSize: '11px',
+                            fontWeight: 600,
+                            cssClass: 'apexcharts-xaxis-label',
+                        },
+                    }
+                },
+                yaxis: [
+                    {
+                        title: {
+                            text: 'Paid User %',
+                            style: {
+                                color: "#8c9097",
+                            }
+                        },
+                        labels: {
+                            show: true,
+                            style: {
+                                colors: "#8c9097",
+                                fontSize: '11px',
+                                fontWeight: 600,
+                                cssClass: 'apexcharts-yaxis-label',
+                            },
+                        }
+                    },
+                    {
+                        opposite: true,
+                        title: {
+                            text: 'Unpaid User %',
+                            style: {
+                                color: "#8c9097",
+                            }
+                        },
+                        labels: {
+                            show: true,
+                            style: {
+                                colors: "#8c9097",
+                                fontSize: '11px',
+                                fontWeight: 600,
+                                cssClass: 'apexcharts-yaxis-label',
+                            },
+                        }
+                    },
+                ],
+                tooltip: {
+                    shared: true,
+                    intersect: false,
+                    y: {
+                        formatter: function (y) {
+                            if (typeof y !== "undefined") {
+                                return y.toFixed(0) + " ";
+                            }
+                            return y;
+                        }
+                    }
+                }
+            };
+
+            chartRevenue6 = new ApexCharts(document.querySelector("#graph4"), options6);
+            chartRevenue6.render();
+
+            revTrendFilter4();
+        }
+        function updateTrendData4(apiData) {
+            if (!chartRevenue6) {
+                console.error("Chart instance not found.");
+                return;
+            }
+
+            // Transform data into ApexCharts format
+            const weeks = apiData.map(item => item.title); // Extracting weeks
+            const paidUserPerctg = apiData.map(item => parseFloat(item.paidUserPerctg)); // Extracting revenueGrowth
+            const UnpaidUserPerctg = apiData.map(item => item.UnpaidUserPerctg); // Extracting userGrowth
+
+            // Update chart with new data
+            chartRevenue6.updateOptions({
+                xaxis: {
+                    categories: weeks // Set week names as x-axis labels
+                }
+            });
+
+            // Update series data with transformed data
+            chartRevenue6.updateSeries([{
+                name: 'paidUserPerctg',
+                data: paidUserPerctg // Update Revenue Growth series
+            }, {
+                name: 'UnpaidUserPerctg',
+                data: UnpaidUserPerctg // Update User Growth series
+            }]);
+        }
+        function revTrendFilter4() {
+            const portal = $('#revenueModal #portal').val();
+            console.log("Portal:", portal);
+
+            const url6 = `${ajax_url3}?portal=${portal}`;
+            console.log("Fetching data from URL:", url6);
+
+            fetch(url6)
+                .then(response => response.json())
+                .then(data => {
+                    updateTrendData4(data);
+                })
+                .catch(error => {
+                    console.error('Error fetching data:', error);
+                    alert('An error occurred while fetching the data.');
+                });
+        }
+
+
+
+
+
+
+
+
+
+
+    </script>
+
+
+{% endblock %}
+
+
+
+

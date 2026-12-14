@@ -1,0 +1,246 @@
+{% extends 'Layout_main.html' %}
+
+{% block css %}
+{% endblock css %}
+
+{% block content %}
+    <!-- Page Header -->
+    <div class="d-md-flex d-block align-items-center justify-content-between my-4 page-header-breadcrumb">
+        <h1 class="page-title fw-semibold fs-18 mb-0">Arpu Report</h1>
+    </div>
+    <!-- Page Header Close -->
+
+    <!-- Start:: row-2 -->
+    <div class="row">
+        <div class="col-xl-12">
+            <!-- Filters -->
+            <form action="" method="get" class="row g-3 align-items-center">
+                <div class="col-auto">
+                    <label for="sDate" class="form-label">From Date:</label>
+                    <input type="date" id="sDate" name="sDate" class="form-control" value="{% now "Y-m-d" %}">
+                </div>
+                <div class="col-auto">
+                    <label for="eDate" class="form-label">To Date:</label>
+                    <input type="date" id="eDate" name="eDate" class="form-control" value="{% now "Y-m-d" %}">
+                </div>
+                <div class="col-auto">
+                    <label for="portal" class="form-label">Portal:</label>
+                    <select id="portal" name="portal" class="form-select">
+                        <!-- Option to select all portals -->
+                        <option value="0" {% if selected_portal == '0' %}selected{% endif %}>All Portals</option>
+
+                        <!-- Dynamically populate other portal options -->
+                        {% for portal in portals %}
+                            <option value="{{ portal.0 }}" {% if portal.0 == selected_portal %}selected{% endif %}>
+                                {{ portal.1 }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+
+                <div class="col-auto d-flex ms-auto">
+                    <button type="button" onclick="filter()" class="btn btn-primary">Apply Filters</button>
+                </div>
+            </form>
+
+            <br>
+
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="card custom-card">
+                        <div class="card-header">
+                            <div class="card-title">Arpu Report</div>
+                        </div>
+                        <div class="card-body table-responsive">
+                            <table id="ArpuReportRev" class="table table-bordered text-wrap" style="width:100%">
+                                <thead class="table-primary mb-0 text-center">
+                                <tr>
+                                    <th>Service Type</th>
+                                    <th>Portal</th>
+                                    <th>Total Succeed Payment</th>
+                                    <th>Total Paid Subscription</th>
+                                    <th>Total RenewPayment</th>
+                                    <th>Total SuccessPayment20</th>
+                                    <th>Total SuccessPayment30</th>
+                                    <th>TotalRevenue30|BDT</th>
+                                    <th>TotalRevenue20|BDT</th>
+                                    <th>Total Revenue|BDT</th>
+                                    <th>Arpu</th>
+                                    <th>Closing Base</th>
+                                </tr>
+                                </thead>
+                                <tbody class="table-primary fs-6 mb-0 text-center fw-semibold">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals for additional logs -->
+    <div class="modal fade" id="detail_modal" tabindex="-1" aria-labelledby="detail_modal" data-bs-keyboard="false"
+         aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title" id="staticBackdropLabel3">Player Payment Log</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="edit_modal" tabindex="-1" aria-labelledby="edit_modal" data-bs-keyboard="false"
+         aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title" id="staticBackdropLabel3">Followup Log</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="create_modal" tabindex="-1"
+         aria-labelledby="create_modal" data-bs-keyboard="false"
+         aria-hidden="true">
+        <!-- Scrollable modal -->
+        <div class="modal-dialog modal-fullscreen">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title" id="exampleModalFullscreenLabel">View Summery
+                    </h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+
+
+
+
+{% block js %}
+    <script>
+        $('#sDate').val(new Date().toISOString().slice(0, 10))
+        $('#eDate').val(new Date().toISOString().slice(0, 10))
+
+        const ajaxUrl = "/api/v1/arpu_report";
+        let table = $('#ArpuReportRev').DataTable({
+            order: [[1, 'asc']],
+            dom: 'Bfrtip',
+            buttons: [
+                'excel'
+            ],
+            scrollX: true,
+            ajax: {
+                url: ajaxUrl,
+                type: 'GET',
+                dataSrc: "",
+            },
+
+            columns: [
+                {data: "serviceType", title: "Service Type"},
+                {data: "portal", title: "Portal"},
+                {data: "TotalSucceedPayment", title: "Total Succeed Payment"},
+                {data: "TotalPaidBase", title: "Total Paid Subscription"},
+                {data: "TotalRenewPayment", title: "Total RenewPayment"},
+                {data: "TotalSuccessPayment20", title: "Total SuccessPayment20"},
+                {data: "TotalSuccessPayment30", title: "Total SuccessPayment30"},
+                {data: "total30Revenue", title: "TotalRevenue30|BDT"},
+                {data: "total20Revenue", title: "TotalRevenue20|BDT"},
+                {data: "totalRevenue", title: "Total Revenue|BDT"},
+                {data: "Arpu", title: "Arpu"},
+                {data: "ClosingBase", title: "Closing Base"},
+            ],
+        });
+
+
+        function filter() {
+            console.log("i am filter")
+            let sDate = $('#sDate').val();
+            let eDate = $('#eDate').val();
+            let portal = $('#portal').val();
+            let url = ajaxUrl + `?sDate=${sDate}&eDate=${eDate}&portal=${portal}`;
+            {#console.log(url)#}
+            table.ajax.url(url)
+            table.load()
+        }
+
+        filter()
+
+
+        $('.fivetksummeryBtn').on('click', function (e) {
+            e.preventDefault()
+            console.log('hhh')
+            $('#create_modal').modal('show');
+            let url = $(this).attr('data-url')
+            $('#create_modal').find('.modal-body').load(url, function () {
+                fiveTksummeryDatatable()
+            });
+
+
+        });
+    </script>
+
+    <script>
+        $('#sDate').val(new Date().toISOString().slice(0, 10))
+        $('#eDate').val(new Date().toISOString().slice(0, 10))
+
+        var fivetktableSummery = null;
+        const ajaxUrlsum = "/api/v1/fivetk_winner_summary";
+
+        function fiveTksummeryDatatable() {
+            let sDate = $('#from_date').val();
+            let eDate = $('#to_date').val();
+            fivetktableSummery = $('#FivetkWinnerTableSum').DataTable({
+                order: [[0, 'asc']],
+                dom: 'Bfrtip',
+                buttons: [
+                    'excel'
+                ],
+                scrollX: true,
+                ajax: {
+                    url: ajaxUrlsum + `?sdate=${sdate}&edate=${edate}`,
+                    type: 'GET',
+                    dataSrc: "",
+                },
+
+                columns: [
+                    {data: "rank", title: "Rank"},
+                    {data: "msisdn", title: "MSISDN"},
+                    {data: "entry_count", title: "Total Win Count"},
+                    {data: "winAmount", title: "Total Win Amount"},
+                    {data: "total_score", title: "Total Score"},
+                    {data: "total_time_taken", title: "Total Time Taken"},
+                    {data: "payer", title: "Payer"}
+                ],
+            });
+        }
+
+        function filterSum() {
+            console.log("i am filter")
+            let sDate = $('#from_date').val();
+            let eDate = $('#to_date').val();
+            let urlSum = ajaxUrlsum + `?sDate=${from_date}&eDate=${to_date}`;
+            console.log(urlSum)
+            fivetktableSummery.ajax.url(urlSum)
+            fivetktableSummery.load()
+        }
+
+        filterSum()
+    </script>
+{% endblock %}
+
+

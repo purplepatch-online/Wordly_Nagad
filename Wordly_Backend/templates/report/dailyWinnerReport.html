@@ -1,0 +1,147 @@
+{% extends 'Layout_main.html' %}
+{% block css %}
+{% endblock css %}
+{% block content %}
+    <!-- Page Header -->
+    <div class="d-md-flex d-block align-items-center justify-content-between my-4 page-header-breadcrumb">
+        <h1 class="page-title fw-semibold fs-18 mb-0">Daily Winner</h1>
+    </div>
+    <!-- Page Header Close -->
+    <!-- Start:: row-2 -->
+    <div class="row">
+        <div class="col-xl-12">
+            <!-- Filters -->
+            <form action="" method="get" class="row g-3 align-items-center">
+                <div class="col-auto">
+                    <label for="sDate" class="form-label">From Date:</label>
+                    <input type="date"
+                           id="sDate"
+                           name="sDate"
+                           class="form-control"
+                           value="{% now "Y-m-d" %}">
+                </div>
+                <div class="col-auto">
+                    <label for="eDate" class="form-label">To Date:</label>
+                    <input type="date"
+                           id="eDate"
+                           name="eDate"
+                           class="form-control"
+                           value="{% now "Y-m-d" %}">
+                </div>
+                <div class="col-auto">
+                    <label for="event_id" class="form-label">Event:</label>
+                    <select id="event_id" name="event_id" class="form-select">
+                        <option value="0">All Event</option>
+                        {% for event in events %}
+                            <option value="{{ event.id }}">{{ event.events }}
+                            </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+                <div class="col-auto">
+                    <label for="portal_id" class="form-label">Portal:</label>
+                    <select id="portal_id" name="portal_id" class="form-select">
+                        <option value="0">All Portals</option>
+                        {% for portal in portals %}
+                            <option value="{{ portal.id }}">{{ portal.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-auto d-flex ms-auto">
+                    <button type="button" onclick="filter()" class="btn btn-primary">Apply Filters</button>
+                </div>
+            </form>
+            <br>
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="card custom-card">
+                        <div class="card-header">
+                            <div class="card-title">Daily Winner Data</div>
+                        </div>
+                        <div class="card-body table-responsive">
+                            <table id="dailyWinnerReport" class="table table-bordered text-nowrap w-100">
+                                <thead class="table-primary mb-0 text-center">
+                                    <tr>
+                                        <th style="text-align:center !important;">ID</th>
+                                        <th style="text-align:center !important;">Date</th>
+                                        <th style="text-align:center !important;">MSISDN</th>
+                                        <th style="text-align:center !important;">Payer</th>
+                                        <th style="text-align:center !important;">Event Id</th>
+                                        <th style="text-align:center !important;">Service Type</th>
+                                        <th style="text-align:center !important;">Category</th>
+                                        <th style="text-align:center !important;">Right Count</th>
+                                        <th style="text-align:center !important;">Time Taken</th>
+                                        <th style="text-align:center !important;">Serial No.</th>
+                                        <th style="text-align:center !important;">User Id</th>
+                                        <th style="text-align:center !important;">Subscription Id</th>
+                                        <th style="text-align:center !important;">Webhook Id</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="table-primary fs-6 mb-0 text-center fw-semibold">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+{% block js %}
+    <script>
+        $('#sDate').val(new Date().toISOString().slice(0, 10))
+        $('#eDate').val(new Date().toISOString().slice(0, 10))
+
+        const ajaxUrl = "/money/dailyWinnerNData";
+        let table = $('#dailyWinnerReport').DataTable({
+            order: [[1, 'asc']],
+            dom: 'Bfrtip',
+            buttons: [
+            {
+                extend: 'excel',
+                text: 'Export Excel',
+                title: 'Daily Winner Report',
+                filename: 'Daily Winner Report'
+            }
+            ],
+            scrollX: true,
+            ajax: {
+                url: ajaxUrl,
+                type: 'GET',
+                dataSrc: "",
+            },
+
+            columns: [
+                {data: "id", title: "ID"},
+                {data: "date", title: "Date"},
+                {data: "msisdn", title: "MSISDN"},
+                {data: "payer", title: "Payer"},
+                {data: "event_id", title: "Event Id"},
+                {data: "service_type", title: "Service Type"},
+                {data: "category", title: "Category"},
+                {data: "right_count", title: "Right Count"},
+                {data: "time_taken", title: "Time Taken"},
+                {data: "serial_no", title: "Serial No."},
+                {data: "user_id", title: "User Id"},
+                {data: "subscription_id", title: "Subscription Id"},
+                {data: "webhook_id", title: "Webhook Id"},
+            ],
+        });
+
+
+        function filter() {
+            console.log("i am filter")
+            let sDate = $('#sDate').val();
+            let eDate = $('#eDate').val();
+            let event_id = $('#event_id').val()
+            let portal_id = $('#portal_id').val()
+            let url = ajaxUrl + `?sdate=${sDate}&edate=${eDate}&event_id=${event_id}&portal_id=${portal_id}`;
+            {#console.log(url)#}
+            table.ajax.url(url)
+            table.load()
+        }
+
+        filter()
+    </script>
+{% endblock %}

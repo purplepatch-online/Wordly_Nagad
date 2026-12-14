@@ -1,0 +1,47 @@
+<div class="row">
+    <div class="col-xl-12">
+        <!-- Filters -->
+        <form action="" method="get" class="row g-3 align-items-center">
+            <div class="col-auto">
+                <label for="sDate" class="form-label">From Date:</label>
+                <input type="date" id="sDate" name="sDate" class="form-control" value="{% now "Y-m-d" %}">
+            </div>
+            <div class="col-auto">
+                <label for="eDate" class="form-label">To Date:</label>
+                <input type="date" id="eDate" name="eDate" class="form-control" value="{% now "Y-m-d" %}">
+            </div>
+
+            <div class="col-auto">
+                <label for="vendorId" class="form-label">Vendor:</label>
+                <select id="vendorId" name="vendorId" class="form-select">
+                    <option value="0">All Vendor</option>
+                    {% for vendor in vendors %}
+                        <option value="{{ vendor.id }}">{{ vendor.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-auto">
+                <label for="portalId" class="form-label">Portal:</label>
+                <select id="portalId" name="portalId" class="form-select">
+                    <option value="0">All Portals</option>
+                    {% for portal in portals %}
+                        <option value="{{ portal.0 }}">{{ portal.1 }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-auto d-flex ms-auto">
+                <button id="applyFilter1" class="btn btn-primary btn-sm">Apply</button>
+                {#                <button type="button" onclick="filter()" class="btn btn-primary">Apply Filters</button>#}
+            </div>
+        </form>
+        <br>
+        <div class="card-body">
+            <div id="donut-pattern"></div>
+        </div>
+    </div>
+
+</div>
+

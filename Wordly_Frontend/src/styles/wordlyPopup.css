@@ -1,0 +1,115 @@
+/* Code screen (OtpGate) and payment result pages (Status, PaymentFailed), in Wordly's own look:
+   the same white card, colours, radius and Bengali font as the login modal (assets/css/tokens.css). */
+.arc-screen {
+  position: fixed; inset: 0; z-index: 2000;
+  display: flex; align-items: center; justify-content: center;
+  padding: 16px;
+  background: var(--surface-page, #f5f5f5);
+  color: var(--text-primary, #1a1a1a);
+  font-family: var(--font-bengali, 'Noto Sans Bengali', sans-serif);
+}
+.arc-screen.arc-overlay { background: rgba(0, 0, 0, .5); }
+
+.arc-card {
+  position: relative; width: 100%; max-width: 400px;
+  padding: 44px 20px 28px; border-radius: var(--radius-lg, 16px);
+  background: var(--surface-card, #fff);
+  box-shadow: var(--shadow-lg, 0 4px 14px rgba(0,0,0,.18));
+  text-align: center;
+  display: flex; flex-direction: column; align-items: center;
+}
+.arc-close {
+  position: absolute; top: 16px; right: 16px; border: 0; background: none;
+  padding: 8px; margin: -8px; line-height: 0; cursor: pointer;
+}
+.arc-close img { width: 20px; display: block; }
+.arc-icon { width: 54px; margin-bottom: 20px; }
+.arc-icon-badge {
+  width: 64px; height: 64px; border-radius: 50%; margin-bottom: 18px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px; font-weight: 700; color: #fff;
+  background: var(--color-success, #1AA36D);
+}
+.arc-icon-badge.arc-warn { background: var(--color-warning, #f59e0b); }
+.arc-icon-badge.arc-bad { background: var(--color-error, #c0102e); }
+
+.arc-kicker { display: none; }
+.arc-title { font-size: 20px; font-weight: 600; line-height: 1.4; margin: 0 0 8px; color: var(--text-primary, #1a1a1a); }
+.arc-title.arc-danger { color: var(--color-error, #c0102e); }
+.arc-text { font-size: 15px; color: var(--text-secondary, #444); margin: 0 0 20px; line-height: 1.5; }
+.arc-error { font-size: 13px; color: var(--color-error, #c0102e); min-height: 18px; margin: 8px 0 0; }
+
+/* six boxes over one real input, so paste and SMS autofill work */
+.arc-code { position: relative; display: flex; gap: 8px; justify-content: center; margin: 4px 0 4px; }
+.arc-code input {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  opacity: 0; font-size: 16px; /* 16px stops iOS zoom */ letter-spacing: 40px;
+  border: 0; background: transparent; color: transparent; caret-color: transparent;
+}
+.arc-digit {
+  width: 44px; height: 52px; border-radius: var(--radius-sm, 8px);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; font-weight: 600; color: var(--text-primary, #1a1a1a);
+  background: #fff; border: 1px solid var(--border-input, #ccc);
+  transition: border-color .15s, box-shadow .15s;
+}
+.arc-digit.arc-filled { border-color: var(--color-purple, #5B1674); }
+.arc-digit.arc-cursor { border: 2px solid var(--color-primary, #e2136e); }
+
+.arc-btn {
+  display: block; width: 100%; margin-top: 14px; padding: 9px 12px;
+  border: 0; border-radius: var(--radius-pill, 999px); cursor: pointer;
+  font-family: inherit; font-size: 16px; font-weight: 600;
+  color: var(--text-on-dark, #fff); background: var(--color-purple, #5B1674);
+}
+.arc-btn:disabled { background: #757575; color: #cecece; cursor: default; }
+.arc-btn.arc-go { background: var(--color-primary, #e2136e); box-shadow: var(--shadow-primary, none); }
+.arc-btn.arc-go:disabled { background: #757575; color: #cecece; box-shadow: none; }
+.arc-btn.arc-ghost {
+  background: transparent; color: var(--color-purple, #5B1674);
+  border: 1px solid var(--color-purple, #5B1674);
+}
+.arc-btn.arc-ghost:disabled { background: transparent; color: var(--text-muted, #666); border-color: var(--border-input, #ccc); }
+
+.arc-progress { width: 100%; height: 6px; margin-top: 18px; border-radius: 3px; overflow: hidden; background: var(--border-subtle, #ededed); }
+.arc-progress > span { display: block; height: 100%; width: 0; background: var(--color-primary, #e2136e); animation: arc-fill var(--arc-ms, 3000ms) linear forwards; }
+@keyframes arc-fill { to { width: 100%; } }
+
+.arc-spinner { width: 34px; height: 34px; margin: 6px auto 16px; border: 4px solid var(--border-subtle, #ededed); border-top-color: var(--color-primary, #e2136e); border-radius: 50%; animation: arc-spin .9s linear infinite; }
+@keyframes arc-spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 380px) {
+  .arc-card { padding: 40px 14px 22px; }
+  .arc-digit { width: 40px; height: 48px; font-size: 20px; }
+  .arc-code { gap: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arc-spinner { animation: none; }
+  .arc-progress > span { animation-duration: 1ms; }
+  .arc-digit { transition: none; }
+}
+
+/* Wine-red brain badge, for the "payment cancelled" screen. */
+:root {
+  --wine:       #6e1030;
+  --wine-deep:  #4a0a20;
+  --wine-soft:  #f7eaef;
+}
+.arc-badge-brain {
+  width: 84px; height: 84px; border-radius: 50%; margin-bottom: 20px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+  background: radial-gradient(circle at 32% 28%, #8d1b40 0%, var(--wine) 55%, var(--wine-deep) 100%);
+  box-shadow: 0 6px 18px rgba(110, 16, 48, .32), inset 0 0 0 6px var(--wine-soft);
+  --brain-fold: var(--wine-deep);
+}
+.arc-title.arc-wine { color: var(--wine); }
+.arc-btn.arc-wine {
+  background: linear-gradient(180deg, #7d1538 0%, var(--wine) 100%);
+  box-shadow: 0 4px 14px rgba(110, 16, 48, .35);
+}
+.arc-btn.arc-ghost-wine {
+  background: transparent; color: var(--wine); border: 1px solid var(--wine);
+}
+.arc-card.arc-card-wine { border-top: 4px solid var(--wine); }

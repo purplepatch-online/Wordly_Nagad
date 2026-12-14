@@ -1,0 +1,126 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Revenue Report</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
+    <style>
+        /* Inline CSS */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 0;
+        }
+
+        .email-container {
+            width: 100%;
+            max-width: 100%;
+            margin: 0 auto;
+            background-color: #ffffff;
+            border: 1px solid #dddddd;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .header {
+            background: rgb(238,174,202);
+            background: radial-gradient(circle, rgba(238,174,202,1) 0%, rgba(148,187,233,1) 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 30px 10px; /* Reduced padding for better mobile display */
+        }
+
+        .content {
+            padding: 20px;
+            overflow-x: auto;
+        }
+
+        /* Added styles for table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border-spacing: 0;
+        }
+
+        th, td {
+            border: 1px solid #dddddd;
+            padding: 10px; /* Adjusted padding for better mobile display */
+            text-align: center;
+        }
+
+        th {
+            background-color: #f2f2f2;
+            font-weight: bold;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        footer {
+            text-align: center;
+            background-color: #f2f2f2;
+            padding: 10px 0;
+        }
+
+        footer p {
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+<div class="email-container">
+    <div class="header">
+        <h1>This Email is sent from Quizard</h1>
+        <h2>Revenue Report</h2>
+    </div>
+    <div class="content">
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Type</th>
+                        <th>Succeed Payment</th>
+                        <th>Paid Subscription</th>
+                        <th>Renew Payment</th>
+                        <th>Opening Base</th>
+                        <th>Paid Base</th>
+                        <th>Closing Base</th>
+                        <th>Churn</th>
+                        <th>Total Subscription</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in revenue_data %}
+                    <tr>
+                        <td>{{ item.date }}</td>
+                        <th>{{ item.ServiceType }}</th>
+                        <td>{{ item.SuccessPayment }}</td>
+                        <td>{{ item.PaidSubscription }}</td>
+                        <td>{{ item.RenewPayment }}</td>
+                        <td>{{ item.OpeningBase }}</td>
+                        <td>{{ item.PaidBase }}</td>
+                        <td>{{ item.ClosingBase }}</td>
+                        <td>{{ item.Churn }}</td>
+                        <td>{{ item.Subscription }}</td>
+
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <footer>
+        <p>NB: THIS IS AN AUTO GENERATED EMAIL. PLEASE DON'T REPLY TO THIS.</p>
+    </footer>
+</div>
+</body>
+</html>

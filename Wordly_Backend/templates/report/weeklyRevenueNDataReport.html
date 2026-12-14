@@ -1,0 +1,181 @@
+{% extends 'Layout_main.html' %}
+{% block css %}
+{% endblock css %}
+{% block content %}
+    <!-- Page Header -->
+    <div class="d-md-flex d-block align-items-center justify-content-between my-4 page-header-breadcrumb">
+        <h1 class="page-title fw-semibold fs-18 mb-0">Weekly Revenue Report</h1>
+    </div>
+    <!-- Page Header Close -->
+    <!-- Start:: row-2 -->
+    <div class="row">
+        <div class="col-xl-12">
+            <!-- Filters -->
+            <form action="" method="get" class="row g-3 align-items-center">
+                <div class="col-auto">
+                    <label for="sDate" class="form-label">From Date:</label>
+                    <input type="date"
+                           id="sDate"
+                           name="sDate"
+                           class="form-control"
+                           value="{% now "Y-m-d" %}">
+                </div>
+                <div class="col-auto">
+                    <label for="eDate" class="form-label">To Date:</label>
+                    <input type="date"
+                           id="eDate"
+                           name="eDate"
+                           class="form-control"
+                           value="{% now "Y-m-d" %}">
+                </div>
+                <div class="col-auto">
+                    <label for="event_id" class="form-label">Event:</label>
+                    <select id="event_id" name="event_id" class="form-select">
+                        <option value="0">All Event</option>
+                        {% for event in events %}
+                            <option value="{{ event.id }}">{{ event.events }}
+                            </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+                <div class="col-auto">
+                    <label for="portal_id" class="form-label">Portal:</label>
+                    <select id="portal_id" name="portal_id" class="form-select">
+                        <option value="0">All Portals</option>
+                        {% for portal in portals %}
+                            <option value="{{ portal.id }}">{{ portal.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-auto d-flex ms-auto">
+                    <button type="button" onclick="filter()" class="btn btn-primary">Apply Filters</button>
+                </div>
+            </form>
+            <br>
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="card custom-card">
+                        <div class="card-header">
+                            <div class="card-title">Weekly Revenue Data</div>
+                        </div>
+                        <div class="card-body table-responsive">
+                            <table id="weeklyRevenueNData" class="table table-bordered text-nowrap w-100">
+                                <thead class="table-primary mb-0 text-center">
+                                    <tr>
+                                        <th style="text-align:center !important;">Week Start Date</th>
+                                         <th style="text-align:center !important;">Week End Date</th>
+                                        <th style="text-align:center !important;">Service Type</th>
+                                        <th style="text-align:center !important;">Portal</th>
+                                        <th style="text-align:center !important;">Total Succeed Payment</th>
+                                        <th style="text-align:center !important;">Succeed Payment 40</th>
+                                        <th style="text-align:center !important;">Succeed Payment 35</th>
+                                        <th style="text-align:center !important;">Succeed Payment 30</th>
+                                        <th style="text-align:center !important;">Succeed Payment 25</th>
+                                        <th style="text-align:center !important;">Succeed Payment 20</th>
+                                        <th style="text-align:center !important;">Succeed Payment 5</th>
+                                        <th style="text-align:center !important;">Paid Subscription</th>
+                                        <th style="text-align:center !important;">Total Subscription</th>
+                                        <th style="text-align:center !important;">Failed Payment</th>
+                                        <th style="text-align:center !important;">Unpaid Subscription</th>
+                                        <th style="text-align:center !important;">Churn</th>
+                                        <th style="text-align:center !important;">Paid Churn</th>
+                                        <th style="text-align:center !important;">Unpaid Churn</th>
+                                        <th style="text-align:center !important;">Renew Payment</th>
+                                        <th style="text-align:center !important;">Renew Failed Payment</th>
+                                        <th style="text-align:center !important;">Paid Base</th>
+                                        <th style="text-align:center !important;">Opening Base</th>
+                                        <th style="text-align:center !important;">Closing Base </th>
+                                    </tr>
+                                </thead>
+                                <tbody class="table-primary fs-6 mb-0 text-center fw-semibold">
+                                </tbody>
+                                <tr>
+                                    <tr>
+                                        <th colspan="4" style="text-align:right">Total:</th>
+                                        <th id="totalSucceedPayment" style="text-align:center; font-weight:bold;"></th>
+                                        <th colspan="15"></th>
+                                    </tr>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+{% block js %}
+    <script>
+        let yesterday = new Date();
+        yesterday.setDate(yesterday.getDate() - 1);
+
+        $('#sDate').val(yesterday.toISOString().slice(0, 10));
+        $('#eDate').val(yesterday.toISOString().slice(0, 10));
+
+        const ajaxUrl = "/money/weeklyRevenueNData";
+        let table = $('#weeklyRevenueNData').DataTable({
+            order: [[1, 'asc']],
+            dom: 'Bfrtip',
+            buttons: [
+            {
+                extend: 'excel',
+                text: 'Export Excel',
+                title: 'Weekly Revenue Report',
+                filename: 'Weekly Revenue Report'
+            }
+            ],
+            scrollX: true,
+
+            ajax: {
+                url: ajaxUrl,
+                type: 'GET',
+                dataSrc: function(json) {
+                    $('#totalSucceedPayment').text(json.total_succeed_payment);
+                    return json.data;
+                }
+            },
+
+            columns: [
+                { data: "week_start_date", title: "Week Start Date" },
+                { data: "week_end_date", title: "Week End Date" },
+                { data: "serviceType", title: "Service Type" },
+                { data: "portal_id", title: "Portal" },
+                { data: "totalSuccessPayment", title: "Total Succeed Payment" },
+                { data: "successPayment40", title: "Succeed Payment 40" },
+                { data: "successPayment35", title: "Succeed Payment 35" },
+                { data: "successPayment30", title: "Succeed Payment 30" },
+                { data: "successPayment25", title: "Succeed Payment 25" },
+                { data: "successPayment20", title: "Succeed Payment 20" },
+                { data: "successPayment5", title: "Succeed Payment 5" },
+                { data: "paidSubscription", title: "Paid Subscription" },
+                { data: "totalSubscription", title: "Total Subscription" },
+                { data: "failedPayment", title: "Failed Payment" },
+                { data: "unpaidSubscription", title: "Unpaid Subscription" },
+                { data: "churn", title: "Churn" },
+                { data: "paidChurn", title: "Paid Churn" },
+                { data: "unpaidChurn", title: "Unpaid Churn" },
+                { data: "renewPayment", title: "Renew Payment" },
+                { data: "renewFailedPayment", title: "Renew Failed Payment" },
+                { data: "paidBase", title: "Paid Base" },
+                { data: "openingBase", title: "Opening Base" },
+                { data: "closingBase", title: "Closing Base" }
+            ],
+
+        });
+
+        function filter() {
+            console.log("i am filter")
+            let sDate = $('#sDate').val();
+            let eDate = $('#eDate').val();
+            let event_id = $('#event_id').val()
+            let portal_id = $('#portal_id').val()
+            let url = ajaxUrl + `?sdate=${sDate}&edate=${eDate}&event_id=${event_id}&portal_id=${portal_id}`;
+            {#console.log(url)#}
+            table.ajax.url(url)
+            table.load()
+        }
+
+        filter()
+    </script>
+{% endblock %}

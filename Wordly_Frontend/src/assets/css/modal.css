@@ -1,0 +1,50 @@
+.btn-close{
+  color: aqua;
+}
+
+.modal-header {
+  background: var(--surface-card);
+  border-bottom: 1px solid var(--border-subtle);
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.modalContent {
+  border-radius: var(--radius-lg);
+  width: 90%;
+  margin: 0 auto;
+  background: var(--surface-card);
+  border: 2px solid #cccccc99;
+  overflow: hidden;
+}
+
+.modal-title {
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+  width: 100%;
+}
+.modal{
+  z-index: 999999 !important;
+}
+.modal-dialog {
+  max-width: 425px;
+  z-index: 999999;
+}
+
+.modal-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--color-purple);
+  max-height: 65dvh;
+  overflow: auto;
+}
+
+.modalButtonIcon{
+  border: 1px solid var(--darkerAccentColor);
+  font-size: 18px;
+  color: var(--mainAccentColor);
+}

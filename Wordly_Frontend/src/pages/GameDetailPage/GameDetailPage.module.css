@@ -1,0 +1,419 @@
+.pageWrapper {
+  min-height: 100vh;
+  background: var(--surface-page);
+  padding-bottom: 40px;
+}
+
+.container {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ── Back button ── */
+.backBtn {
+  align-self: flex-start;
+  background: none;
+  border: none;
+  padding: 4px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-primary);
+  cursor: pointer;
+  font-family: var(--font-bengali);
+}
+
+.backBtn:hover {
+  text-decoration: underline;
+}
+
+/* ── Game Switcher ── */
+.quizSwitcher {
+  width: 100%;
+}
+
+.quizSelect {
+  width: 100%;
+  height: 44px;
+  border: 1.5px solid var(--color-primary);
+  border-radius: var(--radius-pill);
+  padding: 0 40px 0 18px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-primary);
+  background-color: var(--surface-card);
+  /* The %23e2136e below is --color-primary. It has to stay a literal: custom
+     properties do not resolve inside a url() data URI. If the brand pink
+     changes, this chevron has to be updated by hand. */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23e2136e' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  font-family: var(--font-bengali);
+  box-shadow: 0 1px 6px rgba(226, 19, 110, 0.12);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.quizSelect:focus {
+  outline: none;
+  border-color: var(--color-primary-dark);
+  box-shadow: 0 0 0 3px rgba(226, 19, 110, 0.15);
+}
+
+/* ── Hero ── */
+.heroSection {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+
+.bannerImage {
+  width: 100%;
+  aspect-ratio: 272 / 138;
+  object-fit: fill;
+  display: block;
+}
+
+/* ── Info + CTA card ── */
+.infoCard {
+  background: var(--surface-card);
+  border-radius: var(--radius-lg);
+  padding: 18px 16px 20px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.gameTitle {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+  font-family: var(--font-bengali);
+  line-height: 1.35;
+}
+
+.metaRow {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.metaItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-family: var(--font-bengali);
+}
+
+.metaIcon {
+  color: var(--color-primary);
+  font-size: 15px;
+  flex-shrink: 0;
+}
+
+/* ── Sub-option selector ── */
+.subOptionWrapper {
+  background: #fef2f7;
+  border-radius: var(--radius-md);
+  padding: 12px 14px 14px;
+}
+
+.subOptionLabel {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  font-family: var(--font-bengali);
+  margin-bottom: 10px;
+}
+
+.subOptionButtons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.subOptionBtn {
+  flex: 1 1 auto;
+  padding: 8px 12px;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--color-primary);
+  background: var(--surface-card);
+  color: var(--color-primary);
+  font-size: 13px;
+  font-family: var(--font-bengali);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+  text-align: center;
+  line-height: 1.35;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.subOptionBtnActive {
+  background: var(--color-primary);
+  color: var(--text-on-dark);
+}
+
+.subOptionBtnLocked {
+  border-color: var(--border-input);
+  color: #999;
+  background: #f9f9f9;
+}
+
+.tierLockIcon {
+  font-size: 11px;
+  opacity: 0.8;
+}
+
+.tierDoneIcon {
+  font-size: 12px;
+  color: var(--color-success);
+  font-weight: 700;
+}
+
+.subOptionBtnActive .tierDoneIcon {
+  color: var(--text-on-dark);
+}
+
+/* ── CTA buttons ── */
+.ctaSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 4px;
+}
+
+.dataLoadingRow {
+  display: flex;
+  justify-content: center;
+  padding: 8px 0;
+  color: var(--color-primary);
+}
+
+.playBtn,
+.subscribeBtn {
+  width: 100%;
+  height: 46px;
+  border: none;
+  border-radius: var(--radius-pill);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--font-bengali);
+  letter-spacing: 0.2px;
+  transition: transform 0.12s, box-shadow 0.12s;
+}
+
+.playBtn {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  color: var(--text-on-dark);
+  box-shadow: var(--shadow-primary);
+}
+
+.subscribeBtn {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%);
+  color: var(--text-on-dark);
+  box-shadow: var(--shadow-primary);
+}
+
+.playBtn:hover,
+.subscribeBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(226, 19, 110, 0.42);
+}
+
+.playBtn:active,
+.subscribeBtn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 8px rgba(226, 19, 110, 0.3);
+}
+
+.subscribeBtn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* ── Prize & Rules card ── */
+.prizeCard {
+  background: var(--surface-card);
+  border-radius: var(--radius-lg);
+  padding: 18px 16px 20px;
+  box-shadow: var(--shadow-sm);
+}
+
+.sectionTitle {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 14px;
+  font-family: var(--font-bengali);
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--border-subtle);
+}
+
+.prizeContent {
+  font-size: 14px;
+  color: var(--text-secondary);
+  font-family: var(--font-bengali);
+  line-height: 1.7;
+}
+
+.prizeContent h4 {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 6px;
+}
+
+.prizeContent h5 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin: 14px 0 6px;
+}
+
+.prizeContent ul,
+.prizeContent ol {
+  padding-left: 18px;
+  margin: 0 0 8px;
+}
+
+.prizeContent li {
+  margin-bottom: 5px;
+}
+
+.prizeContent p {
+  margin: 0 0 8px;
+}
+
+.prizeContent strong {
+  color: var(--text-primary);
+}
+
+.prizeContent b {
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* ── Tier lock panel ── */
+.lockPanel {
+  background: var(--color-warning-surface);
+  border: 1.5px solid var(--color-warning);
+  border-radius: var(--radius-md);
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lockTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-warning-text);
+  margin: 0;
+  font-family: var(--font-bengali);
+  line-height: 1.4;
+}
+
+.lockConditionHint {
+  font-size: 12px;
+  color: #b45309;
+  margin: 0;
+  font-family: var(--font-bengali);
+  font-style: italic;
+}
+
+.lockRequirements {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lockReqItem {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.lockReqLabelRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.lockReqLabel {
+  font-size: 13px;
+  color: #44403c;
+  font-family: var(--font-bengali);
+  line-height: 1.35;
+}
+
+.lockReqCount {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-warning-text);
+  white-space: nowrap;
+  font-family: var(--font-bengali);
+}
+
+.lockProgressBar {
+  height: 7px;
+  background: #e5e7eb;
+  border-radius: var(--radius-xs);
+  overflow: hidden;
+}
+
+.lockProgressFill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-warning), var(--color-warning-dark));
+  border-radius: var(--radius-xs);
+  transition: width 0.4s ease;
+  min-width: 4px;
+}
+
+.lockCtaBtn {
+  width: 100%;
+  height: 42px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(135deg, var(--color-warning) 0%, var(--color-warning-dark) 100%);
+  color: var(--text-on-dark);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: var(--font-bengali);
+  margin-top: 2px;
+  transition: transform 0.12s, box-shadow 0.12s;
+  box-shadow: 0 3px 10px rgba(245, 158, 11, 0.35);
+}
+
+.lockCtaBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(245, 158, 11, 0.45);
+}
+
+.lockCtaBtn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(245, 158, 11, 0.3);
+}

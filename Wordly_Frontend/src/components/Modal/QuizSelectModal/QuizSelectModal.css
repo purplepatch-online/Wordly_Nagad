@@ -1,0 +1,7 @@
+.modalContentQuizSelectModal {
+  border-radius: var(--radius-lg);
+  width: calc(100% - 32px);
+  margin: 0 auto;
+  background: var(--surface-card);
+  overflow: hidden;
+}

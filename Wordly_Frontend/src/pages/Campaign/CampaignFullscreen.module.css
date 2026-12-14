@@ -1,0 +1,74 @@
+.formCard {
+  background: rgba(255, 255, 255, 0.0);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 -4px 30px rgba(108, 78, 157, 0.28);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.inputSpan {
+  border: 1.5px solid rgba(108, 78, 157, 0.3);
+  border-radius: 12px;
+  padding: 11px 14px;
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.85);
+  color: #333;
+  font-size: 16px;
+}
+
+.inputSpan:focus-within {
+  border-color: rgba(108, 78, 157, 0.8);
+  box-shadow: 0 0 0 3px rgba(108, 78, 157, 0.18);
+}
+
+.phoneIcon {
+  color: #5E3E8D;
+  font-size: 20px;
+  margin-right: 10px;
+  flex-shrink: 0;
+}
+
+.inputField {
+  border: none;
+  outline: none;
+  background: transparent;
+  flex: 1;
+  font-size: 16px;
+  -webkit-user-select: text;
+}
+
+.submitBtn {
+  width: 100%;
+  background: linear-gradient(135deg, #9060d4, #5c3d8a);
+  border: none;
+  border-radius: 14px;
+  padding: 13px 0;
+  color: #fff;
+  font-weight: 700;
+  font-size: 16px;
+  box-shadow: 0 6px 18px rgba(108, 78, 157, 0.5);
+  cursor: pointer;
+}
+
+.errorOutline {
+  border-color: red !important;
+  box-shadow: 0 0 0 2px rgba(255, 0, 0, 0.2);
+}
+
+.loginSlot {
+  transition: opacity 300ms ease, transform 300ms ease;
+}
+
+/* visibility (not display) keeps the phone input out of the tab order while
+   hidden, and still lets the card fade + slide in when it is revealed. */
+.loginSlotHidden {
+  opacity: 0;
+  transform: translateY(18px);
+  visibility: hidden;
+  pointer-events: none;
+}

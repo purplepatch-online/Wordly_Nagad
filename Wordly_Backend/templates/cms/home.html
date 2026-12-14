@@ -1,0 +1,1096 @@
+{% extends 'Layout_main.html' %}
+{% block content %}
+    {% load static %}
+                <!-- Start::page-header -->
+
+                <div class="d-md-flex d-block align-items-center justify-content-between my-4 page-header-breadcrumb">
+                    <div>
+                        {% if request.user.is_authenticated %}
+                        <p class="fw-semibold fs-18 mb-0" style="text-transform: capitalize">Welcome back, {{request.user}} !</p>
+{#                        <span class="fs-semibold text-muted">Track your sales activity, leads and deals here.</span>#}
+                         {% endif %}
+                    </div>
+                    <div class="btn-list mt-md-0 mt-2">
+                        <button type="button" class="btn btn-primary btn-wave">
+                            <i class="ri-filter-3-fill me-2 align-middle d-inline-block"></i>Filters
+                        </button>
+                        <button type="button" class="btn btn-outline-secondary btn-wave">
+                            <i class="ri-upload-cloud-line me-2 align-middle d-inline-block"></i>Export
+                        </button>
+                    </div>
+                </div>
+
+                 <!-- End::page-header -->
+
+                <!-- Start::row-1 -->
+                <div class="row">
+                    <div class="col-xxl-12 col-xl-12">
+                        <div class="row">
+{#                            <div class="col-xl-4">#}
+{##}
+{#                                <div class="col-xl-12">#}
+{#                                    <div class="card custom-card">#}
+{#                                        <div class="card-header  justify-content-between">#}
+{#                                            <div class="card-title">#}
+{#                                                Admin List#}
+{#                                                {{ admin_count }}#}
+{#                                            </div>#}
+{#                                        </div>#}
+{##}
+{#                                        <div class="card-body">#}
+{#                                            {% if admins %}#}
+{#                                                {% for admin in admins %}#}
+{#                                            <ul class="list-unstyled crm-top-deals mb-0">#}
+{#                                                <li>#}
+{#                                                    <div class="d-flex align-items-top flex-wrap">#}
+{#                                                        <div class="me-2">#}
+{#                                                            <span class="avatar avatar-sm avatar-rounded">#}
+{#                                                                <img src="{% static 'assets/images/faces/10.jpg' %}" alt="">#}
+{#                                                            </span>#}
+{#                                                        </div>#}
+{#                                                        <div class="flex-fill">#}
+{#                                                            <p class="fw-semibold mb-0">{{ admin.name }}</p>#}
+{#                                                            <span class=" fs-12">{{ admin.email }}</span>#}
+{#                                                        </div>#}
+{#                                                    </div>#}
+{#                                                </li>#}
+{#                                            </ul>#}
+{#                                            {% endfor %}#}
+{#                                             {% else %}#}
+{#                                                <p>No admin information available</p>#}
+{#                                            {% endif %}#}
+{##}
+{#                                        </div>#}
+{#                                    </div>#}
+{#                                </div>#}
+{#                                <div class="col-xxl-12 col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">#}
+{#                                    <div class="card custom-card">#}
+{#                                        <div class="card-header justify-content-between">#}
+{#                                            <div class="card-title">Profit Earned</div>#}
+{#                                            <div class="dropdown">#}
+{#                                                <a href="javascript:void(0);" class="p-2 fs-12 text-muted" data-bs-toggle="dropdown" aria-expanded="false">#}
+{#                                                    View All<i class="ri-arrow-down-s-line align-middle ms-1 d-inline-block"></i>#}
+{#                                                </a>#}
+{#                                                <ul class="dropdown-menu" role="menu">#}
+{#                                                    <li><a class="dropdown-item" href="javascript:void(0);">Today</a></li>#}
+{#                                                    <li><a class="dropdown-item" href="javascript:void(0);">This Week</a></li>#}
+{#                                                    <li><a class="dropdown-item" href="javascript:void(0);">Last Week</a></li>#}
+{#                                                </ul>#}
+{#                                            </div>#}
+{#                                        </div>#}
+{#                                        <div class="card-body py-0 ps-0">#}
+{#                                            <div id="crm-profits-earned"></div>#}
+{#                                        </div>#}
+{#                                    </div>#}
+{#                                </div>#}
+                            </div>
+                            <div class="col-xl-12">
+                                <div class="row">
+                                    <div class="col-xxl-3 col-lg-3 col-md-3">
+                                        <div class="card custom-card overflow-hidden">
+                                            <div class="card-body">
+                                                <div class="d-flex align-items-top justify-content-between">
+                                                    <div>
+                                                        <span class="avatar avatar-md avatar-rounded bg-primary">
+                                                            <i class="ti ti-users fs-16"></i>
+                                                        </span>
+                                                    </div>
+                                                    <div class="flex-fill ms-3">
+                                                        <div class="d-flex align-items-center justify-content-between flex-wrap">
+
+                                                            <div>
+                                                                <p class=" mb-0">Total Company</p>
+                                                                <h4 class="fw-semibold mt-1">{{company_count}}</h4>
+                                                            </div>
+
+                                                            <div id="crm-total-customers"></div>
+                                                        </div>
+                                                        <div class="d-flex align-items-center justify-content-between mt-1">
+                                                            <div>
+                                                                <a class="text-primary" href="/company/">View All<i class="ti ti-arrow-narrow-right ms-2 fw-semibold d-inline-block"></i></a>
+                                                            </div>
+                                                            <div class="text-end">
+                                                                <p class="mb-0 text-success fw-semibold"></p>
+                                                                <span class="text-muted op-7 fs-11"></span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xxl-3 col-lg-3 col-md-3">
+                                        <div class="card custom-card overflow-hidden">
+                                            <div class="card-body">
+                                                <div class="d-flex align-items-top justify-content-between">
+                                                    <div>
+                                                        <span class="avatar avatar-md bg-success p-2">
+                                                            <i class="ti ti-album fs-20 op-7"></i>
+                                                        </span>
+                                                    </div>
+                                                    <div class="flex-fill ms-3">
+                                                        <div class="d-flex align-items-center justify-content-between flex-wrap">
+                                                            <div>
+                                                                <p class="text-muted mb-0">Total Questions</p>
+                                                                <h4 class="fw-semibold mt-1">{{ total_questions }}</h4>
+                                                            </div>
+                                                            <div id="crm-total-revenue"></div>
+                                                        </div>
+                                                        <div class="d-flex align-items-center justify-content-between mt-1">
+                                                            <div>
+                                                                <a class="text-secondary" href="/questions/">View All<i class="ti ti-arrow-narrow-right ms-2 fw-semibold d-inline-block"></i></a>
+                                                            </div>
+                                                            <div class="text-end">
+                                                                <p class="mb-0 text-success fw-semibold"></p>
+                                                                <span class="text-muted op-7 fs-11"></span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xxl-3 col-lg-3 col-md-3">
+                                        <div class="card custom-card overflow-hidden">
+                                            <div class="card-body">
+                                                <div class="d-flex align-items-top justify-content-between">
+                                                    <div>
+                                                        <span class="avatar avatar-md avatar-rounded bg-success">
+                                                            <i class="ti ti-wave-square fs-16"></i>
+                                                        </span>
+                                                    </div>
+                                                    <div class="flex-fill ms-3">
+                                                        <div class="d-flex align-items-center justify-content-between flex-wrap">
+                                                            <div>
+                                                                <p class="text-muted mb-0">Total AdNetwork</p>
+                                                                <h4 class="fw-semibold mt-1">{{ total_adnetwork }}</h4>
+                                                            </div>
+                                                            <div id="crm-conversion-ratio"></div>
+                                                        </div>
+                                                        <div class="d-flex align-items-center justify-content-between mt-1">
+                                                            <div>
+                                                                <a class="text-success" href="/adnetwork_list/">View All<i class="ti ti-arrow-narrow-right ms-2 fw-semibold d-inline-block"></i></a>
+                                                            </div>
+                                                            <div class="text-end">
+                                                                <p class="mb-0 text-danger fw-semibold"></p>
+                                                        <span class="text-muted op-7 fs-11"></span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xxl-3 col-lg-3 col-md-3">
+                                        <div class="card custom-card overflow-hidden">
+                                            <div class="card-body">
+                                                <div class="d-flex align-items-top justify-content-between">
+                                                    <div>
+                                                        <span class="avatar avatar-md avatar-rounded bg-warning">
+                                                            <i class="ti ti-briefcase fs-16"></i>
+                                                        </span>
+                                                    </div>
+                                                    <div class="flex-fill ms-3">
+                                                        <div class="d-flex align-items-center justify-content-between flex-wrap">
+                                                            <div>
+                                                                <p class="text-muted mb-0">Total Campaigns</p>
+                                                                <h4 class="fw-semibold mt-1">{{ total_campaign }}</h4>
+                                                            </div>
+                                                            <div id="crm-total-deals"></div>
+                                                        </div>
+                                                        <div class="d-flex align-items-center justify-content-between mt-1">
+                                                            <div>
+                                                                <a class="text-warning" href="/campaign_list/">View All<i class="ti ti-arrow-narrow-right ms-2 fw-semibold d-inline-block"></i></a>
+                                                            </div>
+                                                            <div class="text-end">
+                                                                <p class="mb-0 text-success fw-semibold"></p>
+                                                                <span class="text-muted op-7 fs-11"></span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xxl-3 col-lg-3 col-md-3">
+                                        <div class="card custom-card overflow-hidden">
+                                            <div class="card-body">
+                                                <div class="d-flex align-items-top justify-content-between">
+                                                    <div>
+                                                        <span class="avatar avatar-md bg-primary p-2">
+                                                            <i class="ti ti-file-check fs-20 op-7"></i>
+                                                        </span>
+                                                    </div>
+                                                    <div class="flex-fill ms-3">
+                                                        <div class="d-flex align-items-center justify-content-between flex-wrap">
+                                                            <div>
+                                                                <p class="text-muted mb-0">Approved Questions</p>
+                                                                <h4 class="fw-semibold mt-1">{{ approved_count }}</h4>
+                                                            </div>
+                                                            <div id="crm-total-deals"></div>
+                                                        </div>
+                                                        <div class="d-flex align-items-center justify-content-between mt-1">
+                                                            <div>
+                                                                <a class="text-warning" href="/campaign_list/">View All<i class="ti ti-arrow-narrow-right ms-2 fw-semibold d-inline-block"></i></a>
+                                                            </div>
+                                                            <div class="text-end">
+                                                                <p class="mb-0 text-success fw-semibold"></p>
+                                                                <span class="text-muted op-7 fs-11"></span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xxl-3 col-lg-3 col-md-3">
+                                        <div class="card custom-card overflow-hidden">
+                                            <div class="card-body">
+                                                <div class="d-flex align-items-top justify-content-between">
+                                                    <div>
+                                                        <span class="avatar avatar-md bg-danger p-2">
+                                                            <i class="ti ti-file-check fs-20 op-7"></i>
+                                                        </span>
+                                                    </div>
+                                                    <div class="flex-fill ms-3">
+                                                        <div class="d-flex align-items-center justify-content-between flex-wrap">
+                                                            <div>
+                                                                <p class="text-muted mb-0">Rejected Questions</p>
+                                                                <h4 class="fw-semibold mt-1">{{ rejected_count }}</h4>
+                                                            </div>
+                                                            <div id="crm-total-deals"></div>
+                                                        </div>
+                                                        <div class="d-flex align-items-center justify-content-between mt-1">
+                                                            <div>
+                                                                <a class="text-warning" href="/campaign_list/">View All<i class="ti ti-arrow-narrow-right ms-2 fw-semibold d-inline-block"></i></a>
+                                                            </div>
+                                                            <div class="text-end">
+                                                                <p class="mb-0 text-success fw-semibold"></p>
+                                                                <span class="text-muted op-7 fs-11"></span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xxl-3 col-lg-3 col-md-3">
+                                        <div class="card custom-card overflow-hidden">
+                                            <div class="card-body">
+                                                <div class="d-flex align-items-top justify-content-between">
+                                                    <div>
+                                                        <span class="avatar avatar-md bg-warning p-2">
+                                                            <i class="ti ti-chart-pie-2 fs-20 op-7"></i>
+                                                        </span>
+                                                    </div>
+                                                    <div class="flex-fill ms-3">
+                                                        <div class="d-flex align-items-center justify-content-between flex-wrap">
+                                                            <div>
+                                                                <p class="text-muted mb-0">Pending Questions</p>
+                                                                <h4 class="fw-semibold mt-1">{{ pending_count }}</h4>
+                                                            </div>
+                                                            <div id="crm-total-deals"></div>
+                                                        </div>
+                                                        <div class="d-flex align-items-center justify-content-between mt-1">
+                                                            <div>
+                                                                <a class="text-warning" href="/campaign_list/">View All<i class="ti ti-arrow-narrow-right ms-2 fw-semibold d-inline-block"></i></a>
+                                                            </div>
+                                                            <div class="text-end">
+                                                                <p class="mb-0 text-success fw-semibold"></p>
+                                                                <span class="text-muted op-7 fs-11"></span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xxl-3 col-lg-3 col-md-3">
+                                        <div class="card custom-card overflow-hidden">
+                                            <div class="card-body">
+                                                <div class="d-flex align-items-top justify-content-between">
+                                                    <div>
+                                                        <span class="avatar avatar-md bg-primary p-2">
+                                                            <i class="ti ti-file-check fs-20 op-7"></i>
+                                                        </span>
+                                                    </div>
+                                                    <div class="flex-fill ms-3">
+                                                        <div class="d-flex align-items-center justify-content-between flex-wrap">
+                                                             <div>
+                                                                <p class="text-muted mb-0">Active Users Today</p>
+                                                                <div id="active-users-count">Loading...</div>
+                                                            </div>
+                                                            <div id="crm-total-deals"></div>
+                                                        </div>
+
+                                                        <div class="d-flex align-items-center justify-content-between flex-wrap">
+                                                            <div>
+                                                                <p class="text-muted mb-0">Active User 2</p>
+                                                               <div id="active-users-count">Active users today: 0</div>
+                                                            </div>
+                                                            <div id="crm-total-deals"></div>
+                                                        </div>
+                                                        <div class="d-flex align-items-center justify-content-between mt-1">
+                                                            <div>
+                                                                <a class="text-warning" href="">View All<i class="ti ti-arrow-narrow-right ms-2 fw-semibold d-inline-block"></i></a>
+                                                            </div>
+                                                            <div class="text-end">
+                                                                <p class="mb-0 text-success fw-semibold"></p>
+                                                                <span class="text-muted op-7 fs-11"></span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xxl-3 col-lg-3 col-md-3">
+                                        <div class="card custom-card overflow-hidden">
+                                            <div class="card-body">
+                                                <div class="d-flex align-items-top justify-content-between">
+                                                    <div>
+                                                        <span class="avatar avatar-md bg-primary p-2">
+                                                            <i class="ti ti-file-check fs-20 op-7"></i>
+                                                        </span>
+                                                    </div>
+                                                    <div class="flex-fill ms-3">
+                                                        <div class="d-flex align-items-center justify-content-between flex-wrap">
+                                                            <div>
+                                                                <p class="text-muted mb-0">Active Campaign</p>
+                                                                <h4 class="fw-semibold mt-1">{{ active_campaign_count }}</h4>
+                                                            </div>
+                                                            <div id="crm-total-deals"></div>
+                                                        </div>
+                                                        <div class="d-flex align-items-center justify-content-between mt-1">
+                                                            <div>
+                                                                <a class="text-warning" href="/campaign_list/">View All<i class="ti ti-arrow-narrow-right ms-2 fw-semibold d-inline-block"></i></a>
+                                                            </div>
+                                                            <div class="text-end">
+                                                                <p class="mb-0 text-success fw-semibold"></p>
+                                                                <span class="text-muted op-7 fs-11"></span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xxl-3 col-lg-3 col-md-3">
+                                        <div class="card custom-card overflow-hidden">
+                                            <div class="card-body">
+                                                <div class="d-flex align-items-top justify-content-between">
+                                                    <div>
+                                                        <span class="avatar avatar-md bg-primary p-2">
+                                                            <i class="ti ti-file-check fs-20 op-7"></i>
+                                                        </span>
+                                                    </div>
+                                                    <div class="flex-fill ms-3">
+                                                        <div class="d-flex align-items-center justify-content-between flex-wrap">
+                                                            <div>
+                                                                <p class="text-muted mb-0">Churn</p>
+                                                                <h4 class="fw-semibold mt-1">{{ total_churn }}</h4>
+                                                            </div>
+                                                            <div id="crm-total-deals"></div>
+                                                        </div>
+                                                        <div class="d-flex align-items-center justify-content-between mt-1">
+                                                            <div>
+                                                                <a class="text-warning" href="/report/revenue-n-data/">View All<i class="ti ti-arrow-narrow-right ms-2 fw-semibold d-inline-block"></i></a>
+                                                            </div>
+                                                            <div class="text-end">
+                                                                <p class="mb-0 text-success fw-semibold"></p>
+                                                                <span class="text-muted op-7 fs-11"></span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xxl-3 col-lg-3 col-md-3">
+                                        <div class="card custom-card overflow-hidden">
+                                            <div class="card-body">
+                                                <div class="d-flex align-items-top justify-content-between">
+                                                    <div>
+                                                        <span class="avatar avatar-md bg-primary p-2">
+                                                            <i class="ti ti-file-check fs-20 op-7"></i>
+                                                        </span>
+                                                    </div>
+                                                    <div class="flex-fill ms-3">
+                                                        <div class="d-flex align-items-center justify-content-between flex-wrap">
+                                                            <div>
+                                                                <p class="text-muted mb-0">Failed Attempt</p>
+                                                                <h4 class="fw-semibold mt-1">{{ failed_attempt }}</h4>
+                                                            </div>
+                                                            <div id="crm-total-deals"></div>
+                                                        </div>
+                                                        <div class="d-flex align-items-center justify-content-between mt-1">
+                                                            <div>
+                                                                <a class="text-warning" href="/report/revenue-n-data/">View All<i class="ti ti-arrow-narrow-right ms-2 fw-semibold d-inline-block"></i></a>
+                                                            </div>
+                                                            <div class="text-end">
+                                                                <p class="mb-0 text-success fw-semibold"></p>
+                                                                <span class="text-muted op-7 fs-11"></span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xxl-3 col-lg-3 col-md-3">
+                                        <div class="card custom-card overflow-hidden">
+                                            <div class="card-body">
+                                                <div class="d-flex align-items-top justify-content-between">
+                                                    <div>
+                                                        <span class="avatar avatar-md bg-primary p-2">
+                                                            <i class="ti ti-file-check fs-20 op-7"></i>
+                                                        </span>
+                                                    </div>
+                                                    <div class="flex-fill ms-3">
+                                                        <div class="d-flex align-items-center justify-content-between flex-wrap">
+                                                            <div>
+                                                                <p class="text-muted mb-0">Paid Activation(Campaign)</p>
+                                                                <h4 class="fw-semibold mt-1">{{ paid_activation_campaign }}</h4>
+                                                            </div>
+                                                            <div id="crm-total-deals"></div>
+                                                        </div>
+                                                        <div class="d-flex align-items-center justify-content-between mt-1">
+                                                            <div>
+                                                                <a class="text-warning" href="/report/revenue-n-data/">View All<i class="ti ti-arrow-narrow-right ms-2 fw-semibold d-inline-block"></i></a>
+                                                            </div>
+                                                            <div class="text-end">
+                                                                <p class="mb-0 text-success fw-semibold"></p>
+                                                                <span class="text-muted op-7 fs-11"></span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xxl-3 col-lg-3 col-md-3">
+                                        <div class="card custom-card overflow-hidden">
+                                            <div class="card-body">
+                                                <div class="d-flex align-items-top justify-content-between">
+                                                    <div>
+                                                        <span class="avatar avatar-md bg-primary p-2">
+                                                            <i class="ti ti-file-check fs-20 op-7"></i>
+                                                        </span>
+                                                    </div>
+                                                    <div class="flex-fill ms-3">
+                                                        <div class="d-flex align-items-center justify-content-between flex-wrap">
+                                                            <div>
+                                                                <p class="text-muted mb-0">Paid Activation(Organic)</p>
+                                                                <h4 class="fw-semibold mt-1">{{ paid_activation_organic }}</h4>
+                                                            </div>
+                                                            <div id="crm-total-deals"></div>
+                                                        </div>
+                                                        <div class="d-flex align-items-center justify-content-between mt-1">
+                                                            <div>
+                                                                <a class="text-warning" href="/report/revenue-n-data/">View All<i class="ti ti-arrow-narrow-right ms-2 fw-semibold d-inline-block"></i></a>
+                                                            </div>
+                                                            <div class="text-end">
+                                                                <p class="mb-0 text-success fw-semibold"></p>
+                                                                <span class="text-muted op-7 fs-11"></span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xxl-3 col-lg-3 col-md-3">
+                                        <div class="card custom-card overflow-hidden">
+                                            <div class="card-body">
+                                                <div class="d-flex align-items-top justify-content-between">
+                                                    <div>
+                                                        <span class="avatar avatar-md bg-primary p-2">
+                                                            <i class="ti ti-file-check fs-20 op-7"></i>
+                                                        </span>
+                                                    </div>
+                                                    <div class="flex-fill ms-3">
+                                                        <div class="d-flex align-items-center justify-content-between flex-wrap">
+                                                            <div>
+                                                                <p class="text-muted mb-0">Unpaid Activation</p>
+                                                                <h4 class="fw-semibold mt-1">{{ unpaid_activation }}</h4>
+                                                            </div>
+                                                            <div id="crm-total-deals"></div>
+                                                        </div>
+                                                        <div class="d-flex align-items-center justify-content-between mt-1">
+                                                            <div>
+                                                                <a class="text-warning" href="/report/revenue-n-data/">View All<i class="ti ti-arrow-narrow-right ms-2 fw-semibold d-inline-block"></i></a>
+                                                            </div>
+                                                            <div class="text-end">
+                                                                <p class="mb-0 text-success fw-semibold"></p>
+                                                                <span class="text-muted op-7 fs-11"></span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xxl-3 col-lg-3 col-md-3">
+                                        <div class="card custom-card overflow-hidden">
+                                            <div class="card-body">
+                                                <div class="d-flex align-items-top justify-content-between">
+                                                    <div>
+                                                        <span class="avatar avatar-md bg-primary p-2">
+                                                            <i class="ti ti-file-check fs-20 op-7"></i>
+                                                        </span>
+                                                    </div>
+                                                    <div class="flex-fill ms-3">
+                                                        <div class="d-flex align-items-center justify-content-between flex-wrap">
+                                                            <div>
+                                                                <p class="text-muted mb-0">Renew(Adnetwork)</p>
+                                                                <h4 class="fw-semibold mt-1">{{ adnetwork_renewPayment }}</h4>
+                                                            </div>
+                                                            <div id="crm-total-deals"></div>
+                                                        </div>
+                                                        <div class="d-flex align-items-center justify-content-between mt-1">
+                                                            <div>
+                                                                <a class="text-warning" href="/report/revenue/">View All<i class="ti ti-arrow-narrow-right ms-2 fw-semibold d-inline-block"></i></a>
+                                                            </div>
+                                                            <div class="text-end">
+                                                                <p class="mb-0 text-success fw-semibold"></p>
+                                                                <span class="text-muted op-7 fs-11"></span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xxl-3 col-lg-3 col-md-3">
+                                        <div class="card custom-card overflow-hidden">
+                                            <div class="card-body">
+                                                <div class="d-flex align-items-top justify-content-between">
+                                                    <div>
+                                                        <span class="avatar avatar-md bg-primary p-2">
+                                                            <i class="ti ti-file-check fs-20 op-7"></i>
+                                                        </span>
+                                                    </div>
+                                                    <div class="flex-fill ms-3">
+                                                        <div class="d-flex align-items-center justify-content-between flex-wrap">
+                                                            <div>
+                                                                <p class="text-muted mb-0">Renew(Organic)</p>
+                                                                <h4 class="fw-semibold mt-1">{{ organic_renewPayment }}</h4>
+                                                            </div>
+                                                            <div id="crm-total-deals"></div>
+                                                        </div>
+                                                        <div class="d-flex align-items-center justify-content-between mt-1">
+                                                            <div>
+                                                                <a class="text-warning" href="/report/revenue/">View All<i class="ti ti-arrow-narrow-right ms-2 fw-semibold d-inline-block"></i></a>
+                                                            </div>
+                                                            <div class="text-end">
+                                                                <p class="mb-0 text-success fw-semibold"></p>
+                                                                <span class="text-muted op-7 fs-11"></span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-xl-12">
+                                        <div class="card custom-card">
+                                            <div class="card-header justify-content-between">
+                                                <div class="card-title">
+                                                    Revenue Analytics
+                                                </div>
+                                                <div class="dropdown">
+                                                    <a href="javascript:void(0);" class="p-2 fs-12 text-muted" data-bs-toggle="dropdown"
+                                                        aria-expanded="false">
+                                                        View All<i class="ri-arrow-down-s-line align-middle ms-1 d-inline-block"></i>
+                                                    </a>
+                                                    <ul class="dropdown-menu" role="menu">
+                                                        <li><a class="dropdown-item" href="javascript:void(0);">Today</a></li>
+                                                        <li><a class="dropdown-item" href="javascript:void(0);">This Week</a></li>
+                                                        <li><a class="dropdown-item" href="javascript:void(0);">Last Week</a></li>
+                                                    </ul>
+                                                </div>
+                                            </div>
+                                            <div class="card-body">
+                                                <div id="crm-revenue-analytics"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+<!--                            <div class="col-xl-12">-->
+<!--                                <div class="card custom-card">-->
+<!--                                    <div class="card-header justify-content-between">-->
+<!--                                        <div class="card-title">-->
+<!--                                            Deals Statistics-->
+<!--                                        </div>-->
+<!--                                        <div class="d-flex flex-wrap gap-2">-->
+<!--                                            <div>-->
+<!--                                                <input class="form-control form-control-sm" type="text" placeholder="Search Here" aria-label=".form-control-sm example">-->
+<!--                                            </div>-->
+<!--                                            <div class="dropdown">-->
+<!--                                                <a href="javascript:void(0);" class="btn btn-primary btn-sm btn-wave waves-effect waves-light" data-bs-toggle="dropdown" aria-expanded="false">-->
+<!--                                                    Sort By<i class="ri-arrow-down-s-line align-middle ms-1 d-inline-block"></i>-->
+<!--                                                </a>-->
+<!--                                                <ul class="dropdown-menu" role="menu">-->
+<!--                                                    <li><a class="dropdown-item" href="javascript:void(0);">New</a></li>-->
+<!--                                                    <li><a class="dropdown-item" href="javascript:void(0);">Popular</a></li>-->
+<!--                                                    <li><a class="dropdown-item" href="javascript:void(0);">Relevant</a></li>-->
+<!--                                                </ul>-->
+<!--                                            </div>-->
+<!--                                        </div>-->
+<!--                                    </div>-->
+<!--                                    <div class="card-body">-->
+<!--                                        <div class="table-responsive">-->
+<!--                                            <table class="table text-nowrap table-hover border table-bordered">-->
+<!--                                                <thead>-->
+<!--                                                    <tr>-->
+<!--                                                        <th scope="row" class="ps-4"><input class="form-check-input" type="checkbox" id="checkboxNoLabel1" value="" aria-label="..."></th>-->
+<!--                                                        <th scope="col">Sales Rep</th>-->
+<!--                                                        <th scope="col">Category</th>-->
+<!--                                                        <th scope="col">Mail</th>-->
+<!--                                                        <th scope="col">Location</th>-->
+<!--                                                        <th scope="col">Date</th>-->
+<!--                                                        <th scope="col">Action</th>-->
+<!--                                                    </tr>-->
+<!--                                                </thead>-->
+<!--                                                <tbody>-->
+<!--                                                    <tr>-->
+<!--                                                        <th scope="row" class="ps-4"><input class="form-check-input" type="checkbox" id="checkboxNoLabel2" value="" aria-label="..."></th>-->
+<!--                                                        <td>-->
+<!--                                                            <div class="d-flex align-items-center fw-semibold">-->
+<!--                                                                <span class="avatar avatar-sm me-2 avatar-rounded">-->
+<!--                                                                    <img src="{% static 'assets/images/faces/4.jpg' %}" alt="img">-->
+<!--                                                                </span>Mayor Kelly-->
+<!--                                                            </div>-->
+<!--                                                        </td>-->
+<!--                                                        <td>Manufacture</td>-->
+<!--                                                        <td>mayorkelly@gmail.com</td>-->
+<!--                                                        <td>-->
+<!--                                                            <span class="badge bg-info-transparent">Germany</span>-->
+<!--                                                        </td>-->
+<!--                                                        <td>Sep 15 - Oct 12, 2023</td>-->
+<!--                                                        <td>-->
+<!--                                                            <div class="hstack gap-2 fs-15">-->
+<!--                                                                <a aria-label="anchor" href="javascript:void(0);" class="btn btn-icon btn-wave waves-effect waves-light btn-sm btn-success-light"><i class="ri-download-2-line"></i></a>-->
+<!--                                                                <a aria-label="anchor" href="javascript:void(0);" class="btn btn-icon btn-wave waves-effect waves-light btn-sm btn-primary-light"><i class="ri-edit-line"></i></a>-->
+<!--                                                            </div>-->
+<!--                                                        </td>-->
+<!--                                                    </tr>-->
+<!--                                                    <tr>-->
+<!--                                                        <th scope="row" class="ps-4"><input class="form-check-input" type="checkbox" id="checkboxNoLabel13" value="" aria-label="..." checked></th>-->
+<!--                                                        <td>-->
+<!--                                                            <div class="d-flex align-items-center fw-semibold">-->
+<!--                                                                <span class="avatar avatar-sm me-2 avatar-rounded">-->
+<!--                                                                    <img src="{% static 'assets/images/faces/15.jpg' %}" alt="img">-->
+<!--                                                                </span>Andrew Garfield-->
+<!--                                                            </div>-->
+<!--                                                        </td>-->
+<!--                                                        <td>Development</td>-->
+<!--                                                        <td>andrewgarfield@gmail.com</td>-->
+<!--                                                        <td>-->
+<!--                                                            <span class="badge bg-primary-transparent">Canada</span>-->
+<!--                                                        </td>-->
+<!--                                                        <td>Apr 10 - Dec 12, 2023</td>-->
+<!--                                                        <td>-->
+<!--                                                            <div class="hstack gap-2 fs-15">-->
+<!--                                                                <a aria-label="anchor" href="javascript:void(0);" class="btn btn-icon waves-effect waves-light btn-sm btn-success-light"><i class="ri-download-2-line"></i></a>-->
+<!--                                                                <a aria-label="anchor" href="javascript:void(0);" class="btn btn-icon waves-effect waves-light btn-sm btn-primary-light"><i class="ri-edit-line"></i></a>-->
+<!--                                                            </div>-->
+<!--                                                        </td>-->
+<!--                                                    </tr>-->
+<!--                                                    <tr>-->
+<!--                                                        <th scope="row" class="ps-4"><input class="form-check-input" type="checkbox" id="checkboxNoLabel4" value="" aria-label="..."></th>-->
+<!--                                                        <td>-->
+<!--                                                            <div class="d-flex align-items-center fw-semibold">-->
+<!--                                                                <span class="avatar avatar-sm me-2 avatar-rounded">-->
+<!--                                                                    <img src="{% static 'assets/images/faces/11.jpg' %}" alt="img">-->
+<!--                                                                </span>Simon Cowel-->
+<!--                                                            </div>-->
+<!--                                                        </td>-->
+<!--                                                        <td>Service</td>-->
+<!--                                                        <td>simoncowel234@gmail.com</td>-->
+<!--                                                        <td>-->
+<!--                                                            <span class="badge bg-danger-transparent">Europe</span>-->
+<!--                                                        </td>-->
+<!--                                                        <td>Sep 15 - Oct 12, 2023</td>-->
+<!--                                                        <td>-->
+<!--                                                            <div class="hstack gap-2 fs-15">-->
+<!--                                                                <a aria-label="anchor" href="javascript:void(0);" class="btn btn-icon waves-effect waves-light btn-sm btn-success-light"><i class="ri-download-2-line"></i></a>-->
+<!--                                                                <a aria-label="anchor" href="javascript:void(0);" class="btn btn-icon waves-effect waves-light btn-sm btn-primary-light"><i class="ri-edit-line"></i></a>-->
+<!--                                                            </div>-->
+<!--                                                        </td>-->
+<!--                                                    </tr>-->
+<!--                                                    <tr>-->
+<!--                                                        <th scope="row" class="ps-4"><input class="form-check-input" type="checkbox" id="checkboxNoLabel5" value="" aria-label="..." checked></th>-->
+<!--                                                        <td>-->
+<!--                                                            <div class="d-flex align-items-center fw-semibold">-->
+<!--                                                                <span class="avatar avatar-sm me-2 avatar-rounded">-->
+<!--                                                                    <img src="{% static 'assets/images/faces/8.jpg' %}" alt="img">-->
+<!--                                                                </span>Mirinda Hers-->
+<!--                                                            </div>-->
+<!--                                                        </td>-->
+<!--                                                        <td>Marketing</td>-->
+<!--                                                        <td>mirindahers@gmail.com</td>-->
+<!--                                                        <td>-->
+<!--                                                            <span class="badge bg-warning-transparent">USA</span>-->
+<!--                                                        </td>-->
+<!--                                                        <td>Apr 14 - Dec 14, 2023</td>-->
+<!--                                                        <td>-->
+<!--                                                            <div class="hstack gap-2 fs-15">-->
+<!--                                                                <a aria-label="anchor" href="javascript:void(0);" class="btn btn-icon waves-effect waves-light btn-sm btn-success-light"><i class="ri-download-2-line"></i></a>-->
+<!--                                                                <a aria-label="anchor" href="javascript:void(0);" class="btn btn-icon waves-effect waves-light btn-sm btn-primary-light"><i class="ri-edit-line"></i></a>-->
+<!--                                                            </div>-->
+<!--                                                        </td>-->
+<!--                                                    </tr>-->
+<!--                                                    <tr>-->
+<!--                                                        <th scope="row" class="ps-4"><input class="form-check-input" type="checkbox" id="checkboxNoLabel3" value="" aria-label="..." checked></th>-->
+<!--                                                        <td>-->
+<!--                                                            <div class="d-flex align-items-center fw-semibold">-->
+<!--                                                                <span class="avatar avatar-sm me-2 avatar-rounded">-->
+<!--                                                                    <img src="{% static 'assets/images/faces/9.jpg' %}" alt="img">-->
+<!--                                                                </span>Jacob Smith-->
+<!--                                                            </div>-->
+<!--                                                        </td>-->
+<!--                                                        <td>Social Plataform</td>-->
+<!--                                                        <td>jacobsmith@gmail.com</td>-->
+<!--                                                        <td>-->
+<!--                                                            <span class="badge bg-success-transparent">Singapore</span>-->
+<!--                                                        </td>-->
+<!--                                                        <td>Feb 25 - Nov 25, 2023</td>-->
+<!--                                                        <td>-->
+<!--                                                            <div class="hstack gap-2 fs-15">-->
+<!--                                                                <a aria-label="anchor" href="javascript:void(0);" class="btn btn-icon waves-effect waves-light btn-sm btn-success-light"><i class="ri-download-2-line"></i></a>-->
+<!--                                                                <a aria-label="anchor" href="javascript:void(0);" class="btn btn-icon waves-effect waves-light btn-sm btn-primary-light"><i class="ri-edit-line"></i></a>-->
+<!--                                                            </div>-->
+<!--                                                        </td>-->
+<!--                                                    </tr>-->
+<!--                                                </tbody>-->
+<!--                                            </table>-->
+<!--                                        </div>-->
+<!--                                    </div>-->
+<!--                                    <div class="card-footer">-->
+<!--                                        <div class="d-flex align-items-center">-->
+<!--                                            <div>-->
+<!--                                                Showing 5 Entries <i class="bi bi-arrow-right ms-2 fw-semibold"></i>-->
+<!--                                            </div>-->
+<!--                                            <div class="ms-auto">-->
+<!--                                                <nav aria-label="Page navigation" class="pagination-style-4">-->
+<!--                                                    <ul class="pagination mb-0">-->
+<!--                                                        <li class="page-item disabled">-->
+<!--                                                            <a class="page-link" href="javascript:void(0);">-->
+<!--                                                                Prev-->
+<!--                                                            </a>-->
+<!--                                                        </li>-->
+<!--                                                        <li class="page-item active"><a class="page-link" href="javascript:void(0);">1</a></li>-->
+<!--                                                        <li class="page-item"><a class="page-link" href="javascript:void(0);">2</a></li>-->
+<!--                                                        <li class="page-item">-->
+<!--                                                            <a class="page-link text-primary" href="javascript:void(0);">-->
+<!--                                                                next-->
+<!--                                                            </a>-->
+<!--                                                        </li>-->
+<!--                                                    </ul>-->
+<!--                                                </nav>-->
+<!--                                            </div>-->
+<!--                                        </div>-->
+<!--                                    </div>-->
+<!--                                </div>-->
+<!--                            </div>-->
+                        </div>
+                    </div>
+{#                    <div class="col-xxl-3 col-xl-12">#}
+{#                        <div class="row">#}
+{#                            <div class="col-xxl-12 col-xl-12">#}
+{#                                <div class="row">#}
+{#                                    <div class="col-xl-12 col-xl-6">#}
+{#                                        <div class="card custom-card">#}
+{#                                            <div class="card-header justify-content-between">#}
+{#                                                <div class="card-title">#}
+{#                                                    Leads By Source#}
+{#                                                </div>#}
+{#                                                <div class="dropdown">#}
+{#                                                    <a aria-label="anchor" href="javascript:void(0);" class="btn btn-icon btn-sm btn-light" data-bs-toggle="dropdown">#}
+{#                                                        <i class="fe fe-more-vertical"></i>#}
+{#                                                    </a>#}
+{#                                                    <ul class="dropdown-menu">#}
+{#                                                        <li><a class="dropdown-item" href="javascript:void(0);">Week</a></li>#}
+{#                                                        <li><a class="dropdown-item" href="javascript:void(0);">Month</a></li>#}
+{#                                                        <li><a class="dropdown-item" href="javascript:void(0);">Year</a></li>#}
+{#                                                    </ul>#}
+{#                                                </div>#}
+{#                                            </div>#}
+{#                                            <div class="card-body p-0 overflow-hidden">#}
+{#                                                <div class="leads-source-chart d-flex align-items-center justify-content-center">#}
+{#                                                    <canvas id="leads-source" class="chartjs-chart w-100 p-4"></canvas>#}
+{#                                                    <div class="lead-source-value">#}
+{#                                                        <span class="d-block fs-14">Total</span>#}
+{#                                                        <span class="d-block fs-25 fw-bold">4,145</span>#}
+{#                                                    </div>#}
+{#                                                </div>#}
+{#                                                <div class="row row-cols-12 border-top border-block-start-dashed">#}
+{#                                                    <div class="col p-0">#}
+{#                                                        <div class="ps-4 py-3 pe-3 text-center border-end border-inline-end-dashed">#}
+{#                                                            <span class="text-muted fs-12 mb-1 crm-lead-legend mobile d-inline-block">Mobile#}
+{#                                                            </span>#}
+{#                                                            <div><span class="fs-16 fw-semibold">1,624</span>#}
+{#                                                            </div>#}
+{#                                                        </div>#}
+{#                                                    </div>#}
+{#                                                    <div class="col p-0">#}
+{#                                                        <div class="p-3 text-center border-end border-inline-end-dashed">#}
+{#                                                            <span class="text-muted fs-12 mb-1 crm-lead-legend desktop d-inline-block">Desktop#}
+{#                                                            </span>#}
+{#                                                            <div><span class="fs-16 fw-semibold">1,267</span></div>#}
+{#                                                        </div>#}
+{#                                                    </div>#}
+{#                                                    <div class="col p-0">#}
+{#                                                        <div class="p-3 text-center border-end border-inline-end-dashed">#}
+{#                                                            <span class="text-muted fs-12 mb-1 crm-lead-legend laptop d-inline-block">Laptop#}
+{#                                                            </span>#}
+{#                                                            <div><span class="fs-16 fw-semibold">1,153</span>#}
+{#                                                            </div>#}
+{#                                                        </div>#}
+{#                                                    </div>#}
+{#                                                    <div class="col p-0">#}
+{#                                                        <div class="p-3 text-center">#}
+{#                                                            <span class="text-muted fs-12 mb-1 crm-lead-legend tablet d-inline-block">Tablet#}
+{#                                                            </span>#}
+{#                                                            <div><span class="fs-16 fw-semibold">679</span></div>#}
+{#                                                        </div>#}
+{#                                                    </div>#}
+{#                                                </div>#}
+{#                                            </div>#}
+{#                                        </div>#}
+{#                                    </div>#}
+{#                                    <div class="col-xxl-12 col-xl-6">#}
+{#                                        <div class="card custom-card">#}
+{#                                            <div class="card-header justify-content-between">#}
+{#                                                <div class="card-title">#}
+{#                                                    Deals Status#}
+{#                                                </div>#}
+{#                                                <div class="dropdown">#}
+{#                                                    <a href="javascript:void(0);" class="p-2 fs-12 text-muted" data-bs-toggle="dropdown" aria-expanded="false">#}
+{#                                                        View All<i class="ri-arrow-down-s-line align-middle ms-1 d-inline-block"></i>#}
+{#                                                    </a>#}
+{#                                                    <ul class="dropdown-menu" role="menu">#}
+{#                                                        <li><a class="dropdown-item" href="javascript:void(0);">Today</a></li>#}
+{#                                                        <li><a class="dropdown-item" href="javascript:void(0);">This Week</a></li>#}
+{#                                                        <li><a class="dropdown-item" href="javascript:void(0);">Last Week</a></li>#}
+{#                                                    </ul>#}
+{#                                                </div>#}
+{#                                            </div>#}
+{#                                            <div class="card-body">#}
+{#                                                <div class="d-flex align-items-center mb-3">#}
+{#                                                    <h4 class="fw-bold mb-0">4,289</h4>#}
+{#                                                    <div class="ms-2">#}
+{#                                                        <span class="badge bg-success-transparent">1.02<i class="ri-arrow-up-s-fill align-mmiddle ms-1"></i></span>#}
+{#                                                        <span class="text-muted ms-1">compared to last week</span>#}
+{#                                                    </div>#}
+{#                                                </div>#}
+{#                                                <div class="progress-stacked progress-animate progress-xs mb-4">#}
+{#                                                    <div class="progress-bar" role="progressbar" style="width: 21%" aria-valuenow="21" aria-valuemin="0" aria-valuemax="100"></div>#}
+{#                                                    <div class="progress-bar bg-info" role="progressbar" style="width: 26%" aria-valuenow="26" aria-valuemin="0" aria-valuemax="100"></div>#}
+{#                                                    <div class="progress-bar bg-warning" role="progressbar" style="width: 35%" aria-valuenow="35" aria-valuemin="0" aria-valuemax="100"></div>#}
+{#                                                    <div class="progress-bar bg-success" role="progressbar" style="width: 18%" aria-valuenow="18" aria-valuemin="0" aria-valuemax="100"></div>#}
+{#                                                </div>#}
+{#                                                <ul class="list-unstyled mb-0 pt-2 crm-deals-status">#}
+{#                                                    <li class="primary">#}
+{#                                                        <div class="d-flex align-items-center justify-content-between">#}
+{#                                                            <div>Successful Deals</div>#}
+{#                                                            <div class="fs-12 text-muted">987 deals</div>#}
+{#                                                        </div>#}
+{#                                                    </li>#}
+{#                                                    <li class="info">#}
+{#                                                        <div class="d-flex align-items-center justify-content-between">#}
+{#                                                            <div>Pending Deals</div>#}
+{#                                                            <div class="fs-12 text-muted">1,073 deals</div>#}
+{#                                                        </div>#}
+{#                                                    </li>#}
+{#                                                    <li class="warning">#}
+{#                                                        <div class="d-flex align-items-center justify-content-between">#}
+{#                                                            <div>Rejected Deals</div>#}
+{#                                                            <div class="fs-12 text-muted">1,674 deals</div>#}
+{#                                                        </div>#}
+{#                                                    </li>#}
+{#                                                    <li class="success">#}
+{#                                                        <div class="d-flex align-items-center justify-content-between">#}
+{#                                                            <div>Upcoming Deals</div>#}
+{#                                                            <div class="fs-12 text-muted">921 deals</div>#}
+{#                                                        </div>#}
+{#                                                    </li>#}
+{#                                                </ul>#}
+{#                                            </div>#}
+{#                                        </div>#}
+{#                                    </div>#}
+{#                                   <div class="col-xxl-12 col-xl-6">#}
+{#                                        <div class="card custom-card">#}
+{#                                            <div class="card-header justify-content-between">#}
+{#                                                <div class="card-title">#}
+{#                                                    Recent Activity#}
+{#                                                </div>#}
+{#                                                <div class="dropdown">#}
+{#                                                    <a href="javascript:void(0);" class="p-2 fs-12 text-muted" data-bs-toggle="dropdown"#}
+{#                                                        aria-expanded="false">#}
+{#                                                        View All<i class="ri-arrow-down-s-line align-middle ms-1 d-inline-block"></i>#}
+{#                                                    </a>#}
+{#                                                    <ul class="dropdown-menu" role="menu">#}
+{#                                                        <li><a class="dropdown-item" href="javascript:void(0);">Today</a></li>#}
+{#                                                        <li><a class="dropdown-item" href="javascript:void(0);">This Week</a></li>#}
+{#                                                        <li><a class="dropdown-item" href="javascript:void(0);">Last Week</a></li>#}
+{#                                                    </ul>#}
+{#                                                </div>#}
+{#                                            </div>#}
+{#                                            <div class="card-body">#}
+{#                                                <div>#}
+{#                                                    <ul class="list-unstyled mb-0 crm-recent-activity">#}
+{#                                                        <li class="crm-recent-activity-content">#}
+{#                                                            <div class="d-flex align-items-top">#}
+{#                                                                <div class="me-3">#}
+{#                                                                    <span class="avatar avatar-xs bg-primary-transparent avatar-rounded">#}
+{#                                                                        <i class="bi bi-circle-fill fs-8"></i>#}
+{#                                                                    </span>#}
+{#                                                                </div>#}
+{#                                                                <div class="crm-timeline-content">#}
+{#                                                                    <span class="fw-semibold">Update of calendar events &amp;</span><span><a href="javascript:void(0);" class="text-primary fw-semibold"> Added new events in next week.</a></span>#}
+{#                                                                </div>#}
+{#                                                                <div class="flex-fill text-end">#}
+{#                                                                    <span class="d-block text-muted fs-11 op-7">4:45PM</span>#}
+{#                                                                </div>#}
+{#                                                            </div>#}
+{#                                                        </li>#}
+{#                                                        <li class="crm-recent-activity-content">#}
+{#                                                            <div class="d-flex align-items-top">#}
+{#                                                                <div class="me-3">#}
+{#                                                                    <span class="avatar avatar-xs bg-secondary-transparent avatar-rounded">#}
+{#                                                                        <i class="bi bi-circle-fill fs-8"></i>#}
+{#                                                                    </span>#}
+{#                                                                </div>#}
+{#                                                                <div class="crm-timeline-content">#}
+{#                                                                    <span>New theme for <span class="fw-semibold">Spruko Website</span> completed</span>#}
+{#                                                                    <span class="d-block fs-12 text-muted">Lorem ipsum, dolor sit amet.</span>#}
+{#                                                                </div>#}
+{#                                                                <div class="flex-fill text-end">#}
+{#                                                                    <span class="d-block text-muted fs-11 op-7">3 hrs</span>#}
+{#                                                                </div>#}
+{#                                                            </div>#}
+{#                                                        </li>#}
+{#                                                        <li class="crm-recent-activity-content">#}
+{#                                                            <div class="d-flex align-items-top">#}
+{#                                                                <div class="me-3">#}
+{#                                                                    <span class="avatar avatar-xs bg-success-transparent avatar-rounded">#}
+{#                                                                        <i class="bi bi-circle-fill fs-8"></i>#}
+{#                                                                    </span>#}
+{#                                                                </div>#}
+{#                                                                <div class="crm-timeline-content">#}
+{#                                                                    <span>Created a <span class="text-success fw-semibold">New Task</span> today <span class="avatar avatar-xs bg-purple-transparent avatar-rounded ms-1"><i class="ri-add-fill text-purple fs-12"></i></span></span>#}
+{#                                                                </div>#}
+{#                                                                <div class="flex-fill text-end">#}
+{#                                                                    <span class="d-block text-muted fs-11 op-7">22 hrs</span>#}
+{#                                                                </div>#}
+{#                                                            </div>#}
+{#                                                        </li>#}
+{#                                                        <li class="crm-recent-activity-content">#}
+{#                                                            <div class="d-flex align-items-top">#}
+{#                                                                <div class="me-3">#}
+{#                                                                    <span class="avatar avatar-xs bg-pink-transparent avatar-rounded">#}
+{#                                                                        <i class="bi bi-circle-fill fs-8"></i>#}
+{#                                                                    </span>#}
+{#                                                                </div>#}
+{#                                                                <div class="crm-timeline-content">#}
+{#                                                                    <span>New member <span class="badge bg-pink-transparent">@andreas gurrero</span> added today to AI Summit.</span>#}
+{#                                                                </div>#}
+{#                                                                <div class="flex-fill text-end">#}
+{#                                                                    <span class="d-block text-muted fs-11 op-7">Today</span>#}
+{#                                                                </div>#}
+{#                                                            </div>#}
+{#                                                        </li>#}
+{#                                                        <li class="crm-recent-activity-content">#}
+{#                                                            <div class="d-flex align-items-top">#}
+{#                                                                <div class="me-3">#}
+{#                                                                    <span class="avatar avatar-xs bg-warning-transparent avatar-rounded">#}
+{#                                                                        <i class="bi bi-circle-fill fs-8"></i>#}
+{#                                                                    </span>#}
+{#                                                                </div>#}
+{#                                                                <div class="crm-timeline-content">#}
+{#                                                                    <span>32 New people joined summit.</span>#}
+{#                                                                </div>#}
+{#                                                                <div class="flex-fill text-end">#}
+{#                                                                    <span class="d-block text-muted fs-11 op-7">22 hrs</span>#}
+{#                                                                </div>#}
+{#                                                            </div>#}
+{#                                                        </li>#}
+{#                                                        <li class="crm-recent-activity-content">#}
+{#                                                            <div class="d-flex align-items-top">#}
+{#                                                                <div class="me-3">#}
+{#                                                                    <span class="avatar avatar-xs bg-info-transparent avatar-rounded">#}
+{#                                                                        <i class="bi bi-circle-fill fs-8"></i>#}
+{#                                                                    </span>#}
+{#                                                                </div>#}
+{#                                                                <div class="crm-timeline-content">#}
+{#                                                                    <span>Neon Tarly added <span class="text-info fw-semibold">Robert Bright</span> to AI summit project.</span>#}
+{#                                                                </div>#}
+{#                                                                <div class="flex-fill text-end">#}
+{#                                                                    <span class="d-block text-muted fs-11 op-7">12 hrs</span>#}
+{#                                                                </div>#}
+{#                                                            </div>#}
+{#                                                        </li>#}
+{#                                                        <li class="crm-recent-activity-content">#}
+{#                                                            <div class="d-flex align-items-top">#}
+{#                                                                <div class="me-3">#}
+{#                                                                    <span class="avatar avatar-xs bg-dark-transparent avatar-rounded">#}
+{#                                                                        <i class="bi bi-circle-fill fs-8"></i>#}
+{#                                                                    </span>#}
+{#                                                                </div>#}
+{#                                                                <div class="crm-timeline-content">#}
+{#                                                                    <span>Replied to new support request <i class="ri-checkbox-circle-line text-success fs-16 align-middle"></i></span>#}
+{#                                                                </div>#}
+{#                                                                <div class="flex-fill text-end">#}
+{#                                                                    <span class="d-block text-muted fs-11 op-7">4 hrs</span>#}
+{#                                                                </div>#}
+{#                                                            </div>#}
+{#                                                        </li>#}
+{#                                                        <li class="crm-recent-activity-content">#}
+{#                                                            <div class="d-flex align-items-top">#}
+{#                                                                <div class="me-3">#}
+{#                                                                    <span class="avatar avatar-xs bg-purple-transparent avatar-rounded">#}
+{#                                                                        <i class="bi bi-circle-fill fs-8"></i>#}
+{#                                                                    </span>#}
+{#                                                                </div>#}
+{#                                                                <div class="crm-timeline-content">#}
+{#                                                                    <span>Completed documentation of <a href="javascript:void(0);" class="text-purple text-decoration-underline fw-semibold">AI Summit.</a></span>#}
+{#                                                                </div>#}
+{#                                                                <div class="flex-fill text-end">#}
+{#                                                                    <span class="d-block text-muted fs-11 op-7">4 hrs</span>#}
+{#                                                                </div>#}
+{#                                                            </div>#}
+{#                                                        </li>#}
+{#                                                    </ul>#}
+{#                                                </div>#}
+{#                                            </div>#}
+                                        </div>
+{#                                    </div>#}
+{#                                    </div>#}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- End::row-1 -->
+{% endblock %}
+{% block js %}
+    <!-- Apex Charts JS -->
+    <script src="{% static 'assets/libs/apexcharts/apexcharts.min.js' %}"></script>
+<!-- Index JS -->
+    <script src="{% static 'assets/js/widgets.js' %}"></script>
+
+
+{% endblock %}

@@ -1,0 +1,389 @@
+{% extends 'Layout_main.html' %}
+{% block content %}
+
+
+
+    <div class="d-md-flex d-block align-items-center justify-content-between my-4 page-header-breadcrumb">
+        <h1 class="page-title fw-semibold fs-18 mb-0">View File</h1>
+    </div>
+    <!-- Start:: row-2 -->
+    <div class="row">
+        <div class="col-xl-12">
+            <!-- Filters -->
+            <form action="" method="get" class="row g-3 align-items-center">
+                <div class="col-auto">
+                    <label for="start_date" class="form-label">From Date:</label>
+                    <input type="date" id="start_date" name="start_date" class="form-control">
+                </div>
+                <div class="col-auto">
+                    <label for="end_date" class="form-label">To Date:</label>
+                    <input type="date" id="end_date" name="end_date" class="form-control">
+                </div>
+                <div class="col-auto">
+                    <label for="category_filter" class="form-label">Category:</label>
+                    <select id="category_filter" name="category_filter" class="form-select">
+                        <option value="">All Categories</option>
+                        {% for category in all_categories %}
+                            <option value="{{ category }}"
+                                    {% if category == selected_category %}selected{% endif %}>{{ category }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-auto">
+                    <label for="status" class="form-label">Status:</label>
+                    <select id="status" name="status" class="form-select">
+                        <option value="">All Status</option>
+                        {% for status in all_status %}
+                            <option value="{{ status }}"
+                                    {% if status == selected_status %}selected{% endif %}>{{ status|title }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+
+                <div class="col-auto d-flex ms-auto">
+                    <button aria-label="anchor"
+                            data-url="{% url 'question_create' %}"
+                            class="btn btn-primary me-2 openModalBtnCreate" id="question_form">Create Promo<i
+                            class="bi bi-plus-lg ms-2"></i>
+                    </button>
+
+                    <button type="submit" onclick="filter()" class="btn btn-primary">Apply Filters</button>
+                </div>
+            </form>
+            <br>
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="card custom-card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                Promo Bank
+                            </div>
+                        </div>
+                        <div class="card-body table-responsive" id="scroll-vertical_wrapper">
+                            <table id="q_table"
+                                   class="table table-bordered text-nowrap"
+                                   style="width:100%">
+                                <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Promo Code</th>
+                                    <th>Create Time</th>
+                                    <th>Update Time</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="edit_modal" tabindex="-1"
+         aria-labelledby="edit_modal" data-bs-keyboard="false"
+         aria-hidden="true">
+        <!-- Scrollable modal -->
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title">Edit Question
+                    </h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal fade" id="create_modal" tabindex="-1"
+         aria-labelledby="create_modal" data-bs-keyboard="false"
+         aria-hidden="true">
+        <!-- Scrollable modal -->
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title">Create Question
+                    </h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+
+
+{% block js %}
+    <!-- JavaScript to handle the click event and open the modal -->
+
+
+    <script>
+
+        $(document).ready(function () {
+            $('#q_table').DataTable({
+            responsive: {
+                details: {
+                    display: $.fn.dataTable.Responsive.display.modal({
+                        header: function (row) {
+                            var data = row.data();
+                            return data[0] + ' ' + data[1];
+                        }
+                    }),
+                    renderer: $.fn.dataTable.Responsive.renderer.tableAll({
+                        tableClass: 'table'
+                    })
+                }
+            },
+            dom: 'Bfrtip',
+            buttons: [
+                'excel'
+            ],
+            scrollX: true
+        });
+
+
+            $('html').on('submit', '#question_form', function (e) {
+                e.preventDefault();
+                axios.defaults.xsrfHeaderName = "X-CSRFTOKEN";
+                axios.defaults.xsrfCookieName = "csrftoken";
+                const config = {
+                    headers: {
+                        'content-type': 'multipart/form-data'
+                    }
+                }
+                $('html').find('.question-form-error').remove()
+                let form_data = objectifyForm($(this).serializeArray());
+                console.log(form_data);
+                let id = $(this).find('[name="pk"]').val()
+                if (id) {
+                    axios.put(`/api/v1/questions/${id}/`, form_data)
+                        .then(function (response) {
+                            console.log(response);
+                            window.location.reload()
+                            $('#ajaxModal').find('[aria-label="Close"]').click()
+                        })
+                        .catch(function (error) {
+                            console.log(error.response.data);
+                            let errors = error.response.data;
+                            Object.entries(errors).forEach(function (item) {
+                                $(`[name="${item[0]}"]`).closest('.mb-3').append(`<span class="question-form-error text-bg-danger">${item[1]}</span>`)
+                            })
+                        });
+
+                } else {
+                    axios.post('/api/v1/questions/', form_data)
+                        .then(function (response) {
+                            console.log(response);
+                            window.location.reload()
+                            $('#ajaxModal').find('[aria-label="Close"]').click()
+                        })
+                        .catch(function (error) {
+                            console.log(error.response.data);
+                            let errors = error.response.data;
+                            Object.entries(errors).forEach(function (item) {
+                                $(`[name="${item[0]}"]`).closest('.mb-3').append(`<span class="question-form-error text-bg-danger">${item[1]}</span>`)
+                            })
+
+                        });
+
+                }
+
+            });
+            $('html').on('click', '.ri-delete-bin-5-line', function (e) {
+                e.preventDefault()
+                console.log('click')
+                delete_records($(this))
+            })
+            $('html').on('click', '.status_change_btn', function (e) {
+                e.preventDefault()
+                console.log('click approved')
+                questionStatusChange($(this))
+            })
+
+            $('.openModalBtn').on('click', function () {
+                $('#edit_modal').modal('show');
+                let url = $(this).attr('data-url')
+                $('#edit_modal').find('.modal-body').load(url);
+            });
+
+            $('.openModalBtnCreate').on('click', function (e) {
+                e.preventDefault()
+                console.log('hhh')
+                $('#create_modal').modal('show');
+                let url = $(this).attr('data-url')
+                $('#create_modal').find('.modal-body').load(url);
+            });
+
+
+            function delete_records(button) {
+                const url = button.attr('data-url');
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "You won't be able to revert this!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes, delete it!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            type: 'POST',
+                            url: url,
+                            data: {
+                                csrfmiddlewaretoken: '{{ csrf_token }}',
+                            },
+                            success: function (response) {
+                                // Handle the success response here
+                                location.reload();
+                            },
+                            error: function (error) {
+                                // Handle the error response here
+                                console.error('Error:', error);
+                                Swal.fire('Error!', 'An error occurred while deleting the question.', 'error');
+                            }
+                        });
+                    }
+                });
+            }
+
+            $(".modal").draggable({
+                handle: ".modal-content"
+            });
+
+
+            function questionStatusChange(button) {
+                const url = button.attr('data-url');
+                const status = button.attr('data-status');
+
+
+                Swal.fire({
+                    title: `${status}`,
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: `Yes, ${status} it!`
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        axios.defaults.xsrfHeaderName = "X-CSRFTOKEN";
+                        axios.defaults.xsrfCookieName = "csrftoken";
+                        axios.patch(url, {status: status})
+                            .then(function (response) {
+                                const updatedStatus = response.data.status;
+
+
+                                const statusButton = button.closest('.dropdown').find('.dropdown-toggle');
+                                statusButton.text(updatedStatus);
+
+
+                                // Update button color based on the new status
+                                if (updatedStatus === 'approved') {
+                                    statusButton.removeClass('btn-warning btn-danger').addClass('btn-success');
+                                } else if (updatedStatus === 'rejected') {
+                                    statusButton.removeClass('btn-warning btn-success').addClass('btn-danger');
+                                } else {
+                                    statusButton.removeClass('btn-danger btn-success').addClass('btn-warning');
+                                }
+
+
+                                Swal.fire(`${status}`, 'The question status has been updated.', 'success');
+                            }).catch(function (error) {
+                            console.error('Error:', error);
+                            Swal.fire('Error!', 'An error occurred while approving the question status.', 'error');
+
+                        });
+
+                    }
+                });
+            }
+
+
+        });
+    </script>
+    <script>
+        {#$('#question_upload').on('submit', function (e) {#}
+        {#    e.preventDefault()#}
+        {#    axios.defaults.xsrfHeaderName = "X-CSRFTOKEN";#}
+        {#        axios.defaults.xsrfCookieName = "csrftoken";#}
+        {#        const config = {#}
+        {#            headers: {#}
+        {#                'content-type': 'multipart/form-data'#}
+        {#            }#}
+        {#        }#}
+        {#    var formData = new FormData();#}
+        {#    var imagefile = document.querySelector('#myfile');#}
+        {#    formData.append("myfile", imagefile.files[0]);#}
+        {#    axios.post('/questions_upload_api/', formData, {#}
+        {#        headers: {#}
+        {#            'Content-Type': 'multipart/form-data'#}
+        {#        }#}
+        {#    }).then(function (response) {#}
+        {#        console.log(response);#}
+        {#    }).catch(function (error) {#}
+        {#        console.log(error.response.data);#}
+        {#    })#}
+        {#})#}
+
+        $('#file_upload').on('submit', function (e) {
+                e.preventDefault();
+                axios.defaults.xsrfHeaderName = "X-CSRFTOKEN";
+                axios.defaults.xsrfCookieName = "csrftoken";
+
+                var formData = new FormData();
+                var imagefile = document.querySelector('#myfile');
+
+                // Check if a file was selected
+                if (imagefile.files.length === 0) {
+                    alert('Please select a file to upload.');
+                    return;
+                }
+
+                // Append the file to FormData
+                formData.append("myfile", imagefile.files[0]);
+
+                axios.post('/file_upload/', formData)
+                    .then(function (response) {
+                        console.log(response.data);  // Handle success response
+                        alert("File uploaded successfully!"); // Optionally, show a success message
+                        // Refresh the page after 2 seconds
+                         setTimeout(function() {
+                            location.reload();
+                        }, 2000);
+
+                    })
+                    .catch(function (error) {
+                        // Handle error response
+                        const errorMessage = error.response && error.response.data ? error.response.data.error : "An error occurred during upload.";
+                        alert(errorMessage); // Show the error message in an alert
+                        console.log(errorMessage); // Log error for debugging
+
+                    });
+         });
+
+
+    </script>
+    <script>
+     function filter() {
+            let start_date = $('#start_date').val()
+            let end_date = $('#end_date').val()
+            let category_filter = $('#category_filter').val()
+             let status = $('#status').val()
+            let url = ajax_url + `?start_date=${start_date}&end_date=${end_date}&category_filter=${category_filter}&status=${status}`
+            table.ajax.url(url).load()
+            // table.load()
+        }
+        filter()
+    </script>
+{% endblock %}

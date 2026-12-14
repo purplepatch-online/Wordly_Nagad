@@ -1,0 +1,97 @@
+.homePageBody{
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  height: 100%;
+  width: 100%;
+  font-family: var(--font-bengali);
+  position: relative;
+}
+.scrollableContent {
+  flex: 1;
+  overflow-y: auto;
+  padding-top: 54px; /* Adjust based on your navbar height */
+  padding-bottom: 78px; /* Adjust based on your bottombar height */
+}
+.fixedNavbar {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  z-index: 10;
+}
+
+.fixedBottombar {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 430px;
+  z-index: 10;
+}
+
+@media only screen and (min-width: 470px) {
+  .fixedNavbar{
+    /* width: auto; */
+    aspect-ratio: 350 / 50;
+  }
+  .fixedBottombar {
+    /* width: auto; */
+    aspect-ratio: 350 / 66;
+  }
+}
+
+.initialBanner{
+  position: absolute;
+  width: 65%;
+  /* background: #cccccc66; */
+  aspect-ratio: 500 / 600;
+  z-index: 9999;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  filter: drop-shadow(-5px 10px 10px #0009);
+}
+
+.openingBannerImg{
+  width: 100%;
+}
+
+.closeBtn {
+  font-size: 14px;
+  font-weight: 900;
+  color: #291464;
+  position: absolute;
+  right: 1%;
+  top: 1%;
+  border: 2px solid #ccca;
+  background-color: #fffd;
+  border-radius: 50%;
+  padding: 0px 5px;
+  cursor: pointer;
+}
+
+.closeBtnTrueOpeningBanner{
+  font-size: 20px;
+  font-weight: 700;
+  color: #5257E1;
+  background-color: #fff6;
+  position: absolute;
+  right: 3%;
+  top: 35%;
+  border: 1px solid #5257E1;
+  border-radius: 50%;
+  padding: 0px 8px;
+}
+
+.extraHiddenFile{
+  position: absolute;
+  z-index: -9999999;
+}

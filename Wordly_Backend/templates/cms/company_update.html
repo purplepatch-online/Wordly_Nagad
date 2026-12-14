@@ -1,0 +1,24 @@
+<div class="card-body">
+    {{ form.errors }}
+    <form action ="{% url 'company_update' company.id %}" method="POST">
+        {% csrf_token %}
+
+        <input type="hidden" value="{{ object.pk }}" name="pk">
+
+        <div class="mb-3">
+            <label for="email" class="form-label fs-14 text-dark">Email: </label>
+            <input type="text" class="form-control" id="email" name="email" value="{{ object.email }}">
+        </div>
+        <div class="mb-3">
+            <label for="name" class="form-label fs-14 text-dark">Name: </label>
+            <input type="text" class="form-control" id="name" name="name" value="{{ object.name }}">
+        </div>
+        <div class="mb-3">
+            <label for="msisdn" class="form-label fs-14 text-dark">MSISDN: </label>
+            <input type="text" class="form-control" id="msisdn" name="msisdn" value="{{ object.msisdn }}">
+        </div>
+        <div class="d-flex justify-content-between">
+            <button class="btn btn-primary" type="submit" value="Submit">Submit</button>
+        </div>
+    </form>
+</div>

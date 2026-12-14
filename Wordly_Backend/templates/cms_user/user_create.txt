@@ -1,0 +1,20 @@
+
+<form action="{% url 'user_create' %}" id="user_form" method="POST">
+    {% load crispy_forms_tags %}
+    {% crispy form %}
+</form>
+<!-- Inside your question_create.html template -->
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-warning" role="alert">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+
+<button
+                        data-url="{% url 'user_create' %}"
+                        class="btn btn-primary me-2 openModalBtnCreate" id="user_form"> Create New User
+                        <i class="bi bi-plus-lg ms-2"></i>
+                    </button>

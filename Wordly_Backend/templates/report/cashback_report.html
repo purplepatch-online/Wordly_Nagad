@@ -1,0 +1,443 @@
+{% extends 'Layout_main.html' %}
+{% block content %}
+    <!-- Page Header -->
+    <div class="d-md-flex d-block align-items-center justify-content-between my-4 page-header-breadcrumb">
+        <h1 class="page-title fw-semibold fs-18 mb-0">Cashback Report(Quizard) </h1>
+    </div>
+    <!-- Page Header Close -->
+    <!-- Start:: row-2 -->
+    <div class="row">
+        <div class="col-xl-12">
+            <!-- Filters -->
+            <form action="" method="get" class="row g-3 align-items-center">
+{#                <div class="col-auto">#}
+{#                    <label for="msisdn" class="form-label">MSISDN:</label>#}
+{#                    <input type="text" id="msisdn" name="msisdn" class="form-control">#}
+{#                </div>#}
+
+                <div class="col-auto">
+                    <label for="sdate" class="form-label">Start Date:</label>
+                    <input type="date" id="sdate" name="sdate" class="form-control">
+                </div>
+                <div class="col-auto">
+                    <label for="edate" class="form-label">End Date:</label>
+                    <input type="date" id="edate" name="edate" class="form-control">
+                </div>
+
+                <div class="col-auto">
+                    <label for="service" class="form-label">Service:</label>
+                    <select id="service" name="portal" class="form-select">
+                        <option value="">All</option>
+                        <option value="Daily">Quiz protidin</option>
+                        <option value="Sports">Sports Quiz</option>
+                        <option value="BCS">BCS প্রস্তুতি</option>
+                        <option value="Tournament">Tournament</option>
+{#                        <option value="Wordly">Wordly</option>#}
+                    </select>
+                </div>
+
+
+{#                <div class="col-auto">#}
+{#                    <label for="portal" class="form-label">Portal:</label>#}
+{#                    <select id="portal" name="portal" class="form-select">#}
+{#                        <!-- Dynamically populate other portal options -->#}
+{#                        {% for portal in portals %}#}
+{#                            <option value="{{ portal.0 }}" {% if portal.0 == selected_portal %}selected{% endif %}>#}
+{#                                {{ portal.1 }}#}
+{#                            </option>#}
+{#                        {% endfor %}#}
+{#                    </select>#}
+{#                </div>#}
+
+
+                <div class="col-auto d-flex ms-auto">
+
+                    <button type="button" onclick="filter()" class="btn btn-primary">Apply Filters</button>
+                </div>
+            </form>
+            <br>
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="card custom-card">
+{#                        <div class="card-header">#}
+{#                            <div class="card-title">#}
+{#                                New campaign Report#}
+{#                            </div>#}
+{#                        </div>#}
+                        <div class="card-body table-responsive overflow-scroll horizontal-scroll-wrapper overflow-auto"
+                             id="scroll-vertical_wrapper">
+                            <table id="CampaignReportTable" class="table table-bordered text-nowrap"
+                                   style="width:100%">
+                                <thead class="table-primary mb-0 text-center  ">
+                                <tr>
+                                    <th>MSISDN</th>
+                                    <th>Payer</th>
+                                    <th>Subscription ID</th>
+                                    <th>Subscription Date</th>
+                                    <th>Service Type</th>
+                                    <th>Payment Date</th>
+                                    <th>Amount</th>
+                                    <th>Payment Status</th>
+                                </tr>
+                                </thead>
+                                <tbody class="table-primary mb-0 text-center ">
+
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="edit_modal" tabindex="-1"
+         aria-labelledby="edit_modal" data-bs-keyboard="false"
+         aria-hidden="true">
+        <!-- Scrollable modal -->
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title" id="staticBackdropLabel3">Edit Question
+                    </h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal fade" id="create_modal" tabindex="-1"
+         aria-labelledby="create_modal" data-bs-keyboard="false"
+         aria-hidden="true">
+        <!-- Scrollable modal -->
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title" id="staticBackdropLabel3">Create Question
+                    </h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal fade" id="revenueModal" tabindex="-1"
+         aria-labelledby="revenueModalLabel" aria-hidden="true"
+         style="display: none;">
+        <div class="modal-dialog modal-fullscreen">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title" id="revenueModalLabel">View Revenue Graphs</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary"
+                            data-bs-dismiss="modal">Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+
+{% block js %}
+    <script>
+        $('#sdate').val(new Date().toISOString().slice(0, 10));
+        $('#edate').val(new Date().toISOString().slice(0, 10));
+
+        let chartRevenue, chartRevenue2;
+        let ajax_url = "{% url 'cashback_report_Api' %}";
+
+        // Initialize DataTable
+        let table = $('#CampaignReportTable').DataTable({
+            scrollX: true,
+            order: [[0, 'desc']],
+            dom: 'Bfrtip',
+            buttons: ['excel'],
+            scrollX: true,
+            ajax: {
+                url: ajax_url,
+                type: 'GET',
+                dataSrc: function (json) {
+                    console.log("API Response:", json);
+                    return json; // Ensure the data structure is correct
+                },
+            },
+            columns: [
+                {data: "msisdn"},
+                {data: "payer"},
+                {data: "SubscriptionID"},
+                {data: "subscription_date"},
+                {data: "serviceType"},
+                {data: "payment_date"},
+                {data: "amount"},
+                {data: "paymentStatus"}
+            ],
+        });
+
+        // Initially hide the chart container
+        $('#session-users').closest('.col-xl-12').hide();
+
+        // Filter function to update table and chart
+        function filter() {
+            let sdate = $('#sdate').val();
+            let edate = $('#edate').val();
+
+            if (sdate && edate) {
+                let url = `${ajax_url}?sdate=${sdate}&edate=${edate}`;
+
+                // Update table data
+                table.ajax.url(url).load();
+
+                // Fetch data for the graph
+                axios.get(url)
+                    .then(function (response) {
+                        let data = response.data;
+                        graph_api(data);
+                        $('#session-users').closest('.col-xl-12').show();
+                    })
+                    .catch(function (error) {
+                        console.error('Error fetching API data:', error);
+                    });
+            } else {
+                $('#session-users').closest('.col-xl-12').hide();
+            }
+        }
+
+        // Event listener for viewing the modal
+        $('.viewRevenueModal').on('click', function (e) {
+            e.preventDefault();
+            $('#revenueModal').modal('show');
+            const url = $(this).attr('data-url');
+
+            $('#revenueModal').find('.modal-body').load(url, function () {
+                console.log("Content loaded successfully");
+                revChart();
+                revChart2();
+            });
+        });
+
+        $('#service').on('change',function (){
+            let value = $(this).val()
+            table.column(4).search(value).draw();
+        })
+
+        // Initialize the chart
+        function revChart() {
+            if (chartRevenue) {
+                chartRevenue.destroy(); // Clean up old chart instance if it exists
+            }
+
+            const options = {
+                chart: {
+                    height: 250,
+                    type: 'donut',
+                    dropShadow: {
+                        enabled: true,
+                        color: '#111',
+                        top: -1,
+                        left: 3,
+                        blur: 3,
+                        opacity: 0.2
+                    }
+                },
+                labels: [], // Initial empty labels
+                series: [], // Initial empty series
+                colors: ["#845adf", "#23b7e5", "#f5b849", "#49b6f5", "#e6533c"],
+                responsive: [{
+                    breakpoint: 480,
+                    options: {
+                        chart: {width: 200},
+                        legend: {position: 'bottom'},
+                    }
+                }]
+            };
+
+            chartRevenue = new ApexCharts(document.querySelector("#revGraph1"), options);
+            chartRevenue.render();
+
+            revGraphFilter();
+        }
+
+        // Function to update chart with new data
+        function updateChartData(newData) {
+            if (!chartRevenue) {
+                console.error("Chart is not initialized");
+                return; // Avoid trying to update the chart if it's not initialized
+            }
+
+            console.log("New Data:", newData);  // Check the data
+
+            // Map data to series
+            const newLabels = newData.map(item => item.ServiceType);
+            const series1 = newData.map(item => item.SuccessPayment);
+            const series2 = newData.map(item => item.PaidSubscription);
+            const series3 = newData.map(item => item.UnpaidSubscription);
+
+            console.log("New Labels:", newLabels);
+            console.log("New Series 1:", series1);
+            console.log("New Series 2:", series2);
+            console.log("New Series 3:", series3);
+
+            // Update the chart only if the chart is properly initialized
+            chartRevenue.updateSeries(series1);  // Update multiple series
+            chartRevenue.updateOptions({
+                labels: newLabels  // Update labels
+            });
+        }
+
+        // Apply filter and fetch updated chart data
+
+
+        function revGraphFilter() {
+            const sDate = $('#revenueModal #sDate').val();
+            const eDate = $('#revenueModal #eDate').val();
+            const sub_type = $('#revenueModal #sub_type').val();
+            const portal = $('#revenueModal #portal').val();
+
+            console.log("Start Date:", sDate);
+            console.log("End Date:", eDate);
+            console.log("sub_type:", sub_type);
+            console.log("Portal:", portal);
+
+            // Validate date range
+            if (new Date(sDate) > new Date(eDate)) {
+                alert('Start Date cannot be later than End Date');
+                return;
+            }
+
+            const url2 = `${ajax_url2}?sDate=${sDate}&eDate=${eDate}&sub_type=${sub_type}&portal=${portal}`;
+            console.log("Fetching data from URL:", url2);
+
+            fetch(url2)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.length === 0) {
+                        alert("No data available within the provided date range.");
+                        return;
+                    }
+                    updateChartData(data); // Update the chart with new data
+                })
+                .catch(error => {
+                    console.error('Error fetching data:', error);
+                    alert('An error occurred while fetching the data.');
+                });
+        }
+
+        function revChart2() {
+            if (chartRevenue2) {
+                chartRevenue2.destroy(); // Clean up old chart instance if it exists
+            }
+
+            const options2 = {
+                chart: {
+                    height: 250,
+                    type: 'donut',
+                    dropShadow: {
+                        enabled: true,
+                        color: '#111',
+                        top: -1,
+                        left: 3,
+                        blur: 3,
+                        opacity: 0.2
+                    }
+                },
+                labels: [], // Initial empty labels
+                series: [], // Initial empty series
+                colors: ["#845adf", "#23b7e5", "#f5b849", "#49b6f5", "#e6533c"],
+                responsive: [{
+                    breakpoint: 480,
+                    options: {
+                        chart: {width: 200},
+                        legend: {position: 'bottom'},
+                    }
+                }]
+            };
+
+            chartRevenue2 = new ApexCharts(document.querySelector("#revGraph2"), options2);
+            chartRevenue2.render();
+
+            revGraphFilterTwo();
+        }
+        function updateChartData2(newData) {
+            if (!chartRevenue2) {
+                console.error("Chart is not initialized");
+                return; // Avoid trying to update the chart if it's not initialized
+            }
+
+            console.log("New Data:", newData);  // Check the data
+
+            // Map data to series
+            const newLabels = newData.map(item => item.ServiceType);
+            const series1 = newData.map(item => item.ClosingBase);
+
+
+            console.log("New Labels:", newLabels);
+            console.log("New Series 1:", series1);
+
+
+            // Update the chart only if the chart is properly initialized
+            chartRevenue2.updateSeries(series1);  // Update multiple series
+            chartRevenue2.updateOptions({
+                labels: newLabels  // Update labels
+            });
+        }
+
+        function revGraphFilterTwo() {
+            const sDate = $('#revenueModal #sDate').val();
+            const eDate = $('#revenueModal #eDate').val();
+            const sub_type = $('#revenueModal #sub_type').val();
+            const portal = $('#revenueModal #portal').val();
+
+            console.log("Start Date:", sDate);
+            console.log("End Date:", eDate);
+            console.log("sub_type:", sub_type);
+            console.log("Portal:", portal);
+
+            // Validate date range
+            if (new Date(sDate) > new Date(eDate)) {
+                alert('Start Date cannot be later than End Date');
+                return;
+            }
+
+            const url2 = `${ajax_url2}?sDate=${sDate}&eDate=${eDate}&sub_type=${sub_type}&portal=${portal}`;
+            console.log("Fetching data from URL:", url2);
+
+            fetch(url2)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.length === 0) {
+                        alert("No data available within the provided date range.");
+                        return;
+                    }
+                    updateChartData2(data); // Update the chart with new data
+                })
+                .catch(error => {
+                    console.error('Error fetching data:', error);
+                    alert('An error occurred while fetching the data.');
+                });
+        }
+    </script>
+{% endblock %}
+
+
+
+

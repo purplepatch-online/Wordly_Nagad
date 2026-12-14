@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:news="http://www.google.com/schemas/sitemap-news/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
+        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <!-- Home Page -->
+  <url>
+    <loc>https://wordly.quizard.live/</loc>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <!-- Home Page (page) -->
+  <url>
+    <loc>https://wordly.quizard.live/?page=home</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <!-- Profile Page -->
+  <url>
+    <loc>https://wordly.quizard.live/?page=profile</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <!-- Winner Page -->
+  <url>
+    <loc>https://wordly.quizard.live/?page=winner</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <!-- Leaderboard Page -->
+  <url>
+    <loc>https://wordly.quizard.live/?page=leader</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <!-- Referral Page -->
+  <url>
+    <loc>https://wordly.quizard.live/?page=referral</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <!-- Help Page -->
+  <url>
+    <loc>https://wordly.quizard.live/?page=help</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <!-- Terms & Conditions Page -->
+  <url>
+    <loc>https://wordly.quizard.live/?page=tc</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <!-- Privacy Policy Page -->
+  <url>
+    <loc>https://wordly.quizard.live/privacy-policy</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <!-- Subscription Page -->
+  <url>
+    <loc>https://wordly.quizard.live/?page=subscription</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <!-- Prize Page -->
+  <url>
+    <loc>https://wordly.quizard.live/?page=rewards</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <!-- Quiz Page/Game Play -->
+  <url>
+    <loc>https://wordly.quizard.live/quiz</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <!-- Sudoku Play Page -->
+  <url>
+    <loc>https://wordly.quizard.live/sudoku-play</loc>
+    <changefreq>daily</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <!-- Campaign Page 1 -->
+  <url>
+    <loc>https://wordly.quizard.live/campaign</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <!-- Campaign Page 2 -->
+  <url>
+    <loc>https://wordly.quizard.live/campaign2</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <!-- Campaign Page 3 -->
+  <url>
+    <loc>https://wordly.quizard.live/campaign3</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <!-- Campaign Page 4 -->
+  <url>
+    <loc>https://wordly.quizard.live/campaign4</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <!-- Campaign Page 5 -->
+  <url>
+    <loc>https://wordly.quizard.live/campaign5</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+</urlset>

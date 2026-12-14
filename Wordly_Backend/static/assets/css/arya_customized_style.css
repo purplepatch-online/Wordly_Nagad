@@ -1,0 +1,91 @@
+#create_modal {
+  overflow-y: hidden;
+}
+.modal-header {
+  cursor: move;
+  /*color: #0a3622;*/
+}
+.arya_bg{
+  background: #ffffff;
+  width: 100%;
+    background-image: url("static/Quizard-.png");
+}
+.horizontal-scroll-wrapper{
+  overflow-x: auto;
+}
+
+.logo{
+  position: fixed;
+  width: 128px;
+  height: 128px;
+  border-radius: 90px;
+  border: 2px solid white;
+  top: 180px;
+  left: 900px;
+  z-index: 1;
+}
+
+.login-box {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 400px;
+  padding: 40px;
+  transform: translate(-50%, -50%);
+  /*background: rgba(0, 0, 0, 0.5);*/
+  box-sizing: border-box;
+  box-shadow: 0 15px 25px rgba(0, 0, 0, 0.6);
+  border-radius: 10px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #ab6c38, #9a46b9);
+}
+
+.login-btn {
+    background-color: #ab6c38;
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+.login-box h2 {
+  margin: 0 0 30px;
+  padding: 0;
+  color: #ad3636;
+  text-align: center;
+}
+
+.login-box a:hover {
+  background-color: #fff;
+  color: #3f3f3f;
+  outline: none;
+}
+
+.container {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.next-btn {
+    margin-left: auto;
+}
+
+
+/* Target the horizontal scrollbar in DataTables */
+.dataTables_scrollBody::-webkit-scrollbar {
+    height: 12px; /* Increase scrollbar thickness */
+}
+
+.dataTables_scrollBody::-webkit-scrollbar-track {
+    background: #f1f1f1; /* Light gray track */
+    border-radius: 10px;
+}
+
+.dataTables_scrollBody::-webkit-scrollbar-thumb {
+    background: #888; /* Darker thumb for visibility */
+    border-radius: 10px;
+}
+
+.dataTables_scrollBody::-webkit-scrollbar-thumb:hover {
+    background: #555; /* Darker color on hover */
+}

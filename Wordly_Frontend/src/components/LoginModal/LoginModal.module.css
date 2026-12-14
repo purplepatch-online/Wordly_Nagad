@@ -1,0 +1,115 @@
+.inputSpan {
+  border: 1px solid var(--border-input);
+  border-radius: var(--radius-sm);
+  width: 100%;
+  padding: 10px 16px;
+}
+
+/* No focus ring on this field by request: the only outline it should ever
+   show is the red validation error, after the submit button is pressed. */
+
+/* No `background` here on purpose. It used to declare #FB005D — the third
+   "competing brand pink" in D-001 — but LoginModal.js sets backgroundColor
+   inline on this button (purple when enabled, grey when disabled), and an
+   inline style always wins. The rule was dead; removing it is what closes
+   D-001 rather than repainting anything. */
+.numberSubmit {
+  width: 100%;
+  border-radius: var(--radius-pill);
+  color: var(--text-on-dark);
+  margin: 8px auto 0px auto;
+  padding: 7px 10px;
+}
+
+/* #c0102e, not `red` (#f00): plain red is only 4.0:1 on white and fails AA
+   for the message text below. This keeps the error red but readable. */
+.errorOutline {
+  outline: 2px solid var(--color-error);
+}
+
+.errorMessage {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-error);
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.inputFieldMobile {
+  -webkit-user-select: text;
+}
+
+.loginModalDialog {
+  padding: 16px;
+}
+
+.loginModalContent {
+  padding: 44px 20px;
+  border-radius: var(--radius-lg);
+}
+
+.loginIcon {
+  width: 54px;
+}
+
+.xImgBtn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: 0;
+  padding: 8px;
+  margin: -8px;
+  line-height: 0;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.xImg {
+  width: 20px;
+  display: block;
+}
+
+.loginModalBody {
+  padding: 0px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  color: var(--text-primary);
+}
+
+.infoContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+  width: 100%;
+}
+
+.infoText {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.inputContainer {
+  display: flex;
+  gap: 10px;
+  flex-direction: column;
+  width: 100%;
+}
+
+.inputFieldMobile{
+  width: 100% !important;
+  border: none;
+  outline: none;
+}
+
+/* Explicitly beats the global :focus-visible ring in index.css. Without the
+   :focus qualifier the two selectors tie on specificity and the winner comes
+   down to stylesheet order, which is not something to rely on. */
+.inputFieldMobile:focus,
+.inputFieldMobile:focus-visible {
+  outline: none;
+}

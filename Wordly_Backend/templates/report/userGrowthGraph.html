@@ -1,0 +1,30 @@
+<div class="col-xl-12">
+    <div class="card custom-card">
+        <div class="card-header">
+            <div class="card-title">User Growth Graph</div>
+            <div class="date-filter ms-auto d-flex align-items-center">
+                <select id="portal" class="form-control form-control-sm me-2">
+                    {#                    <option value="0">All Portals</option>#}
+                    {% for portal in portals %}
+                        <option value="{{ portal.0 }}" {% if portal.0 == selected_portal %}selected{% endif %}>
+                            {{ portal.1 }}
+                        </option>
+                    {% endfor %}
+                </select>
+                <br>
+
+                <button type="button" onclick="UGFilter()" class="btn btn-primary">Apply</button>
+            </div>
+        </div>
+        <div class="card-body">
+            <div id="graph1"></div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+

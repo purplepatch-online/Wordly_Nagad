@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Profile</title>
+</head>
+<body>
+    <h1>User Profile</h1>
+    {% if object.avatar_img %}
+        <img src="{{ object.avatar_img.url }}" alt="Avatar" width="200">
+    {% else %}
+        <p>No avatar uploaded.</p>
+    {% endif %}
+
+    <p>Name: {{ object.name }}</p>
+    <!-- Other fields from ParticipantDetail -->
+
+    <a href="{% url 'upload_avatar' %}">Upload Avatar</a>
+</body>
+</html>

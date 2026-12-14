@@ -1,0 +1,82 @@
+<div class="col-xl-12">
+    <div class="card custom-card">
+        <div class="card-header">
+            <div class="card-title">Earning Based On LifeSpan</div>
+            <div class="date-filter ms-auto d-flex align-items-center">
+                <input type="date" id="sDate" class="form-control form-control-sm me-2"
+                       placeholder="Start Date" value="{% now "Y-m-d" %}">
+                <input type="date" id="eDate" class="form-control form-control-sm me-2"
+                       placeholder="End Date" value="{% now "Y-m-d" %}">
+                <select id="portal" class="form-control form-control-sm me-2">
+                    <option value="0">All Portals</option>
+                    {% for portal in portals %}
+                        <option value="{{ portal.0 }}" {% if portal.0 == selected_portal %}selected{% endif %}>
+                            {{ portal.1 }}
+                        </option>
+                    {% endfor %}
+                </select>
+                <button type="button" onclick="applyFilter1()" class="btn btn-primary">Apply</button>
+            </div>
+        </div>
+        <div class="card-body">
+            <div id="donut-pattern"></div>
+        </div>
+    </div>
+</div>
+
+
+<br>
+<div class="col-xl-12">
+    <div class="card custom-card">
+        <div class="card-header">
+            <div class="card-title">Churned Users Activity</div>
+            <div class="date-filter ms-auto d-flex align-items-center">
+                <input type="date" id="sDate2" class="form-control form-control-sm me-2"
+                       placeholder="Start Date" value="{% now "Y-m-d" %}">
+                <input type="date" id="eDate2" class="form-control form-control-sm me-2"
+                       placeholder="End Date" value="{% now "Y-m-d" %}">
+                <select id="portal2" class="form-control form-control-sm me-2">
+                    <option value="0">All portals</option>
+                    {% for portal in portals %}
+                        <option value="{{ portal.0 }}" {% if portal.0 == selected_portal %}selected{% endif %}>
+                            {{ portal.1 }}
+                        </option>
+                    {% endfor %}
+                </select>
+                <button type="button" onclick="applyFilter2()" class="btn btn-primary">Apply</button>
+            </div>
+        </div>
+        <div class="card-body">
+            <div id="uac-pattern"></div>
+        </div>
+    </div>
+</div>
+
+
+<br>
+<div class="col-xl-12">
+    <div class="card custom-card">
+        <div class="card-header">
+            <div class="card-title">Player Survey</div>
+            <div class="date-filter ms-auto d-flex align-items-center">
+                <input type="date" id="sDate3" class="form-control form-control-sm me-2"
+                       placeholder="Start Date" value="{% now "Y-m-d" %}">
+                <input type="date" id="eDate3" class="form-control form-control-sm me-2"
+                       placeholder="End Date" value="{% now "Y-m-d" %}">
+                <select id="portal3" class="form-control form-control-sm me-2">
+                    <option value="0">All portals</option>
+                    {% for portal in portals %}
+                        <option value="{{ portal.0 }}" {% if portal.0 == selected_portal %}selected{% endif %}>
+                            {{ portal.1 }}
+                        </option>
+                    {% endfor %}
+                </select>
+                <button type="button" onclick="applyFilter3()" class="btn btn-primary">Apply</button>
+            </div>
+        </div>
+        <div class="card-body">
+            <div id="ps-pattern"></div>
+        </div>
+    </div>
+</div>
+

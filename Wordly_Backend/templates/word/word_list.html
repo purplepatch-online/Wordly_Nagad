@@ -1,0 +1,161 @@
+{% extends 'Layout_main.html' %}
+{% block content %}
+    {% load static %}
+    <!-- Start:: row-1 -->
+    <div class="row">
+        <div class="col-xl-12">
+            <!-- Filters -->
+            <br>
+            <form action="" method="get" class="row g-3 align-items-center">
+                <div class="col-auto d-flex ms-auto">
+{#                    <button class="btn btn-primary me-2 openModalBtnCreate" data-url="">Create Brand <i class="bi bi-plus-lg ms-2"></i></button>#}
+                </div>
+            </form>
+            <br>
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="card custom-card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                Word Bank
+                            </div>
+                        </div>
+                        <div class="card-body table-responsive">
+                            <table id="file-export" class="table table-bordered text-wrap " style="width:100%">
+                                <thead class="table-primary mb-0 text-center ">
+                                <tr>
+                                    <th>SI</th>
+                                    <th>Word</th>
+                                    <th>Level</th>
+                                    <th>Action</th>
+                                </tr>
+                                </thead>
+                                <tbody class="table-primary fs-6 mb-0 text-center fw-semibold">
+                                {% for word in words %}
+                                    <tr>
+                                        <td>{{ forloop.counter }}</td>
+                                        <td>{{ word.text }}</td>
+                                        <td>{{ word.level }}</td>
+                                        <td>
+                                            <div class="hstack gap-2 fs-15">
+                                                <button aria-label="anchor"
+                                                        data-url=""
+                                                        class="btn btn-icon btn-wave waves-effect waves-light btn-sm btn-primary-light openModalBtn">
+                                                    <i class="ri-edit-line"></i></button>
+                                                <button aria-label="anchor" href="#"
+                                                        data-url=""
+                                                        class="btn btn-icon btn-wave waves-effect waves-light btn-sm btn-success-light delete-record">
+                                                    <i
+                                                            class="ri-delete-bin-5-line"
+                                                            data-url=""></i>
+                                                </button>
+
+                                            </div>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End:: row-1 -->
+
+    <div class="modal fade" id="create_modal" tabindex="-1"
+         aria-labelledby="create_modal" data-bs-keyboard="false"
+         aria-hidden="true">
+        <!-- Scrollable modal -->
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title" id="staticBackdropLabel3">Create Brand
+                    </h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="edit_modal" tabindex="-1"
+         aria-labelledby="edit_modal" data-bs-keyboard="false"
+         aria-hidden="true">
+        <!-- Scrollable modal -->
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title" id="staticBackdropLabel3">Edit Agency
+                    </h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+{% block js %}
+    <script>
+        $(document).ready(function () {
+            $('.openModalBtnCreate').on('click', function (e) {
+                e.preventDefault()
+                console.log('hhh')
+                $('#create_modal').modal('show');
+                let url = $(this).attr('data-url')
+                $('#create_modal').find('.modal-body').load(url);
+            });
+
+            $('.openModalBtn').on('click', function () {
+                $('#edit_modal').modal('show');
+                let url = $(this).attr('data-url')
+                $('#edit_modal').find('.modal-body').load(url);
+            });
+
+            $('html').on('click', '.ri-delete-bin-5-line', function (e) {
+                e.preventDefault()
+                console.log('click')
+                delete_records($(this))
+            })
+
+            function delete_records(button) {
+                const url = button.attr('data-url');
+                Swal.fire({
+                    title: 'Are you sure?',
+                    text: "You won't be able to revert this!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Yes, delete it!'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        $.ajax({
+                            type: 'POST',
+                            url: url,
+                            data: {
+                                csrfmiddlewaretoken: '{{ csrf_token }}',
+                            },
+                            success: function (response) {
+                                location.reload();
+                            },
+                            error: function (error) {
+                                // Handle the error response here
+                                console.error('Error:', error);
+                                Swal.fire('Error!', 'An error occurred while deleting the question.', 'error');
+                            }
+                        });
+                    }
+                });
+            }
+        });
+    </script>
+{% endblock %}

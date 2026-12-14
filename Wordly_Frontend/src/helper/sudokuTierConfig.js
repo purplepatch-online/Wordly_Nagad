@@ -1,0 +1,38 @@
+export const TIER_CONFIG = [
+  {
+    key: 'starter',
+    tierIndex: 1,
+    difficulty: 'easy',
+    displayName: 'Starter Level',
+    badge: '⭐ Rising Star',
+    prize: null,
+    emoji: '🟢',
+  },
+  {
+    key: 'advanced',
+    tierIndex: 2,
+    difficulty: 'medium',
+    displayName: 'Advanced Level',
+    badge: '🔥 Skilled Challenger',
+    prize: null,
+    emoji: '🟡',
+  },
+  {
+    key: 'champion',
+    tierIndex: 3,
+    difficulty: 'hard',
+    displayName: 'Champion Level',
+    badge: '🏆 Elite Champion',
+    prize: null,
+    emoji: '🟠',
+  },
+  {
+    key: 'pro',
+    tierIndex: 4,
+    difficulty: 'expert',
+    displayName: 'Pro Level',
+    badge: '👑 Sudoku Legend',
+    prize: null,
+    emoji: '🔴',
+  },
+];

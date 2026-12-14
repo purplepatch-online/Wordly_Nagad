@@ -1,0 +1,243 @@
+{% extends 'Layout_main.html' %}
+{% block content %}
+    <!-- Page Header -->
+    <div class="d-md-flex d-block align-items-center justify-content-between my-4 page-header-breadcrumb">
+        <h1 class="page-title fw-semibold fs-18 mb-0">Player Information</h1>
+    </div>
+    <!-- Page Header Close -->
+
+
+    <!-- Start:: row-2 -->
+    <div class="row">
+        <div class="col-xl-12">
+            <!-- Filters -->
+            <form action="" method="get" class="row g-3 align-items-center">
+                <div class="col-auto">
+                    <label for="start_date" class="form-label">From Date:</label>
+                    <input type="date" id="start_date" name="start_date" class="form-control">
+                </div>
+                <div class="col-auto">
+                    <label for="end_date" class="form-label">To Date:</label>
+                    <input type="date" id="end_date" name="end_date" class="form-control">
+                </div>
+                <div class="col-auto">
+                    <label for="event_id" class="form-label">Event:</label>
+                    <select id="event_id" name="event_id" class="form-select">
+                        <option value="">All Event</option>
+                        {% for event in events %}
+                            <option value="{{ event.id }}">{{ event.events }}
+                            </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <div class="col-auto d-flex ms-auto">
+                    <button type="button" onclick="filter()" class="btn btn-primary">Apply Filters</button>
+                </div>
+            </form>
+            <br>
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="card custom-card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                Player Information
+                            </div>
+                        </div>
+                        <div class="card-body table-responsive">
+                            <table id="playerDataTable" class="table table-bordered text-wrap  "
+                                   style="width:100%">
+                                <thead class="table-primary  mb-0 text-center">
+                                <tr>
+                                    <!--                                    Date, MSISDN, Round, Second, Score, winner count, Quiz segment-->
+                                    <th>Date</th>
+                                    <th>MSISDN</th>
+
+                                    <th>Prize Given</th>
+                                    <th>Prize Details</th>
+                                    <th>Prize Given Date</th>
+
+                                </tr>
+
+                                </thead>
+                                <tbody class="table-primary mb-0 text-center ">
+
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="detail_modal" tabindex="-1"
+         aria-labelledby="detail_modal" data-bs-keyboard="false"
+         aria-hidden="true">
+        <!-- Scrollable modal -->
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title" id="staticBackdropLabel3">Player Detail Log
+                    </h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="edit_modal" tabindex="-1"
+         aria-labelledby="edit_modal" data-bs-keyboard="false"
+         aria-hidden="true">
+        <!-- Scrollable modal -->
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title" id="staticBackdropLabel3">Followup Log
+                    </h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+
+
+
+{% block js %}
+    <!-- JavaScript to handle the click event and open the modal -->
+
+    <script>
+        $('#start_date').val(new Date().toISOString().slice(0, 10))
+        $('#end_date').val(new Date().toISOString().slice(0, 10))
+
+        let ajax_url = "{% url 'winner-api' %}";
+        let table = $('#playerDataTable').DataTable({
+            dom: 'Bfrtip',
+            buttons: [
+                'excel'
+            ],
+            ajax: {
+                url: ajax_url,
+                type: 'GET',
+                dataSrc:  function(response) {
+            // Filter out records where isPrizeGiven is false
+            return response.filter(function(record) {
+                return record.isPrizeGiven === true;
+            });
+        },
+            },
+            columns: [
+                {data: "date"},
+                {data: "msisdn",
+                 "mRender": function (data, type, full) {
+                        return `<div> <a aria-label="anchor"
+                                                        data-url="/report/playerDetail/${data}/"
+                                                        class="openPlayerModalBtn">${data}</a></div>`
+                    }
+
+                },
+
+                {data: "isPrizeGiven"},
+                {data: "prizeDetails"},
+                {data: "prizeGivenDate"},
+
+            ],
+
+        });
+
+        $('html').on('click', '.openPlayerModalBtn', function () {
+            console.log('edit');
+            $('#detail_modal').modal('show');
+            let url = $(this).attr('data-url');
+
+            // Clear previous content before loading new data
+            $('#detail_modal').find('.modal-body').empty();
+
+            // Load data from the API endpoint
+            $('#detail_modal').find('.modal-body').load(url, function () {
+            });
+        });
+
+
+        $('html').on('click', '.openModalBtn', function () {
+            console.log('edit')
+            $('#edit_modal').modal('show');
+            let url = $(this).attr('data-url')
+            $('#edit_modal').find('.modal-body').load(url, function () {
+                prize_given_show_hide()
+            });
+        });
+
+        $(".modal").draggable({
+            handle: ".modal-content"
+        });
+
+        $('html').on('change', '[name="status"]', function () {
+            prize_given_show_hide()
+        })
+
+        function prize_given_show_hide() {
+            let status = $('#edit_modal').find('[name="status"]').val()
+            if (status == 2) {
+                $('.prize_given').show()
+                $('#div_id_message').hide()
+            } else {
+                $('.prize_given').hide()
+                $('#div_id_message').show()
+            }
+        }
+
+        $('html').on('submit', '#tag_form', function (e) {
+            e.preventDefault()
+            let formData = $(this).serializeArray()
+            console.log($(this).serializeArray())
+            formData = objectifyForm(formData)
+            console.log(formData)
+            axios.defaults.xsrfHeaderName = "X-CSRFTOKEN";
+            axios.defaults.xsrfCookieName = "csrftoken";
+            const config = {
+                headers: {
+                    'content-type': 'multipart/form-data'
+                }
+            }
+
+            axios.put(`/api/v1/winner_api/${formData.id}/`, formData)
+                .then(function (response) {
+                    console.log(response);
+                    {#table.ajax.reload();#}
+                    $('#edit_modal').find('[aria-label="Close"]').click()
+                })
+                .catch(function (error) {
+                    console.log(error.response.data);
+                    let errors = error.response.data;
+                    Object.entries(errors).forEach(function (item) {
+                        $(`[name="${item[0]}"]`).closest('.mb-3').append(`<span class="question-form-error text-bg-danger">${item[1]}</span>`)
+                    })
+
+                });
+        })
+
+
+        function filter() {
+            let start_date = $('#start_date').val()
+            let end_date = $('#end_date').val()
+            let event_id = $('#event_id').val()
+            let url = ajax_url + `?start_date=${start_date}&end_date=${end_date}&event_id=${event_id}`
+            table.ajax.url(url).load()
+            // table.load()
+        }
+
+        filter()
+    </script>
+{% endblock %}

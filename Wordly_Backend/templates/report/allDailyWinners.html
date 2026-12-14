@@ -1,0 +1,262 @@
+{% extends 'Layout_main.html' %}
+
+{% block css %}
+{% endblock css %}
+
+{% block content %}
+    <!-- Page Header -->
+    <div class="d-md-flex d-block align-items-center justify-content-between my-4 page-header-breadcrumb">
+        <h1 class="page-title fw-semibold fs-18 mb-0">Daily Winner Data</h1>
+    </div>
+    <!-- Page Header Close -->
+
+    <!-- Start:: row-2 -->
+    <div class="row">
+        <div class="col-xl-12">
+            <!-- Filters -->
+            <form action="" method="get" class="row g-3 align-items-center">
+                <div class="col-auto">
+                    <label for="sdate" class="form-label">From Date:</label>
+                    <input type="date" id="sdate" name="sdate" class="form-control" value="{% now "Y-m-d" %}">
+                </div>
+                <div class="col-auto">
+                    <label for="edate" class="form-label">To Date:</label>
+                    <input type="date" id="edate" name="edate" class="form-control" value="{% now "Y-m-d" %}">
+                </div>
+                <div class="col-auto">
+                    <label for="event_id" class="form-label">Sub Type:</label>
+                    <select id="event_id" name="event_id" class="form-control">
+                        <option value="">All</option>
+                        <option value="34">Quiz protidin</option>
+                        <option value="75">Sports Quiz</option>
+                        <option value="149">BCS প্রস্তুতি</option>
+                        <option value="150">Tournament</option>
+                    </select>
+                </div>
+                <div class="col-auto">
+                    <label for="serviceType" class="form-label">Portal</label>
+                    <select id="serviceType" name="serviceType" class="form-control">
+{#                        <option value="">All</option>#}
+                        <option value="Daily">Quizard</option>
+                        <option value="Wordly">Wordly</option>
+                    </select>
+                </div>
+                <div class="col-auto d-flex ms-auto">
+                    <button aria-label="anchor"
+                            data-url="{% url 'allDailyWinnerSummary' %}"
+                            class="btn btn-primary me-2 summeryBtn">View Summery
+                    </button>
+                    <button type="button" onclick="filter()" class="btn btn-primary">Apply Filters</button>
+                </div>
+            </form>
+
+            <br>
+
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="card custom-card">
+                        <div class="card-header">
+                            <div class="card-title">All Daily Disbursement Data</div>
+                        </div>
+                        <div class="card-body table-responsive">
+                            <table id="DailyWinnerTable" class="table table-bordered text-nowrap" style="width:100%">
+                                <thead class="table-primary mb-0 text-center">
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Date</th>
+                                    <th>MSISDN</th>
+                                    <th>Score</th>
+                                    <th>Time Taken</th>
+                                    <th>Payer</th>
+                                    <th>Payment Status</th>
+                                    <th>Service Type</th>
+                                    <th>Event Id</th>
+                                    <th>Win Amount</th>
+                                </tr>
+                                </thead>
+                                <tbody class="table-primary fs-6 mb-0 text-center fw-semibold">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals for additional logs -->
+    <div class="modal fade" id="detail_modal" tabindex="-1" aria-labelledby="detail_modal" data-bs-keyboard="false"
+         aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title" id="staticBackdropLabel3">Player Payment Log</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="edit_modal" tabindex="-1" aria-labelledby="edit_modal" data-bs-keyboard="false"
+         aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title" id="staticBackdropLabel3">Followup Log</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="create_modal" tabindex="-1"
+         aria-labelledby="create_modal" data-bs-keyboard="false"
+         aria-hidden="true">
+        <!-- Scrollable modal -->
+        <div class="modal-dialog modal-fullscreen">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title" id="exampleModalFullscreenLabel">View Summery
+                    </h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+
+
+
+
+{% block js %}
+
+    <script>
+        $('.summeryBtn').on('click', function (e) {
+            e.preventDefault();
+            $('#create_modal').modal('show');
+            let url = $(this).attr('data-url');
+
+            // Ensure the table is initialized after the modal content is fully loaded
+            $('#create_modal').find('.modal-body').load(url, function () {
+                DailyWinnerTableSum(); // Initialize the summary table after modal content is loaded
+            });
+        });
+
+        $('#s_date').val(new Date().toISOString().slice(0, 10));
+        $('#e_date').val(new Date().toISOString().slice(0, 10));
+
+        $('#sdate').val(new Date().toISOString().slice(0, 10));
+        $('#edate').val(new Date().toISOString().slice(0, 10));
+
+        {#var DailyWinnerTableSum;#}
+        let ajaxUrl = "{% url 'allDailyWinnersApi' %}";
+        {#const ajaxUrl = "/api/v1/daily_winners";#}
+        {#const ajaxUrl2 = "/api/v1/daily_winner_summery";#}
+        const ajaxUrl2 = "{% url 'allDailyWinnerSummaryApi' %}";
+        let table = $('#DailyWinnerTable').DataTable({
+            order: [[1, 'asc']],
+            dom: 'Bfrtip',
+            buttons: ['excel'],
+            scrollX: true,
+            ajax: {
+                url: ajaxUrl,
+                type: 'GET',
+                dataSrc: "",
+            },
+            columns: [
+                {data: "rank", title: "Rank"},
+                {data: "date", title: "Date"},
+                {data: "msisdn", title: "User"},
+                {data: "score", title: "Score"},
+                {data: "time_taken", title: "Time Taken"},
+                {data: "payer", title: "Payer"},
+                {data: "paymentStatus", title: "Payment Status"},
+                {data: "serviceType", title: "Service Type"},
+                {data: "event_id", title: "Event Id"},
+                {data: "winAmount", title: "Win Amount"},
+            ],
+        });
+
+        function filter() {
+            let sdate = $('#sdate').val();
+            let edate = $('#edate').val();
+            let serviceType = $('#serviceType').val();
+            let event_id = $('#event_id').val();
+            {#let portal = $('#portal').val();#}
+
+            if (sdate && edate) {
+                let url = `${ajaxUrl}?sdate=${sdate}&edate=${edate}&serviceType=${serviceType}&event_id=${event_id}`;
+
+                // Update table data
+                table.ajax.url(url).load();
+
+                // Fetch data for the graph
+                axios.get(url)
+                    .then(function (response) {
+                        let data = response.data;
+                        graph_api(data);
+                        $('#session-users').closest('.col-xl-12').show();
+                    })
+                    .catch(function (error) {
+                        console.error('Error fetching API data:', error);
+                    });
+            } else {
+                $('#session-users').closest('.col-xl-12').hide();
+            }
+        }
+
+
+        filter();
+
+
+        var tableTwo;
+
+
+        function DailyWinnerTableSum() {
+            let sdate = $('#from_date').val();
+            let edate = $('#to_date').val();
+            tableTwo = $('#DailyWinnerTableSum').DataTable({
+                order: [[0, 'asc']],
+                dom: 'Bfrtip',
+                buttons: ['excel'],
+                scrollX: true,
+                ajax: {
+                    url: ajaxUrl2 + `?sdate=${sdate}&edate=${edate}`,
+                    type: 'GET',
+                    dataSrc: "",
+                },
+                columns: [
+                    {data: "serviceType", title: "Service"},
+                    {data: "msisdn", title: "MSISDN"},
+                    {data: "winCount", title: "Win Count"},
+                    {data: "winAmount", title: "Win Amount"},
+                    {data: "payer", title: "Payer"},
+                    {data: "totalScore", title: "Total Score"},
+                    {data: "totalTime", title: "Total Time"},
+                ],
+
+            });
+        }
+
+
+        function allDailyWinnerSum() {
+            console.log("tableTwo initialized:", tableTwo);
+            let sdate = $('#from_date').val();
+            let edate = $('#to_date').val();
+            let typeService = $('#typeSub').val();
+            let maxWins = $('#maxWins').val();
+            let urlTwo = ajaxUrl2 + `?sdate=${sdate}&edate=${edate}&typeService=${typeService}&maxWins=${maxWins}`;
+            tableTwo.ajax.url(urlTwo).load();
+        }
+
+    </script>
+{% endblock %}
+
+

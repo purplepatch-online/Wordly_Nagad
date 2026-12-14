@@ -1,0 +1,19 @@
+.promotionalBanner{
+  width: 100%;
+  padding: 0px 16px 32px;
+}
+
+.bannerButton {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  line-height: 0;
+}
+
+.promotionalBanner img{
+  width: 100%;
+  border-radius: var(--radius-sm);
+}

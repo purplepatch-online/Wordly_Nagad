@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en" dir="ltr" data-nav-layout="vertical" data-theme-mode="light" data-header-styles="light"
+      data-menu-styles="dark" data-toggled="close">
+
+<head>
+
+    <!-- Meta Data -->
+    <meta charset="UTF-8">
+    <meta name='viewport' content='width=device-width, initial-scale=1.0, user-scalable=no'>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title> VAS | CMS & CRM </title>
+    <meta name="Description" content="Bootstrap Responsive Admin Web Dashboard HTML5 Template">
+    <meta name="Author" content="Spruko Technologies Private Limited">
+    <meta name="keywords"
+          content="admin,admin dashboard,admin panel,admin template,bootstrap,clean,dashboard,flat,jquery,modern,responsive,premium admin templates,responsive admin,ui,ui kit.">
+
+
+    <!-- Favicon -->
+    <link rel="icon" href="{% static 'assets/images/brand-logos/favicon.ico' %}" type="image/x-icon">
+
+    <!-- Choices JS -->
+    <script src="{% static 'assets/libs/choices.js/public/assets/scripts/choices.min.js' %}"></script>
+
+    <!-- Main Theme Js -->
+    <script src="{% static 'assets/js/main.js' %}"></script>
+
+    <!-- Bootstrap Css -->
+    <link id="style" href="{% static 'assets/libs/bootstrap/css/bootstrap.min.css' %}" rel="stylesheet">
+
+    <!-- Style Css -->
+    <link href="{% static 'assets/css/styles.min.css' %}" rel="stylesheet">
+    <link href="{% static 'assets/css/arya_customized_style.css' %}" rel="stylesheet">
+
+    <!-- Icons Css -->
+    <link href="{% static 'assets/css/icons.css' %}" rel="stylesheet">
+
+    <!-- Node Waves Css -->
+    <link href="{% static 'assets/libs/node-waves/waves.min.css' %}" rel="stylesheet">
+
+    <!-- Simplebar Css -->
+    <link href="{% static 'assets/libs/simplebar/simplebar.min.css' %}" rel="stylesheet">
+
+    <!-- Color Picker Css -->
+    <link rel="stylesheet" href="{% static 'assets/libs/flatpickr/flatpickr.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/libs/@simonwep/pickr/themes/nano.min.css' %}">
+
+    <!-- Choices Css -->
+    <link rel="stylesheet" href="{% static 'assets/libs/choices.js/public/assets/styles/choices.min.css' %}">
+
+
+    <link rel="stylesheet" href="https://cdn.datatables.net/1.12.1/css/dataTables.bootstrap5.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.3.0/css/responsive.bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.2.3/css/buttons.bootstrap5.min.css">
+    {#    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.1.3/dist/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">#}
+
+
+    <!--    upload links-->
+
+    <!-- Prism CSS -->
+    <link rel="stylesheet" href="{% static 'assets/libs/prismjs/themes/prism-coy.min.css' %}">
+
+    <link rel="stylesheet" href="{% static 'assets/libs/filepond/filepond.min.css' %}">
+    <link rel="stylesheet"
+          href="{% static 'assets/libs/filepond-plugin-image-preview/filepond-plugin-image-preview.min.css' %}">
+    <link rel="stylesheet"
+          href="{% static 'assets/libs/filepond-plugin-image-edit/filepond-plugin-image-edit.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/libs/dropzone/dropzone.css' %}">
+
+
+    <!-- Sweetalerts CSS -->
+    <link rel="stylesheet" href="{% static 'assets/libs/sweetalert2/sweetalert2.min.css' %}">
+
+
+    <!-- jQuery (necessary for Bootstrap's JavaScript plugins) -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
+
+    <link rel="stylesheet" href="{% static 'assets/libs/swiper/swiper-bundle.min.css' %}">
+
+    <!-- FlatPickr CSS -->
+    <link rel="stylesheet" href="{% static 'assets/libs/flatpickr/flatpickr.min.css' %}">
+    <link rel="stylesheet" href="{% static 'assets/libs/apexcharts/apexcharts.css' %}">
+
+    {#    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.4/css/bootstrap.min.css">#}
+
+    {% block css %}{% endblock %}
+
+</head>
+
+<body>
+
+<!-- Start Switcher -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="switcher-canvas" aria-labelledby="offcanvasRightLabel">
+    <div class="offcanvas-header border-bottom">
+        <h5 class="offcanvas-title text-default" id="offcanvasRightLabel">Switcher</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+        <nav class="border-bottom border-block-end-dashed">
+            <div class="nav nav-tabs nav-justified" id="switcher-main-tab" role="tablist">
+                <button class="nav-link active" id="switcher-home-tab" data-bs-toggle="tab"
+                        data-bs-target="#switcher-home"
+                        type="button" role="tab" aria-controls="switcher-home" aria-selected="true">Theme Styles
+                </button>
+                <button class="nav-link" id="switcher-profile-tab" data-bs-toggle="tab"
+                        data-bs-target="#switcher-profile"
+                        type="button" role="tab" aria-controls="switcher-profile" aria-selected="false">Theme Colors
+                </button>
+            </div>
+        </nav>
+        <div class="tab-content" id="nav-tabContent">
+            <div class="tab-pane fade show active border-0" id="switcher-home" role="tabpanel"
+                 aria-labelledby="switcher-home-tab"
+                 tabindex="0">
+                <div class="">
+                    <p class="switcher-style-head">Theme Color Mode:</p>
+                    <div class="row switcher-style gx-0">
+                        <div class="col-4">
+                            <div class="form-check switch-select">
+                                <label class="form-check-label" for="switcher-light-theme">
+                                    Light
+                                </label>
+                                <input class="form-check-input" type="radio" name="theme-style"
+                                       id="switcher-light-theme"
+                                       checked>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="form-check switch-select">
+                                <label class="form-check-label" for="switcher-dark-theme">
+                                    Dark
+                                </label>
+                                <input class="form-check-input" type="radio" name="theme-style"
+                                       id="switcher-dark-theme">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="">
+                    <p class="switcher-style-head">Directions:</p>
+                    <div class="row switcher-style gx-0">
+                        <div class="col-4">
+                            <div class="form-check switch-select">
+                                <label class="form-check-label" for="switcher-ltr">
+                                    LTR
+                                </label>
+                                <input class="form-check-input" type="radio" name="direction" id="switcher-ltr" checked>
+                            </div>
+                        </div>
+                        {#                        <div class="col-4">#}
+                        {#                            <div class="form-check switch-select">#}
+                        {#                                <label class="form-check-label" for="switcher-rtl">#}
+                        {#                                    RTL#}
+                        {#                                </label>#}
+                        {#                                <input class="form-check-input" type="radio" name="direction" id="switcher-rtl">#}
+                        {#                            </div>#}
+                        {#                        </div>#}
+                    </div>
+                </div>
+                <div class="">
+                    <p class="switcher-style-head">Navigation Styles:</p>
+                    <div class="row switcher-style gx-0">
+                        <div class="col-4">
+                            <div class="form-check switch-select">
+                                <label class="form-check-label" for="switcher-vertical">
+                                    Vertical
+                                </label>
+                                <input class="form-check-input" type="radio" name="navigation-style"
+                                       id="switcher-vertical"
+                                >
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="form-check switch-select">
+                                <label class="form-check-label" for="switcher-horizontal">
+                                    Horizontal
+                                </label>
+                                <input class="form-check-input" type="radio" name="navigation-style"
+                                       id="switcher-horizontal" checked>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="navigation-menu-styles">
+                    <p class="switcher-style-head">Vertical & Horizontal Menu Styles:</p>
+                    <div class="row switcher-style gx-0 pb-2 gy-2">
+                        <div class="col-4">
+                            <div class="form-check switch-select">
+                                <label class="form-check-label" for="switcher-menu-click">
+                                    Menu Click
+                                </label>
+                                <input class="form-check-input" type="radio" name="navigation-menu-styles"
+                                       id="switcher-menu-click">
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="form-check switch-select">
+                                <label class="form-check-label" for="switcher-menu-hover">
+                                    Menu Hover
+                                </label>
+                                <input class="form-check-input" type="radio" name="navigation-menu-styles"
+                                       id="switcher-menu-hover" checked>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="form-check switch-select">
+                                <label class="form-check-label" for="switcher-icon-click">
+                                    Icon Click
+                                </label>
+                                <input class="form-check-input" type="radio" name="navigation-menu-styles"
+                                       id="switcher-icon-click">
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="form-check switch-select">
+                                <label class="form-check-label" for="switcher-icon-hover">
+                                    Icon Hover
+                                </label>
+                                <input class="form-check-input" type="radio" name="navigation-menu-styles"
+                                       id="switcher-icon-hover">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sidemenu-layout-styles">
+                    <p class="switcher-style-head">Sidemenu Layout Styles:</p>
+                    <div class="row switcher-style gx-0 pb-2 gy-2">
+                        <div class="col-sm-6">
+                            <div class="form-check switch-select">
+                                <label class="form-check-label" for="switcher-default-menu">
+                                    Default Menu
+                                </label>
+                                <input class="form-check-input" type="radio" name="sidemenu-layout-styles"
+                                       id="switcher-default-menu">
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-check switch-select">
+                                <label class="form-check-label" for="switcher-closed-menu">
+                                    Closed Menu
+                                </label>
+                                <input class="form-check-input" type="radio" name="sidemenu-layout-styles"
+                                       id="switcher-closed-menu">
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-check switch-select">
+                                <label class="form-check-label" for="switcher-icontext-menu">
+                                    Icon Text
+                                </label>
+                                <input class="form-check-input" type="radio" name="sidemenu-layout-styles"
+                                       id="switcher-icontext-menu">
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-check switch-select">
+                                <label class="form-check-label" for="switcher-icon-overlay">
+                                    Icon Overlay
+                                </label>
+                                <input class="form-check-input" type="radio" name="sidemenu-layout-styles"
+                                       id="switcher-icon-overlay">
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-check switch-select">
+                                <label class="form-check-label" for="switcher-detached">
+                                    Detached
+                                </label>
+                                <input class="form-check-input" type="radio" name="sidemenu-layout-styles"
+                                       id="switcher-detached">
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-check switch-select">
+                                <label class="form-check-label" for="switcher-double-menu">
+                                    Double Menu
+                                </label>
+                                <input class="form-check-input" type="radio" name="sidemenu-layout-styles"
+                                       id="switcher-double-menu">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="">
+                    <p class="switcher-style-head">Page Styles:</p>
+                    <div class="row switcher-style gx-0">
+                        <div class="col-4">
+                            <div class="form-check switch-select">
+                                <label class="form-check-label" for="switcher-regular">
+                                    Regular
+                                </label>
+                                <input class="form-check-input" type="radio" name="page-styles" id="switcher-regular"
+                                >
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="form-check switch-select">
+                                <label class="form-check-label" for="switcher-classic">
+                                    Classic
+                                </label>
+                                <input class="form-check-input" type="radio" name="page-styles" id="switcher-classic">
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="form-check switch-select">
+                                <label class="form-check-label" for="switcher-modern">
+                                    Modern
+                                </label>
+                                <input class="form-check-input" type="radio" name="page-styles" id="switcher-modern"
+                                       checked>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="">
+                    <p class="switcher-style-head">Layout Width Styles:</p>
+                    <div class="row switcher-style gx-0">
+                        <div class="col-4">
+                            <div class="form-check switch-select">
+                                <label class="form-check-label" for="switcher-full-width">
+                                    Full Width
+                                </label>
+                                <input class="form-check-input" type="radio" name="layout-width"
+                                       id="switcher-full-width"
+                                       checked>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="form-check switch-select">
+                                <label class="form-check-label" for="switcher-boxed">
+                                    Boxed
+                                </label>
+                                <input class="form-check-input" type="radio" name="layout-width" id="switcher-boxed">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="">
+                    <p class="switcher-style-head">Menu Positions:</p>
+                    <div class="row switcher-style gx-0">
+                        <div class="col-4">
+                            <div class="form-check switch-select">
+                                <label class="form-check-label" for="switcher-menu-fixed">
+                                    Fixed
+                                </label>
+                                <input class="form-check-input" type="radio" name="menu-positions"
+                                       id="switcher-menu-fixed"
+                                       checked>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="form-check switch-select">
+                                <label class="form-check-label" for="switcher-menu-scroll">
+                                    Scrollable
+                                </label>
+                                <input class="form-check-input" type="radio" name="menu-positions"
+                                       id="switcher-menu-scroll">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="">
+                    <p class="switcher-style-head">Header Positions:</p>
+                    <div class="row switcher-style gx-0">
+                        <div class="col-4">
+                            <div class="form-check switch-select">
+                                <label class="form-check-label" for="switcher-header-fixed">
+                                    Fixed
+                                </label>
+                                <input class="form-check-input" type="radio" name="header-positions"
+                                       id="switcher-header-fixed" checked>
+                            </div>
+                        </div>
+                        <div class="col-4">
+                            <div class="form-check switch-select">
+                                <label class="form-check-label" for="switcher-header-scroll">
+                                    Scrollable
+                                </label>
+                                <input class="form-check-input" type="radio" name="header-positions"
+                                       id="switcher-header-scroll">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="tab-pane fade border-0" id="switcher-profile" role="tabpanel"
+                 aria-labelledby="switcher-profile-tab" tabindex="0">
+                <div>
+                    <div class="theme-colors">
+                        <p class="switcher-style-head">Menu Colors:</p>
+                        <div class="d-flex switcher-style pb-2">
+                            <div class="form-check switch-select me-3">
+                                <input class="form-check-input color-input color-white" data-bs-toggle="tooltip"
+                                       data-bs-placement="top" title="Light Menu" type="radio" name="menu-colors"
+                                       id="switcher-menu-light">
+                            </div>
+                            <div class="form-check switch-select me-3">
+                                <input class="form-check-input color-input color-dark" data-bs-toggle="tooltip"
+                                       data-bs-placement="top" title="Dark Menu" type="radio" name="menu-colors"
+                                       id="switcher-menu-dark" checked>
+                            </div>
+                            <div class="form-check switch-select me-3">
+                                <input class="form-check-input color-input color-primary" data-bs-toggle="tooltip"
+                                       data-bs-placement="top" title="Color Menu" type="radio" name="menu-colors"
+                                       id="switcher-menu-primary">
+                            </div>
+                            <div class="form-check switch-select me-3">
+                                <input class="form-check-input color-input color-gradient" data-bs-toggle="tooltip"
+                                       data-bs-placement="top" title="Gradient Menu" type="radio" name="menu-colors"
+                                       id="switcher-menu-gradient">
+                            </div>
+                            <div class="form-check switch-select me-3">
+                                <input class="form-check-input color-input color-transparent"
+                                       data-bs-toggle="tooltip" data-bs-placement="top" title="Transparent Menu"
+                                       type="radio" name="menu-colors" id="switcher-menu-transparent">
+                            </div>
+                        </div>
+                        <div class="px-4 pb-3 text-muted fs-11">Note:If you want to change color Menu dynamically change
+                            from below Theme Primary color picker
+                        </div>
+                    </div>
+                    <div class="theme-colors">
+                        <p class="switcher-style-head">Header Colors:</p>
+                        <div class="d-flex switcher-style pb-2">
+                            <div class="form-check switch-select me-3">
+                                <input class="form-check-input color-input color-white" data-bs-toggle="tooltip"
+                                       data-bs-placement="top" title="Light Header" type="radio" name="header-colors"
+                                       id="switcher-header-light">
+                            </div>
+                            <div class="form-check switch-select me-3">
+                                <input class="form-check-input color-input color-dark" data-bs-toggle="tooltip"
+                                       data-bs-placement="top" title="Dark Header" type="radio" name="header-colors"
+                                       id="switcher-header-dark">
+                            </div>
+                            <div class="form-check switch-select me-3">
+                                <input class="form-check-input color-input color-primary" data-bs-toggle="tooltip"
+                                       data-bs-placement="top" title="Color Header" type="radio" name="header-colors"
+                                       id="switcher-header-primary">
+                            </div>
+                            <div class="form-check switch-select me-3">
+                                <input class="form-check-input color-input color-gradient" data-bs-toggle="tooltip"
+                                       data-bs-placement="top" title="Gradient Header" type="radio" name="header-colors"
+                                       id="switcher-header-gradient" checked>
+                            </div>
+                            <div class="form-check switch-select me-3">
+                                <input class="form-check-input color-input color-transparent" data-bs-toggle="tooltip"
+                                       data-bs-placement="top" title="Transparent Header" type="radio"
+                                       name="header-colors"
+                                       id="switcher-header-transparent">
+                            </div>
+                        </div>
+                        <div class="px-4 pb-3 text-muted fs-11">Note:If you want to change color Header dynamically
+                            change from below Theme Primary color picker
+                        </div>
+                    </div>
+                    <div class="theme-colors">
+                        <p class="switcher-style-head">Theme Primary:</p>
+                        <div class="d-flex flex-wrap align-items-center switcher-style">
+                            <div class="form-check switch-select me-3">
+                                <input class="form-check-input color-input color-primary-1" type="radio"
+                                       name="theme-primary" id="switcher-primary">
+                            </div>
+                            <div class="form-check switch-select me-3">
+                                <input class="form-check-input color-input color-primary-2" type="radio"
+                                       name="theme-primary" id="switcher-primary1">
+                            </div>
+                            <div class="form-check switch-select me-3">
+                                <input class="form-check-input color-input color-primary-3" type="radio"
+                                       name="theme-primary"
+                                       id="switcher-primary2">
+                            </div>
+                            <div class="form-check switch-select me-3">
+                                <input class="form-check-input color-input color-primary-4" type="radio"
+                                       name="theme-primary"
+                                       id="switcher-primary3">
+                            </div>
+                            <div class="form-check switch-select me-3">
+                                <input class="form-check-input color-input color-primary-5" type="radio"
+                                       name="theme-primary"
+                                       id="switcher-primary4">
+                            </div>
+                            <div class="form-check switch-select ps-0 mt-1 color-primary-light">
+                                <div class="theme-container-primary"></div>
+                                <div class="pickr-container-primary"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="theme-colors">
+                        <p class="switcher-style-head">Theme Background:</p>
+                        <div class="d-flex flex-wrap align-items-center switcher-style">
+                            <div class="form-check switch-select me-3">
+                                <input class="form-check-input color-input color-bg-1" type="radio"
+                                       name="theme-background" id="switcher-background">
+                            </div>
+                            <div class="form-check switch-select me-3">
+                                <input class="form-check-input color-input color-bg-2" type="radio"
+                                       name="theme-background" id="switcher-background1">
+                            </div>
+                            <div class="form-check switch-select me-3">
+                                <input class="form-check-input color-input color-bg-3" type="radio"
+                                       name="theme-background"
+                                       id="switcher-background2">
+                            </div>
+                            <div class="form-check switch-select me-3">
+                                <input class="form-check-input color-input color-bg-4" type="radio"
+                                       name="theme-background" id="switcher-background3">
+                            </div>
+                            <div class="form-check switch-select me-3">
+                                <input class="form-check-input color-input color-bg-5" type="radio"
+                                       name="theme-background" id="switcher-background4">
+                            </div>
+                            <div class="form-check switch-select ps-0 mt-1 tooltip-static-demo color-bg-transparent">
+                                <div class="theme-container-background"></div>
+                                <div class="pickr-container-background"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="menu-image mb-3">
+                        <p class="switcher-style-head">Menu With Background Image:</p>
+                        <div class="d-flex flex-wrap align-items-center switcher-style">
+                            <div class="form-check switch-select m-2">
+                                <input class="form-check-input bgimage-input bg-img1" type="radio"
+                                       name="theme-background" id="switcher-bg-img">
+                            </div>
+                            <div class="form-check switch-select m-2">
+                                <input class="form-check-input bgimage-input bg-img2" type="radio"
+                                       name="theme-background" id="switcher-bg-img1">
+                            </div>
+                            <div class="form-check switch-select m-2">
+                                <input class="form-check-input bgimage-input bg-img3" type="radio"
+                                       name="theme-background"
+                                       id="switcher-bg-img2">
+                            </div>
+                            <div class="form-check switch-select m-2">
+                                <input class="form-check-input bgimage-input bg-img4" type="radio"
+                                       name="theme-background" id="switcher-bg-img3">
+                            </div>
+                            <div class="form-check switch-select m-2">
+                                <input class="form-check-input bgimage-input bg-img5" type="radio"
+                                       name="theme-background" id="switcher-bg-img4">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="canvas-footer d-grid">
+                <a href="javascript:void(0);" id="reset-all" class="btn btn-danger m-1">Reset</a>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- End Switcher -->
+
+<div class="page">
+    <!-- app-header -->
+    <header class="app-header">
+
+        <!-- Start::main-header-container -->
+        <div class="main-header-container container-fluid">
+
+            <!-- Start::header-content-left -->
+            <div class="header-content-left">
+
+                <!-- Start::header-element -->
+                <div class="header-element">
+                    <div class="horizontal-logo">
+                        <a href="/" class="header-logo">
+                            <img src="{% static 'assets/images/brand-logos/enX.png' %}" alt="logo"
+                                 class="desktop-logo">
+                            <img src="{% static 'assets/images/brand-logos/enX.png' %}" alt="logo"
+                                 class="toggle-logo">
+                            <img src="{% static 'assets/images/brand-logos/enX.png' %}" alt="logo"
+                                 class="desktop-dark">
+                            <img src="{% static 'assets/images/brand-logos/enX.png' %}" alt="logo"
+                                 class="toggle-dark">
+                        </a>
+                    </div>
+                </div>
+                <!-- End::header-element -->
+
+                <!-- Start::header-element -->
+                <div class="header-element">
+                    <!-- Start::header-link -->
+                    <a aria-label="Hide Sidebar"
+                       class="sidemenu-toggle header-link animated-arrow hor-toggle horizontal-navtoggle"
+                       data-bs-toggle="sidebar" href="javascript:void(0);"><span></span></a>
+                    <!-- End::header-link -->
+                </div>
+                <!-- End::header-element -->
+
+            </div>
+            <!-- End::header-content-left -->
+
+            <!-- Start::header-content-right -->
+            <div class="header-content-right">
+
+                <!-- Start::header-element -->
+
+                <!-- End::header-element -->
+
+                <!-- Start::header-element -->
+
+                <!-- End::header-element -->
+
+                <!-- Start::header-element -->
+
+                <!-- End::header-element -->
+
+                <!-- Start::header-element -->
+
+                <!-- End::header-element -->
+
+                <!-- Start::header-element -->
+
+                <!-- End::header-element -->
+
+                <!-- Start::header-element -->
+
+                <!-- End::header-element -->
+
+                <!-- Start::header-element -->
+
+                <!-- End::header-element -->
+
+                <!-- Start::header-element -->
+                <div class="header-element">
+                    <!-- Start::header-link|dropdown-toggle -->
+                    {% if request.user.is_authenticated %}
+                        <a href="#" class="header-link dropdown-toggle" id="mainHeaderProfile" data-bs-toggle="dropdown"
+                           data-bs-auto-close="outside" aria-expanded="false">
+                            <div class="d-flex align-items-center">
+                                <div class="me-sm-2 me-0">
+                                    <img src="{% static 'assets/images/faces/9.png' %}" alt="img" width="32" height="32"
+                                         class="rounded-circle">
+                                </div>
+                                <div class="d-sm-block d-none">
+                                    <p class="fw-semibold mb-0 lh-1">{{ request.user }}</p>
+                                    <span class="op-7 fw-normal d-block fs-11">{{ request.user.groups.first.name }}</span>
+                                </div>
+                            </div>
+                        </a>
+                        <!-- End::header-link|dropdown-toggle -->
+                        <ul class="main-header-dropdown dropdown-menu pt-0 overflow-hidden header-profile-dropdown dropdown-menu-end"
+                            aria-labelledby="mainHeaderProfile">
+                            <li><a class="dropdown-item d-flex" href="{% url 'cms_login' %}"><i
+                                    class="ti ti-logout fs-18 me-2 op-7"></i>Logout</a></li>
+                        </ul>
+                    {% else %}
+                        <a href="{% url 'cms_login' %}">Login</a>
+                    {% endif %}
+                </div>
+                <!-- End::header-element -->
+
+                <!-- Start::header-element -->
+                <div class="header-element">
+                    <!-- Start::header-link|switcher-icon -->
+                    <a href="#" class="header-link switcher-icon" data-bs-toggle="offcanvas"
+                       data-bs-target="#switcher-canvas">
+                        <i class="bx bx-cog header-link-icon"></i>
+                    </a>
+                    <!-- End::header-link|switcher-icon -->
+                </div>
+                <!-- End::header-element -->
+
+            </div>
+            <!-- End::header-content-right -->
+
+        </div>
+        <!-- End::main-header-container -->
+
+    </header>
+    <!-- /app-header -->
+    <!-- Start::app-sidebar -->
+    <aside class="app-sidebar sticky" id="sidebar">
+
+        <!-- Start::main-sidebar-header -->
+        <div class="main-sidebar-header">
+            <a href="/" class="header-logo">
+                <img src="{% static 'assets/images/brand-logos/enX.png' %}" alt="logo" class="desktop-logo">
+                <img src="{% static 'assets/images/brand-logos/enX.png' %}" alt="logo" class="toggle-logo">
+                <img src="{% static 'assets/images/brand-logos/enX.png' %}" alt="logo" class="desktop-dark">
+                <img src="{% static 'assets/images/brand-logos/enX.png' %}" alt="logo" class="toggle-dark">
+            </a>
+        </div>
+        <!-- End::main-sidebar-header -->
+
+        <!-- Start::main-sidebar -->
+        <div class="main-sidebar" id="sidebar-scroll">
+
+            <!-- Start::nav -->
+            <nav class="main-menu-container nav nav-pills flex-column">
+                <div class="slide-left" id="slide-left">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="#7b8191" width="24" height="24" viewBox="0 0 24 24">
+                        <path d="M13.293 6.293 7.586 12l5.707 5.707 1.414-1.414L10.414 12l4.293-4.293z"></path>
+                    </svg>
+                </div>
+                <ul class="main-menu">
+                    <!-- Start::slide__category -->
+                    <li class="slide__category"><span class="category-name">Main</span></li>
+                    <!-- End::slide__category -->
+
+
+                    <!-- Start::slide__category -->
+                    <li class="slide__category"><span class="category-name">Dashboard</span></li>
+                    <!-- End::slide__category -->
+
+                    <!-- Start::slide -->
+
+                    <li class="slide has-sub">
+                        <a href="javascript:void(0);" class="side-menu__item">
+                            <i class="bx bx-home side-menu__icon"></i>
+                            <span class="side-menu__label">Dashboard</span>
+                            <i class="fe fe-chevron-right side-menu__angle"></i>
+                        </a>
+                        <ul class="slide-menu child1">
+                            <li class="slide">
+                                <a href="/" class="side-menu__item">Dashboard-Basic</a>
+                            </li>
+
+                            <li class="slide">
+                                <a href="/home_analytics/" class="side-menu__item">Dashboard-Analytics</a>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <!-- End::slide -->
+
+
+                    <!-- Start::slide__category -->
+                    <li class="slide__category"><span class="category-name">Features</span></li>
+                    <!-- End::slide__category -->
+
+                    <!-- Start::slide -->
+                    {% if perms.cms.view_rules or perms.cms.view_category or perms.cms.view_weightage  or perms.cms.view_questions %}
+                        <li class="slide has-sub">
+                            <a href="javascript:void(0);" class="side-menu__item">
+                                <i class="bx bx-grid-alt side-menu__icon"></i>
+                                <span class="side-menu__label">Features</span>
+                                <i class="fe fe-chevron-right side-menu__angle"></i>
+                            </a>
+                            <ul class="slide-menu child1">
+                                {% if perms.cms.view_questions %}
+                                    <li class="slide">
+                                        <a href="/questions/" class="side-menu__item">Question Bank</a>
+                                    </li>
+                                {% endif %}
+
+
+                                {% if perms.cms.view_category %}
+                                    <li class="slide">
+                                        <a href="/category/" class="side-menu__item">Category</a>
+                                    </li>
+                                {% endif %}
+
+                                {% if perms.cms.view_weightage %}
+                                    <li class="slide">
+                                        <a href="/weightage/" class="side-menu__item">Weightage</a>
+                                    </li>
+                                {% endif %}
+                                <li class="slide">
+                                    <a href="https://tds.quizard.live/" class="side-menu__item"
+                                       target="_blank">EngageX</a>
+                                </li>
+                            </ul>
+                        </li>
+                    {% endif %}
+                    <!-- End::slide -->
+
+                    <!-- Start::slide -->
+                    {#                        <li class="slide has-sub">#}
+                    {#                            <a href="javascript:void(0);" class="side-menu__item">#}
+                    {#                                <i class="bx bx-grid-alt side-menu__icon"></i>#}
+                    {#                                <span class="side-menu__label">Word-Games</span>#}
+                    {#                                <i class="fe fe-chevron-right side-menu__angle"></i>#}
+                    {#                            </a>#}
+                    {#                            <ul class="slide-menu child1">#}
+                    {#                                    <li class="slide">#}
+                    {#                                        <a href="/word_list/" class="side-menu__item">Word-Bank</a>#}
+                    {#                                    </li>#}
+                    {#                            </ul>#}
+                    {#                        </li>#}
+
+                    <!-- End::slide -->
+
+                    {% if perms.cms.view_rules or perms.cms.view_category or perms.cms.view_weightage  or perms.cms.view_questions %}
+                        <li class="slide__category"><span class="category-name">Rules</span></li>
+                        <li class="slide has-sub">
+                            <a href="javascript:void(0);" class="side-menu__item">
+                                <i class="bx bx-gift side-menu__icon"></i>
+                                <span class="side-menu__label">Rules</span>
+                                <i class="fe fe-chevron-right side-menu__angle"></i>
+                            </a>
+                            <ul class="slide-menu child1">
+                                {% if perms.cms.view_rules %}
+                                    <li class="slide">
+                                        <a href="/rule_list/" class="side-menu__item">Event</a>
+                                    </li>
+                                {% endif %}
+
+                                <li class="slide">
+                                    <a href="/cat_rules_list/" class="side-menu__item">Category</a>
+                                </li>
+
+                                <li class="slide">
+                                    <a href="/quiz_rules/" class="side-menu__item">Quiz Rules</a>
+                                </li>
+                            </ul>
+                        </li>
+                    {% endif %}
+
+
+
+
+
+
+                    <!-- Start::slide__category -->
+                    {% if perms.report.view_player_fin or perms.report.view_winner or perms.report.view_activitylog or perms.quizapp.view_participantdetail or perms.subscription.view_subscriptions %}
+                        <li class="slide__category"><span class="category-name">Reports</span></li>
+                        <!-- End::slide__category -->
+
+                        <!-- Start::slide -->
+                        <li class="slide has-sub">
+                            <a href="javascript:void(0);" class="side-menu__item">
+                                <i class="bx bx-file-blank side-menu__icon"></i>
+                                <span class="side-menu__label">Reports</span>
+                                <i class="fe fe-chevron-right side-menu__angle"></i>
+                            </a>
+                            <ul class="slide-menu child1">
+                                <li class="slide">
+                                    <a href="{% url 'user_payment_history' %}" class="side-menu__item">User Payment History</a>
+                                </li>
+                                {% if perms.subscription.view_subscriptions %}
+                                    <li class="slide">
+                                        <a href="/report/revenue" class="side-menu__item">Revenue Report</a>
+                                    </li>
+                                {% endif %}
+                                <li class="slide">
+                                    <a href="/report/revenueGraphs" class="side-menu__item">Revenue Graph</a>
+                                </li>
+                                <li class="slide">
+                                    <a href="/report/newPostback" class="side-menu__item">New Camapign Report</a>
+                                </li>
+                                <li class="slide">
+                                    <a href="/report/campaignReport" class="side-menu__item">Camapign Report</a>
+                                </li>
+                                <li class="slide">
+                                    <a href="/report/revenueArpu" class="side-menu__item">Arpu Report</a>
+                                </li>
+                                <li class="slide">
+                                    <a href="{% url 'revenue-n-data' %}" class="side-menu__item">Revenue New Report</a>
+                                </li>
+                                <li class="slide">
+                                    <a href="{% url 'weekly-revenue-n-data' %}" class="side-menu__item">Weekly Revenue Report</a>
+                                </li>
+                                <li class="slide">
+                                    <a href="{% url 'daily-winner-data' %}" class="side-menu__item">Daily Winner Data</a>
+                                </li>
+                                <li class="slide">
+                                    <a href="{% url 'weekly-winner-data' %}" class="side-menu__item">Weekly Winner Data</a>
+                                </li>
+                                <li class="slide">
+                                    <a href="{% url 'top-winner-data' %}" class="side-menu__item">Top Winner Data</a>
+                                </li>
+                                <li class="slide">
+                                    <a href="{% url 'top-memory-match-winner-data' %}" class="side-menu__item">Top Memory Match Winner</a>
+                                </li>
+                                <li class="slide">
+                                    <a href="{% url 'player-raw-data' %}" class="side-menu__item">Player Raw Data</a>
+                                </li>
+                                {% if perms.report.view_winner %}
+                                    <li class="slide">
+                                        <a href="/report/player-data" class="side-menu__item">Player Data</a>
+                                    </li>
+                                {% endif %}
+                                {#                                <li class="slide">#}
+                                {#                                    <a href="/report/disbursment-data" class="side-menu__item">Disbursment Data</a>#}
+                                {#                                </li>#}
+                                {% if perms.report.view_activitylog %}
+                                    <li class="slide">
+                                        <a href="/report/activity-data" class="side-menu__item">User Activity</a>
+                                    </li>
+                                {% endif %}
+                                {% if perms.quizapp.view_participantdetail %}
+                                    <li class="slide">
+                                        <a href="/report/rp_holders" class="side-menu__item">Point Holders</a>
+                                    </li>
+                                {% endif %}
+                                {% if perms.subscription.view_subscriptions %}
+                                    <li class="slide">
+                                        <a href="/report/postback_report" class="side-menu__item">Postback Data</a>
+                                    </li>
+                                {% endif %}
+                                {#                                {% if perms.report.view_winner %}#}
+                                {#                                    <li class="slide">#}
+                                {#                                        <a href="/report/tournament_winner" class="side-menu__item">Tournament#}
+                                {#                                            Winner</a>#}
+                                {#                                    </li>#}
+                                {#                                {% endif %}#}
+
+                                {#                                {% if perms.report.view_player_fin %}#}
+                                {#                                    <li class="slide">#}
+                                {#                                        <a href="/report/players_findata" class="side-menu__item">Player Fin Data</a>#}
+                                {#                                    </li>#}
+                                {#                                {% endif %}#}
+                                <li class="slide">
+                                    <a href="/report/newChurn" class="side-menu__item">Churn Report</a>
+                                </li>
+                                <li class="slide">
+                                    <a href="/report/growthReport" class="side-menu__item">Growth Report</a>
+                                </li>
+
+                                <li class="slide">
+                                    <a href="/report/winnerInsightGrowthReport" class="side-menu__item">WinnerInsight
+                                        Growth </a>
+                                </li>
+
+                            </ul>
+                        </li>
+                    {% endif %}
+                    <!-- End::slide -->
+
+                    <!-- Start::slide__category -->
+                    {% if perms.cms.view_company or perms.auth.view_user or perms.auth.view_group %}
+                        <li class="slide__category"><span class="category-name">Access Control</span></li>
+                        <!-- End::slide__category -->
+
+                        <!-- Start::slide -->
+                        <li class="slide has-sub">
+                            <a href="javascript:void(0);" class="side-menu__item">
+                                <i class="bx bx-fingerprint side-menu__icon"></i>
+                                <span class="side-menu__label">Access Control List</span>
+                                <i class="fe fe-chevron-right side-menu__angle"></i>
+                            </a>
+                            <ul class="slide-menu child1">
+                                {% if perms.cms.view_company %}
+                                    <li class="slide">
+                                        <a href="/company/" class="side-menu__item">Company</a>
+                                    </li>
+                                {% endif %}
+                                {% if perms.auth.view_user %}
+                                    <li class="slide">
+                                        <a href="/user_list/" class="side-menu__item">Users</a>
+                                    </li>
+                                {% endif %}
+
+                                {#                             {% if perms.auth.view_user %}#}
+                                {#                                    <li class="slide">#}
+                                {#                                        <a href="/check_code_generation/" class="side-menu__item">Players</a>#}
+                                {#                                    </li>#}
+                                {#                                {% endif %}#}
+
+                                {% if perms.auth.view_group %}
+                                    <li class="slide">
+                                        <a href="/role_list/" class="side-menu__item">Roles & Permission</a>
+                                    </li>
+                                {% endif %}
+                            </ul>
+                        </li>
+                    {% endif %}
+                    <!-- End::slide -->
+
+                    <!-- Start::slide__category -->
+                    {% if perms.report.view_player_fin or perms.report.view_winner or perms.report.view_activitylog or perms.quizapp.view_participantdetail or perms.subscription.view_subscriptions %}
+                        <li class="slide__category"><span class="category-name">Disbursment Data</span></li>
+                        <!-- End::slide__category -->
+
+                        <!-- Start::slide -->
+                        <li class="slide has-sub">
+                            <a href="javascript:void(0);" class="side-menu__item">
+                                <i class="bx bx-file-blank side-menu__icon"></i>
+                                <span class="side-menu__label">Disbursment Settings</span>
+                                <i class="fe fe-chevron-right side-menu__angle"></i>
+                            </a>
+                            <ul class="slide-menu child1">
+                                <li class="slide">
+                                    <a href="/money/dailyWinnerReport" class="side-menu__item">Daily Disbursment</a>
+                                </li>
+                                <li class="slide">
+                                    <a href="/money/weeklyWinnerReport" class="side-menu__item">Weekly Disbursment</a>
+                                </li>
+                                {#                                <li class="slide">#}
+                                {#                                    <a href="/promoList" class="side-menu__item">Promo Settings</a>#}
+                                {#                                </li>#}
+                                <li class="slide">
+                                    <a href="/money/prizeOnReferal" class="side-menu__item">Referral Point Holders</a>
+                                </li>
+                                <li class="slide">
+                                    <a href="/money/fivetkReport" class="side-menu__item">5Tk Winner</a>
+                                </li>
+                                <li class="slide">
+                                    <a href="/money/tentkWinnerReport" class="side-menu__item">10Tk Winner</a>
+                                </li>
+                                <li class="slide">
+                                    <a href="/money/churnBackReport" class="side-menu__item">Churn Back</a>
+                                </li>
+                                <li class="slide">
+                                    <a href="/money/wordlyDaily" class="side-menu__item">Wordly-Daily Disbursment</a>
+                                </li>
+                                <li class="slide">
+                                    <a href="/money/newpaidusers" class="side-menu__item">New SignedUp Users</a>
+                                </li>
+                                <li class="slide">
+                                    <a href="/api/pushTextView/" class="side-menu__item">Push Message</a>
+                                </li>
+                            </ul>
+                        </li>
+                    {% endif %}
+                    <!-- End::slide -->
+
+                    <!-- Start::slide -->
+                    {% if perms.cms.view_campaign %}
+                        <li class="slide__category"><span class="category-name">Campaign Control</span></li>
+                        <li class="slide has-sub">
+                            <a href="javascript:void(0);" class="side-menu__item">
+                                <i class="bx bx-layer side-menu__icon"></i>
+                                <span class="side-menu__label">Campaign</span>
+                                <i class="fe fe-chevron-right side-menu__angle"></i>
+                            </a>
+                            <ul class="slide-menu child1">
+                                {% if perms.auth.view_group %}
+                                    <li class="slide">
+                                        <a href="/adnetwork_list/" class="side-menu__item">AdNetworks</a>
+                                    </li>
+                                {% endif %}
+                                {% if perms.auth.view_group %}
+                                    <li class="slide">
+                                        <a href="/campaign_list/" class="side-menu__item">Campaign</a>
+                                    </li>
+                                {% endif %}
+                            </ul>
+                        </li>
+                    {% endif %}
+                    <!-- End::slide -->
+
+                    {% if perms.report.view_player_fin or perms.report.view_winner or perms.report.view_activitylog or perms.quizapp.view_participantdetail or perms.subscription.view_subscriptions %}
+                        <li class="slide__category"><span class="category-name">New Disbursment Data</span></li>
+                        <!-- End::slide__category -->
+
+                        <!-- Start::slide -->
+                        <li class="slide has-sub">
+                        <a href="javascript:void(0);" class="side-menu__item">
+                            <i class="bx bx-file-blank side-menu__icon"></i>
+                            <span class="side-menu__label">New Disbursment Settings</span>
+                            <i class="fe fe-chevron-right side-menu__angle"></i>
+                        </a>
+                        <ul class="slide-menu child1">
+                            <li class="slide">
+                                <a href="/money/allDailyWinners" class="side-menu__item">Daily Disbursment</a>
+                            </li>
+                            <li class="slide">
+                                <a href="/money/tournamentWinnerView" class="side-menu__item">Tournament Winners</a>
+                            </li>
+                            <li class="slide">
+                                <a href="{% url 'cashback_report' %}" class="side-menu__item">5 TK Cashback Report</a>
+                            </li>
+                        </ul>
+
+                    {% endif %}
+
+                </ul>
+                <div class="slide-right" id="slide-right">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="#7b8191" width="24" height="24" viewBox="0 0 24 24">
+                        <path d="M10.707 17.707 16.414 12l-5.707-5.707-1.414 1.414L13.586 12l-4.293 4.293z"></path>
+                    </svg>
+                </div>
+            </nav>
+            <!-- End::nav -->
+
+        </div>
+        <!-- End::main-sidebar -->
+
+    </aside>
+    <!-- End::app-sidebar -->
+
+    <!-- Start::app-content -->
+    <div class="main-content app-content">
+        <div class="container-fluid">
+            {% block content %}
+
+            {% endblock %}
+        </div>
+    </div>
+    <!-- End::app-content -->
+
+    <div class="modal fade" id="searchModal" tabindex="-1" aria-labelledby="searchModal" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div class="input-group">
+                        <a href="javascript:void(0);" class="input-group-text" id="Search-Grid"><i
+                                class="fe fe-search header-link-icon fs-18"></i></a>
+                        <input type="search" class="form-control border-0 px-2" placeholder="Search"
+                               aria-label="Username">
+                        <a href="javascript:void(0);" class="input-group-text" id="voice-search"><i
+                                class="fe fe-mic header-link-icon"></i></a>
+                        <a href="javascript:void(0);" class="btn btn-light btn-icon" data-bs-toggle="dropdown"
+                           aria-expanded="false">
+                            <i class="fe fe-more-vertical"></i>
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="#">Action</a></li>
+                            <li><a class="dropdown-item" href="#">Another action</a></li>
+                            <li><a class="dropdown-item" href="#">Something else here</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li><a class="dropdown-item" href="#">Separated link</a></li>
+                        </ul>
+                    </div>
+                    <div class="mt-4">
+                        <p class="font-weight-semibold text-muted mb-2">Are You Looking For...</p>
+                        <span class="search-tags"><i class="fe fe-user me-2"></i>People<a href="javascript:void(0)"
+                                                                                          class="tag-addon"><i
+                                class="fe fe-x"></i></a></span>
+                        <span class="search-tags"><i class="fe fe-file-text me-2"></i>Pages<a href="javascript:void(0)"
+                                                                                              class="tag-addon"><i
+                                class="fe fe-x"></i></a></span>
+                        <span class="search-tags"><i class="fe fe-align-left me-2"></i>Articles<a
+                                href="javascript:void(0)" class="tag-addon"><i class="fe fe-x"></i></a></span>
+                        <span class="search-tags"><i class="fe fe-server me-2"></i>Tags<a href="javascript:void(0)"
+                                                                                          class="tag-addon"><i
+                                class="fe fe-x"></i></a></span>
+                    </div>
+                    <div class="my-4">
+                        <p class="font-weight-semibold text-muted mb-2">Recent Search :</p>
+                        <div class="p-2 border br-5 d-flex align-items-center text-muted mb-2 alert">
+                            <a href="notifications.html"><span>Notifications</span></a>
+                            <a class="ms-auto lh-1" href="javascript:void(0);" data-bs-dismiss="alert"
+                               aria-label="Close"><i class="fe fe-x text-muted"></i></a>
+                        </div>
+                        <div class="p-2 border br-5 d-flex align-items-center text-muted mb-2 alert">
+                            <a href="alerts.html"><span>Alerts</span></a>
+                            <a class="ms-auto lh-1" href="javascript:void(0);" data-bs-dismiss="alert"
+                               aria-label="Close"><i class="fe fe-x text-muted"></i></a>
+                        </div>
+                        <div class="p-2 border br-5 d-flex align-items-center text-muted mb-0 alert">
+                            <a href="mail.html"><span>Mail</span></a>
+                            <a class="ms-auto lh-1" href="javascript:void(0);" data-bs-dismiss="alert"
+                               aria-label="Close"><i class="fe fe-x text-muted"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <div class="btn-group ms-auto">
+                        <button class="btn btn-sm btn-primary-light">Search</button>
+                        <button class="btn btn-sm btn-primary">Clear Recents</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer Start -->
+    <footer class="footer mt-auto py-3 bg-white text-center">
+        <div class="container">
+                <span class="text-muted"> Copyright © <span id="year"></span> <a
+                        href="javascript:void(0);" class="text-dark fw-semibold">Purple Patch</a>.
+                    Designed with <span class="bi bi-heart-fill text-danger"></span> by <a href="javascript:void(0);">
+                        <span class="fw-semibold text-primary text-decoration-underline">PP IT</span>
+                    </a> All
+                    rights
+                    reserved
+                </span>
+        </div>
+    </footer>
+    <!-- Footer End -->
+
+</div>
+
+<!--<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>-->
+<script src="https://code.jquery.com/jquery-3.6.1.min.js"
+        integrity="sha256-o88AwQnZB+VDvE9tvIXrMQaPlFFSUTR+nldQm1LuPXQ=" crossorigin="anonymous"></script>
+
+<div class="scrollToTop">
+    <span class="arrow"><i class="ri-arrow-up-s-fill fs-20"></i></span>
+</div>
+<div id="responsive-overlay"></div>
+
+<!-- Popper JS -->
+<script src="{% static 'assets/libs/@popperjs/core/umd/popper.min.js' %}"></script>
+
+<!-- Bootstrap JS -->
+<script src="{% static 'assets/libs/bootstrap/js/bootstrap.bundle.min.js' %}"></script>
+
+<!-- Defaultmenu JS -->
+<script src="{% static 'assets/js/defaultmenu.min.js' %}"></script>
+
+<!-- Node Waves JS-->
+<script src="{% static 'assets/libs/node-waves/waves.min.js' %}"></script>
+
+<!-- Sticky JS -->
+<script src="{% static 'assets/js/sticky.js' %}"></script>
+
+<!-- Simplebar JS -->
+<script src="{% static 'assets/libs/simplebar/simplebar.min.js' %}"></script>
+<script src="{% static 'assets/js/simplebar.js' %}"></script>
+
+<!-- Color Picker JS -->
+<script src="{% static 'assets/libs/@simonwep/pickr/pickr.es5.min.js' %}"></script>
+
+<!-- Apex Charts JS -->
+<script src="{% static 'assets/libs/apexcharts/apexcharts.min.js' %}"></script>
+
+<!-- Used For Sessions By Device Chart -->
+<script src="{% static 'assets/libs/moment/moment.js' %}"></script>
+
+<!-- Analytics-Dashboard JS -->
+<script src="{% static 'assets/js/analytics-dashboard.js' %}"></script>
+
+<!-- JSVector Maps JS -->
+<script src="{% static 'assets/libs/jsvectormap/js/jsvectormap.min.js' %}"></script>
+
+<!-- JSVector Maps MapsJS -->
+<script src="{% static 'assets/libs/jsvectormap/maps/world-merc.js' %}"></script>
+
+
+<!-- Custom-Switcher JS -->
+<script src="{% static 'assets/js/custom-switcher.min.js' %}"></script>
+
+<!-- Custom JS -->
+<script src="{% static 'assets/js/custom.js' %}"></script>
+
+<!-- Jquery Cdn -->
+
+<!-- Datatables Cdn -->
+<script src="https://cdn.datatables.net/1.12.1/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/1.12.1/js/dataTables.bootstrap5.min.js"></script>
+<script src="https://cdn.datatables.net/responsive/2.3.0/js/dataTables.responsive.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.2.3/js/dataTables.buttons.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.2.3/js/buttons.print.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.6/pdfmake.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.53/vfs_fonts.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.2.3/js/buttons.html5.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<!-- Internal Datatables JS -->
+<!--    <script src="{% static 'assets/js/datatables.js' %}"></script>-->
+
+
+<!-- Prism JS -->
+<script src="{% static 'assets/libs/prismjs/prism.js' %}"></script>
+<script src="{% static 'assets/js/prism-custom.js' %}"></script>
+<script src="{% static 'assets/libs/flatpickr/flatpickr.min.js' %}"></script>
+
+<!-- Filepond JS -->
+<script src="{% static 'assets/libs/filepond/filepond.min.js' %}"></script>
+<script src="{% static 'assets/libs/filepond-plugin-image-preview/filepond-plugin-image-preview.min.js' %}"></script>
+<script src="{% static 'assets/libs/filepond-plugin-image-exif-orientation/filepond-plugin-image-exif-orientation.min.js' %}"></script>
+<script src="{% static 'assets/libs/filepond-plugin-file-validate-size/filepond-plugin-file-validate-size.min.js' %}"></script>
+<script src="{% static 'assets/libs/filepond-plugin-file-encode/filepond-plugin-file-encode.min.js' %}"></script>
+<script src="{% static 'assets/libs/filepond-plugin-image-edit/filepond-plugin-image-edit.min.js' %}"></script>
+<script src="{% static 'assets/libs/filepond-plugin-file-validate-type/filepond-plugin-file-validate-type.min.js' %}"></script>
+<script src="{% static 'assets/libs/filepond-plugin-image-crop/filepond-plugin-image-crop.min.js' %}"></script>
+<script src="{% static 'assets/libs/filepond-plugin-image-resize/filepond-plugin-image-resize.min.js' %}"></script>
+<script src="{% static 'assets/libs/filepond-plugin-image-transform/filepond-plugin-image-transform.min.js' %}"></script>
+
+<!-- Dropzone JS -->
+<script src="{% static 'assets/libs/dropzone/dropzone-min.js' %}"></script>
+
+<!-- Fileupload JS -->
+<script src="{% static 'assets/js/fileupload.js' %}"></script>
+
+<!-- Custom JS -->
+<script src="{% static 'assets/js/custom.js' %}"></script>
+
+<!-- CRM-Dashboard -->
+<script src="{% static 'assets/js/crm-dashboard.js' %}"></script>
+
+<!-- Chartjs Chart JS -->
+{#<script src="{% static 'assets/libs/chart.js/chart.min.js' %}"></script>#}
+
+<!-- Apex Charts JS -->
+<script src="{% static 'assets/libs/apexcharts/apexcharts.min.js' %}"></script>
+
+
+<!-- Internal Apex Area Charts JS -->
+<script src="{% static 'assets/js/apexcharts-area.js' %}"></script>
+
+<!-- Used For Secection-Github Style Chart -->
+<script src="{% static 'assets/js/apex-github-data.js' %}"></script>
+
+<!---Used In Basic Area Chart-->
+<script src="{% static 'assets/js/apexcharts-stock-prices.js' %}"></script>
+
+<!-- Used For Irregular Time Series Chart -->
+<script src="{% static 'assets/js/apexcharts-irregulardata.js' %}"></script>
+<script src="{% static 'assets/libs/moment/moment.js' %}"></script>
+
+<!-- Sweetalerts JS -->
+<script src="{% static 'assets/libs/sweetalert2/sweetalert2.min.js' %}"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.6.2/axios.min.js"
+        integrity="sha512-b94Z6431JyXY14iSXwgzeZurHHRNkLt9d6bAHt7BZT38eqV+GyngIi/tVye4jBKPYQ2lBdRs0glww4fmpuLRwA=="
+        crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.11.2/jquery-ui.min.js"></script>
+
+
+<!-- Date & Time Picker JS -->
+<script src="{% static 'assets/libs/flatpickr/flatpickr.min.js' %}"></script>
+<script src="{% static 'assets/js/date&time_pickers.js' %}"></script>
+<script src="{% static 'assets/js/apexcharts-line.js' %}"></script>
+<script src="{% static 'assets/js/dataseries.js' %}"></script>
+
+
+
+
+</body>
+
+
+<script>
+    $(document).ready(function () {
+        // AJAX request to fetch the form content
+        $('#openModalButton').click(function () {
+            $("#exampleModalScrollable3").modal('show')
+            $('#modalBodyContent').load("{% url 'role_create' %}");
+        });
+
+
+        $(".modal").draggable({
+            handle: ".modal-header"
+        });
+
+        $(".modal").on('shown.bs.modal', function (e) {
+            $(".modal iframe").attr('src', "https://www.youtube-nocookie.com/embed/nEkiYKsYtqo?autoplay=1&amp;modestbranding=1&amp;showinfo=0&amp;start=0");
+        })
+
+        $(".modal").on('hide.bs.modal', function (e) {
+            $(".modal iframe").attr('src', " ");
+        })
+    });
+
+    function objectifyForm(formArray) {
+        var returnArray = {};
+        for (var i = 0; i < formArray.length; i++) {
+            returnArray[formArray[i]['name']] = formArray[i]['value'];
+        }
+        return returnArray;
+    }
+</script>
+{% block js %}
+
+{% endblock %}
+{#<script src="https://cdn.datatables.net/2.2.0/js/dataTables.js"></script>#}
+{#<script src="https://code.jquery.com/jquery-3.7.1.js"></script>#}
+
+{#    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>#}
+{#    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.5/js/bootstrap.min.js"></script>#}
+{#    <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.11.2/jquery-ui.min.js"></script>#}
+</html>

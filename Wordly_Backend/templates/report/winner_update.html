@@ -1,0 +1,29 @@
+{% load crispy_forms_tags %}
+<form id="tag_form" method="post" class="abcd">
+    <input type="hidden" name="id" value="{{ object.pk }}">
+    {% crispy form %}
+</form>
+<table class="table table-bordered mt-3">
+    <thead>
+    <tr>
+        <th>Date</th>
+        <th>Message</th>
+        <th>Prize Details</th>
+        <th>Prize Date</th>
+        <th>Status</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for item in followuplog %}
+        <tr>
+        <td>{{ item.created_at|date:'Y-m-d' }}</td>
+        <td>{{ item.message }}</td>
+        <td>{{ item.prizeDetails }}</td>
+        <td>{{ item.prizeGivenDate }}</td>
+        <td>{{ item.get_status_display }}</td>
+        </tr>
+    {% endfor %}
+
+    </tbody>
+</table>
+

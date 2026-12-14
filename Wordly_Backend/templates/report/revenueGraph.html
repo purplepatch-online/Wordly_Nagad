@@ -1,0 +1,106 @@
+<div class="col-xl-12">
+    <div class="card custom-card">
+        <div class="card-header">
+            <div class="card-title">Paid vs Unpaid User Distribution </div>
+            <div class="date-filter ms-auto d-flex align-items-center">
+                <select id="portal" class="form-control form-control-sm me-2">
+                    {#                    <option value="0">All Portals</option>#}
+                    {% for portal in portals %}
+                        <option value="{{ portal.0 }}" {% if portal.0 == selected_portal %}selected{% endif %}>
+                            {{ portal.1 }}
+                        </option>
+                    {% endfor %}
+                </select>
+                <br>
+
+                <button type="button" onclick="revTrendFilter3()" class="btn btn-primary">Apply</button>
+            </div>
+        </div>
+        <div class="card-body">
+            <div id="graph4"></div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+<div class="col-xl-12">
+    <div class="card custom-card">
+        <div class="card-header">
+            <div class="card-title">Arpu Trend</div>
+            <div class="date-filter ms-auto d-flex align-items-center">
+                <select id="portal" class="form-control form-control-sm me-2">
+                    {#                    <option value="0">All Portals</option>#}
+                    {% for portal in portals %}
+                        <option value="{{ portal.0 }}" {% if portal.0 == selected_portal %}selected{% endif %}>
+                            {{ portal.1 }}
+                        </option>
+                    {% endfor %}
+                </select>
+                <br>
+
+                <button type="button" onclick="revTrendFilter3()" class="btn btn-primary">Apply</button>
+            </div>
+        </div>
+        <div class="card-body">
+            <div id="mixed-linearea"></div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<div class="col-xl-12">
+    <div class="card custom-card">
+        <div class="card-header">
+            <div class="card-title">Revenue Trend</div>
+            <div class="date-filter ms-auto d-flex align-items-center">
+                <select id="portal" class="form-control form-control-sm me-2">
+                    {#                    <option value="0">All Portals</option>#}
+                    {% for portal in portals %}
+                        <option value="{{ portal.0 }}" {% if portal.0 == selected_portal %}selected{% endif %}>
+                            {{ portal.1 }}
+                        </option>
+                    {% endfor %}
+                </select>
+                <br>
+
+                <button type="button" onclick="revTrendFilter()" class="btn btn-primary">Apply</button>
+            </div>
+        </div>
+        <div class="card-body">
+            <div id="zoom-chart"></div>
+        </div>
+    </div>
+</div>
+
+
+<div class="col-xl-12">
+    <div class="card custom-card">
+        <div class="card-header">
+            <div class="card-title">User Growth vs Revenue Growth</div>
+            <div class="date-filter ms-auto d-flex align-items-center">
+                <select id="portal" class="form-control form-control-sm me-2">
+                    {#                    <option value="0">All Portals</option>#}
+                    {% for portal in portals %}
+                        <option value="{{ portal.0 }}" {% if portal.0 == selected_portal %}selected{% endif %}>
+                            {{ portal.1 }}
+                        </option>
+                    {% endfor %}
+                </select>
+                <br>
+
+                <button type="button" onclick="revTrendFilter2()" class="btn btn-primary">Apply</button>
+            </div>
+        </div>
+        <div class="card-body">
+            <div id="area-spline"></div>
+        </div>
+    </div>
+</div>
+
+
+

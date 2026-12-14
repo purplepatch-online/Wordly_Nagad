@@ -1,0 +1,91 @@
+.container {
+  padding: 24px 16px;
+  border-radius: var(--radius-sm);
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  font-family: var(--font-display);
+}
+
+.totalAmount {
+  background: #EBE8F3;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 16px;
+  display: flex;
+  border: 1px solid var(--White, #FFFFFF);
+  justify-content: center;
+}
+
+.totalLabel {
+  color: #757575;
+  font-size: 14px;
+}
+
+.amount {
+  color: var(--text-primary);
+  font-weight: 700;
+  font-size: 16px;
+  margin-left: 8px;
+}
+
+.referralList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+.referralItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 10px;
+  background: var(--surface-card);
+  border: 1px solid var(--Stroke-1, #EDEDED);
+  border-radius: var(--radius-sm);
+}
+
+.referralItem:last-child {
+  border-bottom: none;
+}
+
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.playerName {
+  font-size: 16px;
+  font-weight: 500;
+  color: #000000;
+}
+
+.enrollmentDate {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.referralAmount {
+  font-size: 16px;
+  font-weight: 500;
+  color: #00A651;
+}

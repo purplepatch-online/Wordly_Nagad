@@ -1,0 +1,152 @@
+{% extends 'Layout_main.html' %}
+{% block css %}
+{% endblock css %}
+{% block content %}
+    <!-- Page Header -->
+    <div class="d-md-flex d-block align-items-center justify-content-between my-4 page-header-breadcrumb">
+        <h1 class="page-title fw-semibold fs-18 mb-0">Top Memory Match Winner Report</h1>
+    </div>
+    <!-- Page Header Close -->
+    <!-- Start:: row-2 -->
+    <div class="row">
+        <div class="col-xl-12">
+            <!-- Filters -->
+            <form action="" method="get" class="row g-3 align-items-center">
+                <div class="col-auto">
+                    <label for="sDate" class="form-label">From Date:</label>
+                    <input type="date"
+                           id="sDate"
+                           name="sDate"
+                           class="form-control"
+                           value="{% now "Y-m-d" %}">
+                </div>
+                <div class="col-auto">
+                    <label for="eDate" class="form-label">To Date:</label>
+                    <input type="date"
+                           id="eDate"
+                           name="eDate"
+                           class="form-control"
+                           value="{% now "Y-m-d" %}">
+                </div>
+                <!-- <div class="col-auto">
+                    <label for="event_id" class="form-label">Event:</label>
+                    <select id="event_id" name="event_id" class="form-select">
+                        <option value="0">All Event</option>
+                        {% for event in events %}
+                            <option value="{{ event.id }}">{{ event.events }}
+                            </option>
+                        {% endfor %}
+
+                    </select>
+                </div> -->
+                <!-- <div class="col-auto">
+                    <label for="portal_id" class="form-label">Portal:</label>
+                    <select id="portal_id" name="portal_id" class="form-select">
+                        <option value="0">All Portals</option>
+                        {% for portal in portals %}
+                            <option value="{{ portal.id }}">{{ portal.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div> -->
+                <div class="col-auto">
+                    <label for="difficulty_id" class="form-label">Difficulty:</label>
+                    <select id="difficulty_id" name="difficulty_id" class="form-select">
+                        <option value="easy">Select difficulties</option>
+                        {% for difficulty in difficulties %}
+                            <option value="{{ difficulty.value }}">{{ difficulty.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-auto d-flex ms-auto">
+                    <button type="button" onclick="filter()" class="btn btn-primary">Apply Filters</button>
+                </div>
+            </form>
+            <br>
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="card custom-card">
+                        <div class="card-header">
+                            <div class="card-title">Top Memory Match Winner Data</div>
+                        </div>
+                        <div class="card-body table-responsive">
+                            <table id="topMemoryMatchWinnerReport" class="table table-bordered text-nowrap w-100">
+                                <thead class="table-primary mb-0 text-center">
+                                    <tr>
+                                        <th style="text-align:center !important;">Serial</th>
+                                        <th style="text-align:center !important;">MSISDN</th>
+                                        <th style="text-align:center !important;">Payer</th>
+                                        <th style="text-align:center !important;">Difficulty</th>
+                                        <th style="text-align:center !important;">Min Time Taken</th>
+                                        <th style="text-align:center !important;">Week Count</th>
+                                        <th style="text-align:center !important;">Total Time Taken</th>
+                                        <th style="text-align:center !important;">Average Time Taken</th>
+                                        <th style="text-align:center !important;">Service Type</th>
+                                        <th style="text-align:center !important;">Month Start Date</th>
+                                        <th style="text-align:center !important;">Month End Date</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="table-primary fs-6 mb-0 text-center fw-semibold">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+{% block js %}
+    <script>
+        $('#sDate').val(new Date().toISOString().slice(0, 10))
+        $('#eDate').val(new Date().toISOString().slice(0, 10))
+
+        const ajaxUrl = "/money/topMemoryMatchWinnerData";
+        let table = $('#topMemoryMatchWinnerReport').DataTable({
+            order: [[0, 'asc']],
+            dom: 'Bfrtip',
+            buttons: [
+            {
+                extend: 'excel',
+                text: 'Export Excel',
+                title: 'Top Memory Match Winner Report',
+                filename: 'Top Memory Match Winner Report'
+            }
+            ],
+            scrollX: true,
+            ajax: {
+                url: ajaxUrl,
+                type: 'GET',
+                dataSrc: "",
+            },
+
+            columns: [
+                {data: "global_rank", title: "Serial"},
+                {data: "msisdn", title: "MSISDN"},
+                {data: "payer", title: "Payer"},
+                {data: "category", title: "Difficulty"},
+                {data: "min_time_taken", title: "Min Time Taken"},
+                {data: "week_count", title: "Week Count"},
+                {data: "time_taken", title: "Total Time Taken"},
+                {data: "avg_time_taken", title: "Average Time Taken"},
+                {data: "service_type", title: "Service Type"},
+                {data: "month_start_date", title: "Month Start Date"},
+                {data: "month_end_date", title: "Month End Date"},
+            ],
+        });
+
+
+        function filter() {
+            console.log("i am filter")
+            let sDate = $('#sDate').val();
+            let eDate = $('#eDate').val();
+            // let event_id = $('#event_id').val()
+            // let portal_id = $('#portal_id').val()
+            let difficulty_id = $('#difficulty_id').val()
+            let url = ajaxUrl + `?sdate=${sDate}&edate=${eDate}&difficulty=${difficulty_id}`;
+            table.ajax.url(url)
+            table.load()
+        }
+
+        filter()
+    </script>
+{% endblock %}

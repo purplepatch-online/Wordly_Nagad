@@ -1,0 +1,230 @@
+{% extends 'Layout_main.html' %}
+
+{% block css %}
+{% endblock css %}
+
+{% block content %}
+    <!-- Page Header -->
+    <div class="d-md-flex d-block align-items-center justify-content-between my-4 page-header-breadcrumb">
+        <h1 class="page-title fw-semibold fs-18 mb-0">5Tk Winner Data</h1>
+    </div>
+    <!-- Page Header Close -->
+
+    <!-- Start:: row-2 -->
+    <div class="row">
+        <div class="col-xl-12">
+            <!-- Filters -->
+            <form action="" method="get" class="row g-3 align-items-center">
+                <div class="col-auto">
+                    <label for="sDate" class="form-label">From Date:</label>
+                    <input type="date" id="sDate" name="sDate" class="form-control" value="{% now "Y-m-d" %}">
+                </div>
+                <div class="col-auto">
+                    <label for="eDate" class="form-label">To Date:</label>
+                    <input type="date" id="eDate" name="eDate" class="form-control" value="{% now "Y-m-d" %}">
+                </div>
+                <div class="col-auto">
+                    <label for="scoreCap" class="form-label">Min Score:</label>
+                    <input type="number" id="scoreCap" name="scoreCap" class="form-control" min="48" value="48">
+                </div>
+                <div class="col-auto">
+                    <label for="rankCap" class="form-label">Min Rank:</label>
+                    <input type="number" id="rankCap" name="rankCap" class="form-control" min="50" value="50">
+                </div>
+                <div class="col-auto d-flex ms-auto">
+                    <button aria-label="anchor"
+                            data-url="{% url 'fivetkReportSummery' %}"
+                            class="btn btn-primary me-2 fivetksummeryBtn">View Summery
+                    </button>
+                    <button type="button" onclick="filter()" class="btn btn-primary">Apply Filters</button>
+                </div>
+            </form>
+
+            <br>
+
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="card custom-card">
+                        <div class="card-header">
+                            <div class="card-title">5Tk Winner Data</div>
+                        </div>
+                        <div class="card-body table-responsive">
+                            <table id="FivetkWinnerTable" class="table table-bordered text-wrap" style="width:100%">
+                                <thead class="table-primary mb-0 text-center">
+                                <tr>
+                                    <th>Rank</th>
+                                    <th>Date</th>
+                                    <th>MSISDN</th>
+                                    <th>Score</th>
+                                    <th>Time Taken</th>
+                                    <th>Payer</th>
+                                    <th>Payment Status</th>
+                                </tr>
+                                </thead>
+                                <tbody class="table-primary fs-6 mb-0 text-center fw-semibold">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals for additional logs -->
+    <div class="modal fade" id="detail_modal" tabindex="-1" aria-labelledby="detail_modal" data-bs-keyboard="false"
+         aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title" id="staticBackdropLabel3">Player Payment Log</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="edit_modal" tabindex="-1" aria-labelledby="edit_modal" data-bs-keyboard="false"
+         aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title" id="staticBackdropLabel3">Followup Log</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="create_modal" tabindex="-1"
+         aria-labelledby="create_modal" data-bs-keyboard="false"
+         aria-hidden="true">
+        <!-- Scrollable modal -->
+        <div class="modal-dialog modal-fullscreen">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title" id="exampleModalFullscreenLabel">View Summery
+                    </h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+
+
+
+
+{% block js %}
+    <script>
+        $('#sDate').val(new Date().toISOString().slice(0, 10))
+        $('#eDate').val(new Date().toISOString().slice(0, 10))
+
+        const ajaxUrl = "/api/v1/fivetk_winner_daily";
+        let table = $('#FivetkWinnerTable').DataTable({
+            order: [[1, 'asc']],
+            dom: 'Bfrtip',
+            buttons: [
+                'excel'
+            ],
+            ajax: {
+                url: ajaxUrl,
+                type: 'GET',
+                dataSrc: "",
+            },
+
+            columns: [
+                {data: "rank", title: "Rank"},
+                {data: "date", title: "Date"},
+                {data: "msisdn", title: "User"},
+                {data: "score", title: "Score"},
+                {data: "time_taken", title: "Time Taken"},
+                {data: "payer", title: "Payer"},
+                {data: "paymentStatus", title: "Payment Status"}
+            ],
+        });
+
+
+        function filter() {
+            console.log("i am filter")
+            let sDate = $('#sDate').val();
+            let eDate = $('#eDate').val();
+            let scoreCap = $('#scoreCap').val();
+            let rankCap = $('#rankCap').val();
+            let url = ajaxUrl + `?sDate=${sDate}&eDate=${eDate}&scoreCap=${scoreCap}&rankCap=${rankCap}`;
+            {#console.log(url)#}
+            table.ajax.url(url)
+            table.load()
+        }
+
+        filter()
+
+
+        $('.fivetksummeryBtn').on('click', function (e) {
+            e.preventDefault()
+            console.log('hhh')
+            $('#create_modal').modal('show');
+            let url = $(this).attr('data-url')
+            $('#create_modal').find('.modal-body').load(url, function () {
+                fiveTksummeryDatatable()
+            });
+
+
+        });
+    </script>
+
+    <script>
+        $('#s_Date').val(new Date().toISOString().slice(0, 10))
+        $('#e_Date').val(new Date().toISOString().slice(0, 10))
+
+        var fivetktableSummery=null;
+        const ajaxUrlsum = "/api/v1/fivetk_winner_summary";
+
+        function fiveTksummeryDatatable() {
+            let s_Date = $('#s_Date').val();
+            let e_Date = $('#e_Date').val();
+            fivetktableSummery = $('#FivetkWinnerTableSum').DataTable({
+                order: [[0, 'asc']],
+                dom: 'Bfrtip',
+                buttons: [
+                    'excel'
+                ],
+                ajax: {
+                    url: ajaxUrlsum+ `?s_Date=${s_Date}&e_Date=${e_Date}`,
+                    type: 'GET',
+                    dataSrc: "",
+                },
+
+                columns: [
+                    {data: "rank", title: "Rank"},
+                    {data: "msisdn", title: "MSISDN"},
+                    {data: "entry_count", title: "Total Win Count"},
+                    {data: "winAmount", title: "Total Win Amount"},
+                    {data: "total_score", title: "Total Score"},
+                    {data: "total_time_taken", title: "Total Time Taken"},
+                    {data: "payer", title: "Payer"}
+                ],
+            });
+        }
+
+        function fivetkFilterSum() {
+            console.log("i am filter")
+            let s_Date = $('#s_Date').val();
+            let e_Date = $('#e_Date').val();
+            let urlSum = ajaxUrlsum + `?s_Date=${s_Date}&e_Date=${e_Date}`;
+            console.log(urlSum)
+            fivetktableSummery.ajax.url(urlSum)
+            fivetktableSummery.load()
+        }
+        filterSum()
+    </script>
+{% endblock %}
+
+

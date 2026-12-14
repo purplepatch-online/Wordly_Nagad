@@ -1,0 +1,100 @@
+/* =============================================================================
+   Design tokens  —  Phase 5 (D-002)
+
+   Imported as the first line of src/index.css, which itself is imported at the
+   top of src/index.js. That means these are live before any component chunk
+   loads, including lazy ones.
+
+   Scope note: these tokens are adopted across the shared shell (nav, cards,
+   game detail, modals, login, home, 404). The three game screens
+   (SudokuPlay, QuestionBodyMemoryMatch, SpellingGamePlay) and the two
+   leaderboards deliberately still carry their own hardcoded values — see
+   docs/UI-UX-ACTION-PLAN.md, Phase 5.
+
+   Adding a new value? Check whether an existing token already covers it before
+   introducing another. That check is the entire point of this file.
+   ========================================================================== */
+
+:root {
+  /* ---- Brand ------------------------------------------------------------ */
+  --color-primary:      #e2136e;
+  --color-primary-dark: #c0105c;  /* hover / gradient end only */
+  --color-purple:       #5B1674;  /* secondary brand */
+  --color-purple-dark:  #5a1574;
+
+  /* The referral screen runs its own self-consistent pink. Kept deliberately
+     rather than folded into --color-primary: recolouring it is a redesign of
+     that screen, not a consistency fix. Named here so it is documented. */
+  --color-referral-accent:       #ff005c;
+  --color-referral-accent-light: #ff5c8a;
+
+  /* Legacy aliases. Consumed by modal.css, LoadingModal, RedeemModal and
+     HomePageV3.css. Kept pointing at the tokens above rather than renamed —
+     a rename touches four files and changes nothing. */
+  --mainAccentColor:   #A021CD;
+  --darkerAccentColor: var(--color-purple-dark);
+
+  /* ---- Text (D-003) ----------------------------------------------------- */
+  /* Three steps, absorbing 7+ near-identical darks:
+       primary   <- #1a1a1a, #212529, #232323
+       secondary <- #333, #444, #535353
+       muted     <- #666, #888  (#888 was 3.54:1 on white and failed AA) */
+  --text-primary:   #1a1a1a;
+  --text-secondary: #444;
+  --text-muted:     #666;
+  --text-on-dark:   #fff;
+
+  /* ---- Surface ---------------------------------------------------------- */
+  --surface-page:  #f5f5f5;
+  --surface-card:  #fff;
+  --border-subtle: #ededed;
+  --border-input:  #ccc;
+
+  /* ---- Feedback --------------------------------------------------------- */
+  --color-error:   #c0102e;  /* 6.4:1 on white; set in Phase 3 (A-009) */
+  --color-success: #1AA36D;
+
+  /* Amber "locked / not yet unlocked" family, from the Sudoku tier panel.
+     Self-contained and used as a set, so it is tokenised as one. */
+  --color-warning:         #f59e0b;
+  --color-warning-dark:    #d97706;
+  --color-warning-text:    #92400e;
+  --color-warning-surface: #fff8f0;
+
+  /* ---- Radius (D-004) --------------------------------------------------- */
+  /* xs  <- 3px, 4px, 0.25rem
+     sm  <- 5px, 6px, 8px, 10px
+     md  <- 12px, 14px, 15px
+     lg  <- 16px, 18px, 20px
+     xl  <- 22px, 23px, 24px, 25px, 28px
+     pill: only where the element is genuinely a pill (radius >= half its
+           height). 30px and 50% are judged per element, never blind-mapped. */
+  --radius-xs:   4px;
+  --radius-sm:   8px;
+  --radius-md:   12px;
+  --radius-lg:   16px;
+  --radius-pill: 999px;
+  /* No --radius-xl: in the shell, every value from 22px up turned out to be a
+     pill (radius >= half the element height), so an xl step would have had no
+     consumer. A token nothing uses is worse than no token. */
+
+  /* ---- Elevation (D-005) ------------------------------------------------ */
+  /* Three neutral depths, plus two that are not points on the same ramp:
+     --shadow-nav casts upward, --shadow-primary is brand-tinted.
+     Alphas are picked to sit near the middle of what each step absorbs, so
+     the snap stays sub-perceptual. --shadow-md keeps 0.15 exactly because
+     `0 2px 8px rgba(0,0,0,.15)` is already the single most-used shadow. */
+  --shadow-sm:      0 1px 4px rgba(0, 0, 0, 0.12);
+  --shadow-md:      0 2px 8px rgba(0, 0, 0, 0.15);
+  --shadow-lg:      0 4px 14px rgba(0, 0, 0, 0.18);
+  --shadow-nav:     0 -2px 10px rgba(0, 0, 0, 0.10);
+  --shadow-primary: 0 4px 14px rgba(226, 19, 110, 0.35);
+
+  /* ---- Type ------------------------------------------------------------- */
+  /* --font-bengali and --font-size-sm were previously declared inside
+     Bottombar.module.css's :root as --font-family / --font-size-small —
+     app-wide names owned by one component. Promoted here. */
+  --font-bengali: 'Noto Sans Bengali', sans-serif;
+  --font-display: 'LiAdorNoirrit', sans-serif;
+  --font-size-sm: 12px;
+}

@@ -1,0 +1,19 @@
+<div class="container">
+    <h2 class="my-4">Create SMS Push Notification</h2>
+    
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <div class="mb-3">
+            <label for="excel_file" class="form-label">Upload Excel File</label>
+            <input type="file" class="form-control" id="excel_file" name="excel_file" required>
+        </div>
+        
+        <div class="mb-3">
+            <label for="content" class="form-label">SMS Content</label>
+            <textarea class="form-control" id="content" name="content" rows="4" placeholder="Enter your message content" required></textarea>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+</div>

@@ -1,0 +1,20 @@
+{% extends 'Layout_main.html' %}
+{% block content %}
+{% load static %}
+    <!-- Page Header -->
+    <div class="d-md-flex d-block align-items-center justify-content-between my-4 page-header-breadcrumb">
+        <h1 class="page-title fw-semibold fs-18 mb-0">Update User</h1>
+    </div>
+    <!-- Page Header Close -->
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <input type="submit" value="Submit">
+    </form>
+{% endblock %}
+{% block js %}
+
+{% endblock %}
+
+
+

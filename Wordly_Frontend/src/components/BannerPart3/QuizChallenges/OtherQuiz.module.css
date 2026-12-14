@@ -1,0 +1,174 @@
+/* NOTE: most of the rules below .pagination — .cardContainer, .quizMeta,
+   .metaItem, .timeIcon, .questionIcon, .playButton, .dot, .activeDot — are
+   dead; no JSX references them. Left in place rather than deleted, since
+   removing them is outside Phase 5's approved scope. Logged as follow-up. */
+
+.quizChallenges {
+  padding: 0px;
+  background: #ffffff00;
+  font-family: var(--font-bengali);
+}
+
+.quizChallengesCategory {
+  padding: 0px;
+  background: #ffffff00;
+  font-family: var(--font-bengali);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding: 0px 16px;
+}
+
+.title {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  margin: 0;
+  font-family: var(--font-display);
+}
+
+.cardContainer {
+  display: flex;
+  overflow-x: auto;
+  gap: 16px;
+  margin: 0 -16px;
+  padding: 6px 16px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+/* Now an <a>, not a div — `display: block` restores the old box, and the two
+   link resets stop the anchor defaults from bleeding in. Visually unchanged. */
+.quizCard {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  min-width: 280px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--surface-card);
+  padding: 6px;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 2px;
+}
+
+.bannerImage {
+  width: 100%;
+  aspect-ratio: 272 / 138;
+  object-fit: fill;
+  border-radius: var(--radius-md);
+}
+
+.quizInfo {
+  padding: 8px 0;
+}
+
+.quizInfo h3 {
+  margin: 0 0 8px 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-family: var(--font-bengali);
+  font-weight: 600;
+  line-height: 21.2px;
+  text-align: left;
+  text-underline-position: from-font;
+  text-decoration-skip-ink: none;
+}
+
+.quizMeta {
+  display: flex;
+  gap: 16px;
+  font-size: 14px;
+  color: var(--text-primary);
+  margin-bottom: 0px;
+  font-weight: 500;
+  justify-content: space-between;
+}
+
+.metaItem {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #f5f5f500;
+  padding: 4px 2px;
+  border-radius: var(--radius-xs);
+}
+
+.timeIcon,
+.questionIcon {
+  font-size: 16px;
+  color: var(--text-primary);
+}
+
+.playButton {
+  background: var(--color-primary);
+  color: var(--text-on-dark);
+  border: none;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  /* 16px gap + 10px bullet box = 26px between dot centres. This is what
+     satisfies WCAG 2.2 AA SC 2.5.8 — see the bullet rule below. Reducing
+     this gap re-breaks the target-size requirement. */
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ddd;
+}
+
+.activeDot {
+  background: var(--color-primary);
+}
+
+/* Tap target is 10x10 (6px dot + 2px padding all round), which is under the
+   24x24 in WCAG 2.2 AA SC 2.5.8. It meets the SC via the *spacing* exception
+   instead: a 24px circle centred on each dot must not touch a neighbouring
+   target or its circle. The 16px gap on .pagination puts centres 26px apart,
+   so it clears. background-clip keeps the paint on the 6px core. */
+:global(.swiper-pagination-bullet) {
+  width: 6px;
+  height: 6px;
+  background: #E0E0E0;
+  opacity: 1;
+  box-sizing: content-box;
+  padding: 2px;
+  margin: 0;
+  background-clip: content-box;
+}
+
+/* Was #FF1F8E — the one genuinely live stray pink in the app (D-001). */
+:global(.swiper-pagination-bullet-active) {
+  background: var(--color-primary);
+}
+
+:global(.swiper-wrapper) {
+  padding-left: 16px !important;
+  padding-right: 32px !important;
+}
+
+:global(.swiper) {
+  overflow: visible !important;
+  margin-right: 32px !important;
+}

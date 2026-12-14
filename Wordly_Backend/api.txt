@@ -1,0 +1,8 @@
+Question Api: http://127.0.0.1:8000/api/questions/?event_id=1
+Rule Api: http://127.0.0.1:8000/api/rules/
+Participant Api (pka: playerdata api): https://quizcms.purplepatch.online/api/participant/
+Participant Profile(pka: user_profile/api/player_profiles/): http://127.0.0.1:8000/api/clients/participant_profiles/
+Participant Profile Edit: http://127.0.0.1:8000/api/participantProfileEdit/1/
+
+Login api:
+Logout api:

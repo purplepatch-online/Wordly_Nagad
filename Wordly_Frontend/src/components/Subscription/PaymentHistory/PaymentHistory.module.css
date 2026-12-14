@@ -1,0 +1,57 @@
+/* PaymentHistory.module.css */
+.paymentHistory {
+  /* padding: 20px; */
+  /* background-color: #f9f9f9; */
+}
+.title{
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+  font-family: var(--font-display);
+}
+.historyList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.historyItem {
+  background-color: var(--surface-card);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0px 1px 4px 0px #00000026;
+
+}
+
+.payment-info h3 {
+  color: #3b5998; /* Example color */
+  margin: 0;
+  font-size: 1.2em;
+}
+
+.payment-info p {
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.payment-amount p {
+  color: var(--text-secondary);
+  font-weight: bold;
+  margin: 0;
+}
+
+.paymentDuration {
+  color: #999;
+  font-size: 0.9em;
+}
+
+.subsType{
+  font-size: 16px;
+  font-weight: 600;
+  color: #320C40;
+}

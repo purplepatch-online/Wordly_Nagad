@@ -1,0 +1,362 @@
+{% extends 'Layout_main.html' %}
+{% block content %}
+    {% load static %}
+
+    <!-- Page Header -->
+    <div class="d-md-flex d-block align-items-center justify-content-between my-4 page-header-breadcrumb">
+        <h1 class="page-title fw-semibold fs-18 mb-0">Growth Data</h1>
+    </div>
+    <!-- Page Header Close -->
+    <!-- Start:: row-2 -->
+    <div class="row">
+        <div class="col-xl-12">
+            <!-- Filters -->
+            <form action="" method="get" class="row g-3 align-items-center">
+                <div class="col-auto">
+                    <label for="sdate" class="form-label">From Date:</label>
+                    <input type="date" id="sdate" name="sdate" class="form-control">
+                </div>
+                <div class="col-auto">
+                    <label for="edate" class="form-label">To Date:</label>
+                    <input type="date" id="edate" name="edate" class="form-control">
+                </div>
+                <div class="col-auto">
+                    <label for="serviceType" class="form-label">Sub Type:</label>
+                    <select id="serviceType" name="serviceType" class="form-control">
+                        <option value="">All</option>
+                        <option value="Daily">Daily</option>
+                        <option value="Tournament">Tournament</option>
+                        <option value="Wordly">Wordly</option>
+                    </select>
+                </div>
+                <div class="col-auto">
+                    <label for="portal" class="form-label">Portal:</label>
+                    <select id="portal" name="portal" class="form-select">
+                        <!-- Option to select all portals -->
+                        <option value="all" {% if selected_portal == 'all' %}selected{% endif %}>All Portals</option>
+
+                        <!-- Dynamically populate other portal options -->
+                        {% for portal in portals %}
+                            <option value="{{ portal.0 }}" {% if portal.0 == selected_portal %}selected{% endif %}>
+                                {{ portal.1 }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+
+                <div class="col-auto d-flex ms-auto">
+                    <button
+                            aria-label="anchor"
+                            class="btn btn-primary me-2 viewGrowthModal"
+                            data-url="{% url 'userGrowthGraph' %}">
+                        View Chart
+                    </button>
+
+                    <button type="button" onclick="filter()" class="btn btn-primary">Apply Filters</button>
+                </div>
+            </form>
+            <br>
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="card custom-card">
+                        <div class="card-header">
+                            <div class="card-title">
+                                Growth
+                            </div>
+                        </div>
+                        <div class="card-body table-responsive overflow-scroll horizontal-scroll-wrapper overflow-auto"
+                             id="scroll-vertical_wrapper">
+                            <table id="growthReportTable" class="table table-bordered text-nowrap"
+                                   style="width:100%">
+                                <thead class="table-primary mb-0 text-center  ">
+                                <tr>
+                                    <th>Week Duration</th>
+                                    <th>Service Type</th>
+                                    {#                                    <th>Portal</th>#}
+                                    <th>Count</th>
+                                    <th>Growth</th>
+                                </tr>
+                                </thead>
+                                <tbody class="table-primary mb-0 text-center ">
+
+
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="edit_modal" tabindex="-1"
+         aria-labelledby="edit_modal" data-bs-keyboard="false"
+         aria-hidden="true">
+        <!-- Scrollable modal -->
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title" id="staticBackdropLabel3">Edit Question
+                    </h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal fade" id="create_modal" tabindex="-1"
+         aria-labelledby="create_modal" data-bs-keyboard="false"
+         aria-hidden="true">
+        <!-- Scrollable modal -->
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title" id="staticBackdropLabel3">Create Question
+                    </h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal fade" id="growthModal" tabindex="-1"
+         aria-labelledby="growthModalLabel" aria-hidden="true"
+         style="display: none;">
+        <div class="modal-dialog modal-fullscreen">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title" id="growthModalLabel">View User Growth Graphs</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary"
+                            data-bs-dismiss="modal">Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+
+
+{% block js %}
+    <script src="{% static 'assets/js/apexcharts-mixed.js' %}"></script>
+
+    <script>
+        let ajax_url2 = "{% url 'growth_api' %}";
+
+        // Set default dates for the input fields
+        $('#sdate').val(new Date().toISOString().slice(0, 10));
+        $('#edate').val(new Date().toISOString().slice(0, 10));
+
+        $('#sDate').val(new Date().toISOString().slice(0, 10));
+        $('#eDate').val(new Date().toISOString().slice(0, 10));
+
+        let chartRevenue, chartRevenue2;
+
+        let ajax_url = "{% url 'growth_api' %}";
+        {#let chartInstance = null; #}
+
+
+        // Initialize DataTable
+        let table = $('#growthReportTable').DataTable({
+            scrollX: true,
+            order: [[0, 'desc']],
+            dom: 'Bfrtip',
+            buttons: ['excel'],
+            scrollX: true,
+            ajax: {
+                url: ajax_url,
+                type: 'GET',
+                dataSrc: function (json) {
+                    console.log("API Response:", json);
+                    return json; // Ensure the data structure is correct
+                },
+            },
+            columns: [
+                {data: "weekDuration"},
+                {data: "serviceType"},
+                {#{data: "portal"},#}
+                {data: "totalSum"},
+                {data: "growth"}
+            ],
+        });
+
+        // Initially hide the chart container
+        $('#session-users').closest('.col-xl-12').hide();
+
+
+        function filter() {
+            let sdate = $('#sdate').val();
+            let edate = $('#edate').val();
+            let serviceType = $('#serviceType').val();
+            let portal = $('#portal').val();
+
+            if (sdate && edate) {
+                let url = `${ajax_url}?sdate=${sdate}&edate=${edate}&serviceType=${serviceType}&portal=${portal}`;
+
+                // Update table data
+                table.ajax.url(url).load();
+
+                // Fetch data for the graph
+                axios.get(url)
+                    .then(function (response) {
+                        let data = response.data;
+                        graph_api(data);
+                        $('#session-users').closest('.col-xl-12').show();
+                    })
+                    .catch(function (error) {
+                        console.error('Error fetching API data:', error);
+                    });
+            } else {
+                $('#session-users').closest('.col-xl-12').hide();
+            }
+        }
+
+        // Event listener for viewing the modal
+        $('.viewGrowthModal').on('click', function (e) {
+            e.preventDefault();
+            $('#growthModal').modal('show');
+            const url = $(this).attr('data-url');
+
+            $('#growthModal').find('.modal-body').load(url, function () {
+                console.log("Content loaded successfully");
+                chart1();
+
+            });
+        });
+
+
+
+        function chart1() {
+            if (chartInstance) {
+                chartInstance.destroy(); // Destroy old chart before creating a new one
+            }
+
+            var options = {
+                series: [{
+                    name: 'Total Sum',
+                    data: [] // Empty initially
+                }, {
+                    name: 'Growth Percentage',
+                    data: [] // Empty initially
+                }],
+                chart: {
+                    height: 320,
+                    type: 'area'
+                },
+                colors: ["#845adf", "#23b7e5"],
+                dataLabels: {
+                    enabled: false
+                },
+                stroke: {
+                    curve: 'smooth'
+                },
+                grid: {
+                    borderColor: '#f2f5f7',
+                },
+                xaxis: {
+                    type: 'category', // Set as category since we are using weekDuration
+                    categories: [], // Empty initially
+                    labels: {
+                        show: true,
+                        style: {
+                            colors: "#8c9097",
+                            fontSize: '11px',
+                            fontWeight: 600,
+                            cssClass: 'apexcharts-xaxis-label',
+                        },
+                    }
+                },
+                yaxis: {
+                    labels: {
+                        show: true,
+                        style: {
+                            colors: "#8c9097",
+                            fontSize: '11px',
+                            fontWeight: 600,
+                            cssClass: 'apexcharts-xaxis-label',
+                        },
+                    }
+                },
+                tooltip: {
+                    x: {
+                        formatter: function (val) {
+                            return val; // Show week duration properly
+                        }
+                    },
+                },
+            };
+
+            chartInstance = new ApexCharts(document.querySelector("#graph1"), options);
+            chartInstance.render();
+
+            UGFilter(); // Fetch data
+        }
+
+        function updateTrendData(apiData) {
+            if (!chartInstance) {
+                console.error("Chart instance not found.");
+                return;
+            }
+
+            // Extract data
+            {#const weeks = apiData.map(item => `week-${item.id}`);#}
+            const weeks = apiData.map(item => item.weekDuration);
+            const totalSum = apiData.map(item => parseFloat(item.totalSum) || 0);
+            const growthPercentage = apiData.map(item => parseFloat(item.growth) || 0);
+
+            // Update chart with new data
+            chartInstance.updateOptions({
+                xaxis: {categories: weeks}
+            });
+
+            chartInstance.updateSeries([
+                {name: 'Total Sum', data: totalSum},
+                {name: 'Growth Percentage', data: growthPercentage}
+            ]);
+        }
+
+        function UGFilter() {
+            const portal = $('#growthModal #portal').val();
+            const url = `${ajax_url}?portal=${portal}`;
+
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.length === 0) {
+                        console.warn("No data received from API.");
+                    } else {
+                        updateTrendData(data);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching data:', error);
+                    alert('An error occurred while fetching the data.');
+                });
+        }
+
+
+    </script>
+{% endblock %}
+
+
+
+

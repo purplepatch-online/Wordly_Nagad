@@ -1,0 +1,172 @@
+{% extends 'Layout_main.html' %}
+
+{% block css %}
+{% endblock css %}
+
+{% block content %}
+    <!-- Page Header -->
+    <div class="d-md-flex d-block align-items-center justify-content-between my-4 page-header-breadcrumb">
+        <h1 class="page-title fw-semibold fs-18 mb-0">Churn User List</h1>
+    </div>
+    <!-- Page Header Close -->
+
+    <!-- Start:: row-2 -->
+    <div class="row">
+        <div class="col-xl-12">
+            <!-- Filters -->
+            <form action="" method="get" class="row g-3 align-items-center">
+                <div class="col-auto">
+                    <label for="start_date" class="form-label">From Date:</label>
+                    <input type="date" id="start_date" name="start_date" class="form-control" value="{% now "Y-m-d" %}">
+                </div>
+                <div class="col-auto">
+                    <label for="end_date" class="form-label">To Date:</label>
+                    <input type="date" id="end_date" name="end_date" class="form-control" value="{% now "Y-m-d" %}">
+                </div>
+                <div class="col-auto">
+                    <label for="portal" class="form-label">Portal:</label>
+                    <select id="portal" name="portal" class="form-select">
+                        {% for portal in portals %}
+                            <option value="{{ portal.0 }}" {% if portal.0 == 15 %}selected{% endif %}>
+                                {{ portal.1 }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-auto d-flex ms-auto">
+                    <button type="button" onclick="filter()" class="btn btn-primary">Apply Filters</button>
+                </div>
+            </form>
+
+            <br>
+
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="card custom-card">
+                        <div class="card-header">
+                            <div class="card-title">Churn User List</div>
+                        </div>
+                        <div class="card-body table-responsive">
+                            <table id="ReferralTable" class="table table-bordered text-wrap" style="width:100%">
+                                <thead class="table-primary mb-0 text-center">
+                                <tr>
+                                    <th>Date</th>
+                                    <th>UserName</th>
+                                </tr>
+                                </thead>
+                                <tbody class="table-primary fs-6 mb-0 text-center fw-semibold">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals for additional logs -->
+    <div class="modal fade" id="detail_modal" tabindex="-1" aria-labelledby="detail_modal" data-bs-keyboard="false"
+         aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title" id="staticBackdropLabel3">Player Payment Log</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="edit_modal" tabindex="-1" aria-labelledby="edit_modal" data-bs-keyboard="false"
+         aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title" id="staticBackdropLabel3">Followup Log</h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="create_modal" tabindex="-1"
+         aria-labelledby="create_modal" data-bs-keyboard="false"
+         aria-hidden="true">
+        <!-- Scrollable modal -->
+        <div class="modal-dialog modal-fullscreen">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h6 class="modal-title" id="exampleModalFullscreenLabel">View Summery
+                    </h6>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"
+                            aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+{% endblock %}
+
+
+
+
+{% block js %}
+<script>
+    // Set default start and end dates to today's date
+    $('#start_date').val(new Date().toISOString().slice(0, 10));
+    $('#end_date').val(new Date().toISOString().slice(0, 10));
+
+    const ajaxUrl = "{% url 'churnReportAPI' %}";
+
+    // Initialize DataTable
+    let table = $('#ReferralTable').DataTable({
+        order: [[1, 'asc']],
+        dom: 'Bfrtip',
+        buttons: ['excel'],
+        ajax: {
+            url: ajaxUrl,
+            type: 'GET',
+            dataSrc: "" // Data is directly an array
+        },
+        columns: [
+            {data: 1, title: "Date"},     // Second element in the array
+            {data: 0, title: "Username"} // First element in the array
+        ]
+    });
+
+    // Function to filter data based on user inputs
+    function filter() {
+        console.log("Filter triggered");
+        let start_date = $('#start_date').val();
+        let end_date = $('#end_date').val();
+        let portal = $('#portal').val();
+        let url = `${ajaxUrl}?start_date=${start_date}&end_date=${end_date}&portal=${portal}`;
+        console.log("Filtering with URL:", url);
+
+        // Update DataTable's AJAX source and reload
+        table.ajax.url(url).load();
+    }
+
+    // Initial load
+    filter();
+
+    // Modal functionality for Create button
+    $('.openModalBtnCreate').on('click', function (e) {
+        e.preventDefault();
+        console.log('Opening modal');
+        $('#create_modal').modal('show');
+        let url = $(this).attr('data-url');
+        $('#create_modal').find('.modal-body').load(url, function () {
+            summeryDatatable(); // Call the summary DataTable function if defined
+        });
+    });
+</script>
+{% endblock %}
+
+
+

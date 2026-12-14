@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Open Graph (static fallback for crawlers that don't run JS) -->
+  <meta property="og:type"         content="website" />
+  <meta property="og:site_name"    content="Wordly – Sudoku" />
+  <meta property="og:title"        content="⭐ Rising Star – Sudoku Starter ব্যাজ!" />
+  <meta property="og:description"  content="সুডোকু স্টার্টার লেভেলে 'Rising Star' ব্যাজটা শেষমেশ পেয়েই গেলাম! 😎 আমার মনে হয় না আমার এই স্কোর সহজে কেউ টপকাতে পারবে। আপনার দম থাকলে চ্যালেঞ্জটা গ্রহণ করুন! 🔥" />
+  <meta property="og:image"        content="https://wordly.quizard.live/badge/1.png" />
+  <meta property="og:image:width"  content="512" />
+  <meta property="og:image:height" content="512" />
+  <meta property="og:image:alt"    content="Rising Star badge" />
+  <meta property="og:url"          content="https://wordly.quizard.live/badge-share/1.html" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content="⭐ Rising Star – Sudoku Starter ব্যাজ!" />
+  <meta name="twitter:description" content="সুডোকু স্টার্টার লেভেলে 'Rising Star' ব্যাজটা শেষমেশ পেয়েই গেলাম! 😎 আমার মনে হয় না আমার এই স্কোর সহজে কেউ টপকাতে পারবে। আপনার দম থাকলে চ্যালেঞ্জটা গ্রহণ করুন! 🔥" />
+  <meta name="twitter:image"       content="https://wordly.quizard.live/badge/1.png" />
+
+  <title>⭐ Rising Star – Sudoku Badge | Wordly</title>
+
+  <!-- Personalize meta tags if ?name= is present (helps JS-capable preview renderers) -->
+  <script>
+    (function () {
+      try {
+        var name = new URLSearchParams(window.location.search).get('name');
+        if (!name) return;
+        name = name.substring(0, 50).replace(/[<>"'&]/g, ''); // basic sanitise
+        var badge   = 'Rising Star';
+        var quiz    = 'সুডোকু স্টার্টার';
+        var title   = name + "-এর '" + badge + "' ব্যাজ — আপনি কি চ্যালেঞ্জ নেবেন?";
+        var desc    = name + ' ' + quiz + "-এ '" + badge + "' ব্যাজ জিতেছে! 😎 আপনি কি " + name + "-কে হারাতে পারবেন? সবাই পারে না — দম থাকলে চ্যালেঞ্জ নিন! 🔥";
+        document.querySelector('meta[property="og:title"]').content       = title;
+        document.querySelector('meta[property="og:description"]').content = desc;
+        document.querySelector('meta[name="twitter:title"]').content      = title;
+        document.querySelector('meta[name="twitter:description"]').content= desc;
+        document.title = title + ' | Wordly';
+        window.__badgeName = name;
+        window.__badgeDesc = desc;
+      } catch (e) {}
+    })();
+  </script>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh; display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      font-family: 'Segoe UI', sans-serif; padding: 24px; text-align: center;
+    }
+    .card { background: white; border-radius: 20px; padding: 36px 28px; max-width: 360px; width: 100%; box-shadow: 0 20px 60px rgba(0,0,0,0.25); }
+    .badge-img  { width: 140px; height: 140px; object-fit: contain; margin-bottom: 16px; }
+    .badge-name { font-size: 1.5rem; font-weight: 800; color: #333; margin-bottom: 6px; }
+    .quiz-name  { font-size: 0.95rem; color: #888; margin-bottom: 16px; }
+    .desc       { font-size: 0.9rem; color: #555; line-height: 1.6; margin-bottom: 24px; }
+    .play-btn   { display: inline-block; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-decoration: none; padding: 14px 32px; border-radius: 12px; font-size: 1rem; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img class="badge-img" src="/badge/1.png" alt="Rising Star Badge" />
+    <div class="badge-name" id="badgeName">⭐ Rising Star</div>
+    <div class="quiz-name">সুডোকু স্টার্টার</div>
+    <p class="desc" id="badgeDesc">সুডোকু স্টার্টার লেভেলে 'Rising Star' ব্যাজটা শেষমেশ পেয়েই গেলাম! 😎 আমার মনে হয় না আমার এই স্কোর সহজে কেউ টপকাতে পারবে। আপনার দম থাকলে চ্যালেঞ্জটা গ্রহণ করুন! 🔥</p>
+    <a class="play-btn" href="/sudoku-play?level=easy">🎮 এখনই খেলুন</a>
+  </div>
+  <script>
+    if (window.__badgeName) {
+      document.getElementById('badgeName').textContent = '⭐ ' + window.__badgeName + '-এর Rising Star ব্যাজ!';
+      document.getElementById('badgeDesc').textContent = window.__badgeDesc;
+    }
+    window.location.replace('/sudoku-play?level=easy');
+  </script>
+</body>
+</html>

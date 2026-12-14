@@ -1,0 +1,45 @@
+/* Font Declarations Moved to index.html */
+
+/* Global Styles */
+* {
+  user-select: none;
+  box-sizing: border-box;
+  scrollbar-width: none;
+  font-family: 'Noto Sans Bengali';
+}
+
+/* Layout Containers */
+.App {
+  width: 100%;
+  height: 100dvh;
+  background-color: #ccc0;
+  position: relative;
+}
+
+.ppm_quiz_body {
+  position: relative;
+  width: 100dvw;
+  height: 100dvh;
+  max-width: 430px;
+  margin: 0 auto;
+  background-size: cover;
+  background-repeat: no-repeat;
+  overflow-y: auto;
+  overflow-x: hidden;
+  font-family: "Noto Sans Bengali";
+}
+
+.modal-dialog {
+  font-family: "Noto Sans Bengali";
+}
+
+/* Responsive Styles */
+@media only screen and (min-width: 470px) {
+  .ppm_quiz_body {
+    position: relative;
+    /* width: auto; */
+    height: 100dvh;
+    /* aspect-ratio: 350 / 586; */
+    margin: 0 auto;
+  }
+}

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Participant Detail</title>
+</head>
+<body>
+    <a href="{% url 'player_create' %}">Create Profile</a>
+    <h1>Participant Detail</h1>
+    <ul>
+        <li><strong>Name:</strong> {{ participant_detail.name }}</li>
+        <li><strong>Avatar ID:</strong> {{ participant_detail.avatar_id }}</li>
+        <li><strong>Avatar Image:</strong> <img src="{{ participant_detail.avatar_img.url }}" alt="Avatar Image"></li>
+        <li><strong>Created At:</strong> {{ participant_detail.created_at }}</li>
+        <li><strong>Updated At:</strong> {{ participant_detail.updated_at }}</li>
+        <li><strong>Reference Code:</strong> {{ participant_detail.code }}</li>
+        <li><strong>Redeemed Code:</strong> {{ participant_detail.redeemed_code }}</li>
+    </ul>
+</body>
+</html>
